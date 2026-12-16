@@ -101,8 +101,11 @@ function hero() {
   o.push(`</svg>`);
   return o.join('\n');
 }
-const heroList = HOT.map(([n, id, title]) => `<a href="${link(id)}"><span>${n}</span>${esc(title)}</a>`).join('');
-const heroDefs = Object.fromEntries(HOT.map(([, id]) => [id, { zh: byId[id].zh, def: byId[id].def }]));
+const HOT3D = [...HOT, [13, 'flight-time', '飛行電池', '最大運行 54 分鐘', 'OnSec p5（6.2.3）']];
+const hot3d = HOT3D.map(([n, id, title]) => `        <a class="hot" href="${link(id)}" data-term="${id}" aria-label="${esc(title)}">${n}</a>`).join('\n');
+const legend3d = HOT3D.map(([n, id, title, val]) => `        <li><a href="${link(id)}" data-term="${id}"><span class="n">${n}</span>${esc(title)}<small>IF800：${esc(val)}</small></a></li>`).join('\n');
+const heroDefs = Object.fromEntries(HOT3D.map(([, id]) => [id, { zh: byId[id].zh, def: byId[id].def }]));
+const defsJson = JSON.stringify(heroDefs).replace(/</g, '\\u003c');
 
 /* ---------- 條文卡 ---------- */
 const CL = [
@@ -173,7 +176,9 @@ const sources = Object.values(SOURCES).map(s => `<span>${s.icon} <b>${esc(s.labe
 
 /* ---------- 前端 JS ---------- */
 const js = `(function(){
-var D=${JSON.stringify(heroDefs).replace(/</g, '\\u003c')};
+var D=${defsJson};
+if(document.documentElement.classList.contains('no3d'))document.getElementById('flat').open=true;
+new MutationObserver(function(){if(document.documentElement.classList.contains('no3d'))document.getElementById('flat').open=true;}).observe(document.documentElement,{attributes:true});
 var bar=document.getElementById('pbar');
 var links=[].slice.call(document.querySelectorAll('nav.toc a'));
 var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
@@ -198,7 +203,9 @@ qn.textContent=v?('找到 '+n+' 個'):'';});
 let html = read('src/page.html')
   .replace('{{CSS}}', () => read('src/style.css'))
   .replace('{{HERO}}', () => hero())
-  .replace('{{HEROLIST}}', () => heroList)
+  .replace('{{HOT3D}}', () => hot3d)
+  .replace('{{LEGEND3D}}', () => legend3d)
+  .replace('{{DEFS3D}}', () => defsJson)
   .replace('{{COUNT}}', () => String(G.length))
   .replace('{{CLAUSES}}', () => clauses)
   .replace('{{MAP}}', () => mapRows)

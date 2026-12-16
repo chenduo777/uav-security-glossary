@@ -62,11 +62,37 @@ figure.plate{margin:0 0 8px}
 .hero-cap{background:#0d141f;color:#cfe3ec;padding:14px 18px;font-size:15px;min-height:60px;border-radius:0 0 4px 4px}
 .hero-cap b{color:#3fd6ee}
 .hero-cap .hint{color:#6b8aa3}
-.hero-list{display:none}
-@media(max-width:760px){
-  .hero-list{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
-  .hero-list a{display:block;background:#101a28;color:#e8f4f8;padding:8px 10px;border-radius:4px;font-size:14px}
-  .hero-list a span{color:#3fd6ee;font-weight:800;margin-right:6px}
+.hero-cap{border-radius:0}
+details.flat{background:#0d141f;border-color:#1c2a3a}
+details.flat>summary{color:#cfe3ec}
+.no3d #uav3d{display:none}
+
+/* 3D hero */
+#uav3d{display:grid;grid-template-columns:1fr 290px;grid-template-rows:auto auto;background:#07090d;border-radius:4px;overflow:hidden;color:#cfe3ec}
+#uav3d .stage{position:relative;height:580px;overflow:hidden;touch-action:none;cursor:grab}
+#uav3d .stage:active{cursor:grabbing}
+#uav3d canvas{display:block;width:100%;height:100%}
+#uav3d .nojs{position:absolute;inset:auto 20px 20px 20px;color:#6b8aa3}
+.hot{position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:#3fd6ee;color:#0d1420;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;border:2.5px solid #0d1420;box-shadow:0 0 0 2px rgba(63,214,238,.35);text-decoration:none!important;transition:background .15s,box-shadow .15s;will-change:transform;visibility:hidden}
+.hot.on,.hot:hover{background:#ffd166;box-shadow:0 0 0 6px rgba(255,209,102,.3)}
+.tools3d{position:absolute;left:14px;top:14px;display:flex;gap:6px;flex-wrap:wrap}
+.tools3d button{font:inherit;font-size:13px;color:#cfe3ec;background:rgba(16,26,40,.85);border:1px solid #2a3a50;border-radius:4px;padding:5px 10px;cursor:pointer}
+.tools3d button[aria-pressed="true"]{border-color:#3fd6ee;color:#3fd6ee}
+.tag3d{position:absolute;right:14px;bottom:12px;font-size:12px;letter-spacing:.12em;color:#4d6478}
+ol.legend3d{list-style:none;margin:0;padding:12px;border-left:1px solid #1c2a3a;overflow-y:auto;max-height:580px}
+ol.legend3d a{display:grid;grid-template-columns:26px 1fr;column-gap:8px;padding:6px 8px;border-radius:4px;color:#e8f4f8;text-decoration:none;font-size:14px;line-height:1.45}
+ol.legend3d a .n{grid-row:span 2;width:22px;height:22px;border-radius:50%;background:#3fd6ee;color:#0d1420;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+ol.legend3d a small{color:#3fd6ee;font-size:12.5px}
+ol.legend3d a.on,ol.legend3d a:hover{background:#13223a}
+ol.legend3d a.on .n{background:#ffd166}
+.cap3d{grid-column:1/-1;background:#0d141f;padding:14px 18px;font-size:15px;min-height:58px;border-top:1px solid #1c2a3a}
+.cap3d b{color:#3fd6ee}
+.cap3d .hint{color:#6b8aa3}
+@media(max-width:860px){
+  #uav3d{grid-template-columns:1fr}
+  #uav3d .stage{height:400px}
+  ol.legend3d{border-left:none;border-top:1px solid #1c2a3a;max-height:none;display:grid;grid-template-columns:1fr 1fr;gap:2px}
+  .cap3d{grid-row:2}
 }
 
 /* stats */
@@ -169,7 +195,50 @@ footer p{margin:6px 0}
   </div>
 
   <figure class="plate" id="hero">
-    <div class="svgbox"><svg viewBox="0 0 1500 840" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif" role="img" aria-label="無人機與地面控制站的互動解剖圖">
+    <div id="uav3d">
+      <div class="stage">
+        <noscript><p class="nojs">需要 JavaScript 才能顯示 3D 模型，請看右側列表或下方平面圖。</p></noscript>
+        <a class="hot" href="#t-gnss" data-term="gnss" aria-label="衛星定位 GNSS">1</a>
+        <a class="hot" href="#t-ardupilot" data-term="ardupilot" aria-label="飛控韌體">2</a>
+        <a class="hot" href="#t-fc" data-term="fc" aria-label="飛行控制模組（飛控）">3</a>
+        <a class="hot" href="#t-remote-id" data-term="remote-id" aria-label="遠端識別 Remote ID">4</a>
+        <a class="hot" href="#t-comm-module" data-term="comm-module" aria-label="通訊模組（機載）">5</a>
+        <a class="hot" href="#t-payload" data-term="payload" aria-label="酬載／攝影">6</a>
+        <a class="hot" href="#t-mavlink" data-term="mavlink" aria-label="通訊協定 MAVLink">7</a>
+        <a class="hot" href="#t-encryption" data-term="encryption" aria-label="無線通訊加密">8</a>
+        <a class="hot" href="#t-port" data-term="port" aria-label="通訊埠 Port">9</a>
+        <a class="hot" href="#t-authn" data-term="authn" aria-label="身分鑑別">10</a>
+        <a class="hot" href="#t-gcs-sw" data-term="gcs-sw" aria-label="地面站軟體">11</a>
+        <a class="hot" href="#t-gcs" data-term="gcs" aria-label="地面控制站 GCS">12</a>
+        <a class="hot" href="#t-flight-time" data-term="flight-time" aria-label="飛行電池">13</a>
+        <div class="tools3d">
+          <button type="button" data-act="spin">自動旋轉</button>
+          <button type="button" data-act="explode">零件展開</button>
+          <button type="button" data-act="xray">透視機身</button>
+          <button type="button" data-act="home">重設視角</button>
+        </div>
+        <div class="tag3d">IF800 示意 3D 模型・可拖曳旋轉</div>
+      </div>
+      <ol class="legend3d">
+        <li><a href="#t-gnss" data-term="gnss"><span class="n">1</span>衛星定位 GNSS<small>IF800：雙 Here4（u-blox F9P）</small></a></li>
+        <li><a href="#t-ardupilot" data-term="ardupilot"><span class="n">2</span>飛控韌體<small>IF800：ArduPilot 4.5.6</small></a></li>
+        <li><a href="#t-fc" data-term="fc"><span class="n">3</span>飛行控制模組（飛控）<small>IF800：Cube Orange+</small></a></li>
+        <li><a href="#t-remote-id" data-term="remote-id"><span class="n">4</span>遠端識別 Remote ID<small>IF800：nRF52840 藍牙晶片</small></a></li>
+        <li><a href="#t-comm-module" data-term="comm-module"><span class="n">5</span>通訊模組（機載）<small>IF800：需廠商提供</small></a></li>
+        <li><a href="#t-payload" data-term="payload"><span class="n">6</span>酬載／攝影<small>IF800：可換裝，相機未寫</small></a></li>
+        <li><a href="#t-mavlink" data-term="mavlink"><span class="n">7</span>通訊協定 MAVLink<small>IF800：2.4 GHz 鏈路</small></a></li>
+        <li><a href="#t-encryption" data-term="encryption"><span class="n">8</span>無線通訊加密<small>IF800：AES-128／FIPS 140-3</small></a></li>
+        <li><a href="#t-port" data-term="port"><span class="n">9</span>通訊埠 Port<small>IF800：UDP 14550</small></a></li>
+        <li><a href="#t-authn" data-term="authn"><span class="n">10</span>身分鑑別<small>IF800：需廠商提供</small></a></li>
+        <li><a href="#t-gcs-sw" data-term="gcs-sw"><span class="n">11</span>地面站軟體<small>IF800：IGC 1.6.13</small></a></li>
+        <li><a href="#t-gcs" data-term="gcs"><span class="n">12</span>地面控制站 GCS<small>IF800：Aerora GS-ONE</small></a></li>
+        <li><a href="#t-flight-time" data-term="flight-time"><span class="n">13</span>飛行電池<small>IF800：最大運行 54 分鐘</small></a></li>
+      </ol>
+      <figcaption class="cap3d" aria-live="polite"></figcaption>
+    </div>
+    <script type="application/json" id="uav3d-defs">{"gnss":{"zh":"衛星定位模組","def":"接收衛星訊號算出位置的模組。GNSS 是總稱，包含美國 GPS、俄國 GLONASS、歐盟 Galileo、中國北斗。"},"ardupilot":{"zh":"ArduPilot","def":"最常見的開源飛控韌體之一，採 GPLv3 授權。許多商用無人機拿它客製。"},"fc":{"zh":"飛行控制模組（飛控）","def":"無人機的大腦，讀感測器、算姿態、控制馬達。起飛、航行、降落都靠它。"},"remote-id":{"zh":"遠端識別","def":"無人機飛行時持續廣播自己的身分和位置，讓地面的人或執法單位能辨識。通常用藍牙或 Wi-Fi 廣播。"},"comm-module":{"zh":"通訊模組","def":"負責無人機和地面站之間無線傳輸的模組（數傳、圖傳）。機上一顆、地面站一顆，成對運作。"},"payload":{"zh":"酬載","def":"無人機掛載去執行任務的設備，例如相機、光達、噴灑器。規範第 6 章不測酬載。"},"mavlink":{"zh":"MAVLink","def":"無人機最常用的開源訊息協定，用來傳遙測（位置、電量）和指令（起飛、航點）。ArduPilot、PX4、QGC 都用它。"},"encryption":{"zh":"無線通訊加密","def":"把無線傳輸的內容加密，被攔截也看不懂。6.4.1 檢測，佐證通常是通訊模組規格書。"},"port":{"zh":"通訊埠","def":"同一台設備上區分不同服務的編號（0–65535）。IP 是大樓地址，Port 是幾號房。開著的 Port 越多，可被攻擊的門就越多。"},"authn":{"zh":"身分鑑別","def":"確認「你是誰」的機制：登入地面站、連 Wi-Fi、進參數設定時要不要驗證身分。6.2.1 檢測項目。"},"gcs-sw":{"zh":"地面控制軟體","def":"在地面站上跑的操控程式：看遙測、規劃航線、改參數。表單會問名稱、廠牌、版本、雜湊值、更新方式。"},"gcs":{"zh":"地面控制站","def":"在地面控制無人機的軟硬體整合系統，要能和無人機建立命令與控制連結，並預先設定飛行路徑。"},"flight-time":{"zh":"最大運行時間","def":"一顆電池最久能飛多久。6.2.3 監看異常流量時要知道一次能觀察多久。"}}</script>
+    <details class="fold flat" id="flat"><summary>平面示意圖（瀏覽器不支援 3D 時看這張）</summary>
+      <div class="svgbox"><svg viewBox="0 0 1500 840" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif" role="img" aria-label="無人機與地面控制站的互動解剖圖">
 <rect width="1500" height="840" fill="#07090d"/><g stroke="#121a26"><path d="M0 420h1500M375 0v840M750 0v840M1125 0v840"/></g>
 <text x="330" y="70" font-size="12" letter-spacing="4" fill="#4d6478" font-weight="700">UAV SYSTEM ・ 模擬解剖圖</text>
 <text x="330" y="94" font-size="22" font-weight="800" fill="#e8f4f8">一套無人機系統 = 天上的機體 ＋ 地上的控制站 ＋ 中間的無線鏈路</text>
@@ -314,8 +383,8 @@ footer p{margin:6px 0}
 <circle class="dot" cx="975" cy="500" r="13" fill="#3fd6ee" stroke="#0d1420" stroke-width="2.5"/><text x="975" y="505" text-anchor="middle" font-size="13" font-weight="800" fill="#0d1420" pointer-events="none">12</text>
 </g></a>
 </svg></div>
-    <figcaption class="hero-cap" id="herocap" aria-live="polite"><span class="hint">滑鼠移到編號上看說明（手機請點下方列表），點一下跳到名詞解釋。</span></figcaption>
-    <div class="hero-list"><a href="#t-gnss"><span>1</span>衛星定位 GNSS</a><a href="#t-ardupilot"><span>2</span>飛控韌體</a><a href="#t-fc"><span>3</span>飛行控制模組（飛控）</a><a href="#t-remote-id"><span>4</span>遠端識別 Remote ID</a><a href="#t-comm-module"><span>5</span>通訊模組（機載）</a><a href="#t-payload"><span>6</span>酬載／攝影</a><a href="#t-mavlink"><span>7</span>通訊協定 MAVLink</a><a href="#t-encryption"><span>8</span>無線通訊加密</a><a href="#t-port"><span>9</span>通訊埠 Port</a><a href="#t-authn"><span>10</span>身分鑑別</a><a href="#t-gcs-sw"><span>11</span>地面站軟體</a><a href="#t-gcs"><span>12</span>地面控制站 GCS</a></div>
+      <div class="hero-cap" id="herocap" aria-live="polite"><span class="hint">滑鼠移到編號上看說明，點一下跳到名詞解釋。</span></div>
+    </details>
   </figure>
 
   <div class="stats">
@@ -1505,7 +1574,9 @@ footer p{margin:6px 0}
 
 <script>
 (function(){
-var D={"gnss":{"zh":"衛星定位模組","def":"接收衛星訊號算出位置的模組。GNSS 是總稱，包含美國 GPS、俄國 GLONASS、歐盟 Galileo、中國北斗。"},"ardupilot":{"zh":"ArduPilot","def":"最常見的開源飛控韌體之一，採 GPLv3 授權。許多商用無人機拿它客製。"},"fc":{"zh":"飛行控制模組（飛控）","def":"無人機的大腦，讀感測器、算姿態、控制馬達。起飛、航行、降落都靠它。"},"remote-id":{"zh":"遠端識別","def":"無人機飛行時持續廣播自己的身分和位置，讓地面的人或執法單位能辨識。通常用藍牙或 Wi-Fi 廣播。"},"comm-module":{"zh":"通訊模組","def":"負責無人機和地面站之間無線傳輸的模組（數傳、圖傳）。機上一顆、地面站一顆，成對運作。"},"payload":{"zh":"酬載","def":"無人機掛載去執行任務的設備，例如相機、光達、噴灑器。規範第 6 章不測酬載。"},"mavlink":{"zh":"MAVLink","def":"無人機最常用的開源訊息協定，用來傳遙測（位置、電量）和指令（起飛、航點）。ArduPilot、PX4、QGC 都用它。"},"encryption":{"zh":"無線通訊加密","def":"把無線傳輸的內容加密，被攔截也看不懂。6.4.1 檢測，佐證通常是通訊模組規格書。"},"port":{"zh":"通訊埠","def":"同一台設備上區分不同服務的編號（0–65535）。IP 是大樓地址，Port 是幾號房。開著的 Port 越多，可被攻擊的門就越多。"},"authn":{"zh":"身分鑑別","def":"確認「你是誰」的機制：登入地面站、連 Wi-Fi、進參數設定時要不要驗證身分。6.2.1 檢測項目。"},"gcs-sw":{"zh":"地面控制軟體","def":"在地面站上跑的操控程式：看遙測、規劃航線、改參數。表單會問名稱、廠牌、版本、雜湊值、更新方式。"},"gcs":{"zh":"地面控制站","def":"在地面控制無人機的軟硬體整合系統，要能和無人機建立命令與控制連結，並預先設定飛行路徑。"}};
+var D={"gnss":{"zh":"衛星定位模組","def":"接收衛星訊號算出位置的模組。GNSS 是總稱，包含美國 GPS、俄國 GLONASS、歐盟 Galileo、中國北斗。"},"ardupilot":{"zh":"ArduPilot","def":"最常見的開源飛控韌體之一，採 GPLv3 授權。許多商用無人機拿它客製。"},"fc":{"zh":"飛行控制模組（飛控）","def":"無人機的大腦，讀感測器、算姿態、控制馬達。起飛、航行、降落都靠它。"},"remote-id":{"zh":"遠端識別","def":"無人機飛行時持續廣播自己的身分和位置，讓地面的人或執法單位能辨識。通常用藍牙或 Wi-Fi 廣播。"},"comm-module":{"zh":"通訊模組","def":"負責無人機和地面站之間無線傳輸的模組（數傳、圖傳）。機上一顆、地面站一顆，成對運作。"},"payload":{"zh":"酬載","def":"無人機掛載去執行任務的設備，例如相機、光達、噴灑器。規範第 6 章不測酬載。"},"mavlink":{"zh":"MAVLink","def":"無人機最常用的開源訊息協定，用來傳遙測（位置、電量）和指令（起飛、航點）。ArduPilot、PX4、QGC 都用它。"},"encryption":{"zh":"無線通訊加密","def":"把無線傳輸的內容加密，被攔截也看不懂。6.4.1 檢測，佐證通常是通訊模組規格書。"},"port":{"zh":"通訊埠","def":"同一台設備上區分不同服務的編號（0–65535）。IP 是大樓地址，Port 是幾號房。開著的 Port 越多，可被攻擊的門就越多。"},"authn":{"zh":"身分鑑別","def":"確認「你是誰」的機制：登入地面站、連 Wi-Fi、進參數設定時要不要驗證身分。6.2.1 檢測項目。"},"gcs-sw":{"zh":"地面控制軟體","def":"在地面站上跑的操控程式：看遙測、規劃航線、改參數。表單會問名稱、廠牌、版本、雜湊值、更新方式。"},"gcs":{"zh":"地面控制站","def":"在地面控制無人機的軟硬體整合系統，要能和無人機建立命令與控制連結，並預先設定飛行路徑。"},"flight-time":{"zh":"最大運行時間","def":"一顆電池最久能飛多久。6.2.3 監看異常流量時要知道一次能觀察多久。"}};
+if(document.documentElement.classList.contains('no3d'))document.getElementById('flat').open=true;
+new MutationObserver(function(){if(document.documentElement.classList.contains('no3d'))document.getElementById('flat').open=true;}).observe(document.documentElement,{attributes:true});
 var bar=document.getElementById('pbar');
 var links=[].slice.call(document.querySelectorAll('nav.toc a'));
 var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
@@ -1527,5 +1598,6 @@ items.forEach(function(a){var m=!v||a.getAttribute('data-s').indexOf(v)>=0;a.hid
 qn.textContent=v?('找到 '+n+' 個'):'';});
 })();
 </script>
+<script type="module" src="assets/uav3d.js"></script>
 </body>
 </html>

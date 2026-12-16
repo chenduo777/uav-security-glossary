@@ -26,9 +26,28 @@
   </div>
 
   <figure class="plate" id="hero">
-    <div class="svgbox">{{HERO}}</div>
-    <figcaption class="hero-cap" id="herocap" aria-live="polite"><span class="hint">滑鼠移到編號上看說明（手機請點下方列表），點一下跳到名詞解釋。</span></figcaption>
-    <div class="hero-list">{{HEROLIST}}</div>
+    <div id="uav3d">
+      <div class="stage">
+        <noscript><p class="nojs">需要 JavaScript 才能顯示 3D 模型，請看右側列表或下方平面圖。</p></noscript>
+{{HOT3D}}
+        <div class="tools3d">
+          <button type="button" data-act="spin">自動旋轉</button>
+          <button type="button" data-act="explode">零件展開</button>
+          <button type="button" data-act="xray">透視機身</button>
+          <button type="button" data-act="home">重設視角</button>
+        </div>
+        <div class="tag3d">IF800 示意 3D 模型・可拖曳旋轉</div>
+      </div>
+      <ol class="legend3d">
+{{LEGEND3D}}
+      </ol>
+      <figcaption class="cap3d" aria-live="polite"></figcaption>
+    </div>
+    <script type="application/json" id="uav3d-defs">{{DEFS3D}}</script>
+    <details class="fold flat" id="flat"><summary>平面示意圖（瀏覽器不支援 3D 時看這張）</summary>
+      <div class="svgbox">{{HERO}}</div>
+      <div class="hero-cap" id="herocap" aria-live="polite"><span class="hint">滑鼠移到編號上看說明，點一下跳到名詞解釋。</span></div>
+    </details>
   </figure>
 
   <div class="stats">
@@ -249,5 +268,6 @@
 <script>
 {{JS}}
 </script>
+<script type="module" src="assets/uav3d.js"></script>
 </body>
 </html>

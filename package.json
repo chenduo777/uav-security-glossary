@@ -1,0 +1,14 @@
+{
+  "name": "uav-security-glossary",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bundle": "esbuild src/uav3d.js --bundle --minify --format=esm --target=es2020 --legal-comments=eof --outfile=assets/uav3d.js",
+    "build": "npm run bundle && node tools/build.mjs",
+    "test": "node tests/check.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "three": "0.187.0"
+  }
+}

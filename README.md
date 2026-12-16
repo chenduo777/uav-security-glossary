@@ -10,6 +10,7 @@
 |---|---|
 | `glossary.js` | 名詞資料（全站唯一來源） |
 | `src/page.html`、`src/style.css` | 版型與章節正文 |
+| `src/uav3d.js` | 首頁 IF800 示意 3D 模型（three.js），打包成 `assets/uav3d.js` |
 | `tools/build.mjs` | 產生 `index.html`（名詞卡、首頁視覺引導、條文卡、對照表、索引） |
 | `tests/check.mjs` | 靜態檢查：章節錨點、斷連結、名詞資料、條文卡、熱點、案件資料不外流 |
 | `docs/` | 設計文件與實作計畫 |
@@ -17,9 +18,11 @@
 ## 修改流程
 
 ```bash
-# 改 glossary.js 或 src/ 之後
-node tools/build.mjs
-node tests/check.mjs
+npm install        # 第一次
+npm run build      # 打包 3D 模型並產生 index.html
+npm test
 ```
+
+3D 模型使用 [three.js](https://threejs.org/)（MIT 授權），授權聲明附在 `assets/uav3d.js` 檔尾。
 
 `index.html` 是產生出來的檔案，請不要直接改。
