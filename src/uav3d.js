@@ -18,25 +18,25 @@ function init() {
   const stage = host.querySelector('.stage');
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setClearColor(0x07090d);
+  renderer.setClearColor(0xf6f3ec);
   stage.prepend(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x07090d, 6, 14);
+  scene.fog = new THREE.Fog(0xf6f3ec, 6, 14);
   const camera = new THREE.PerspectiveCamera(38, 1, 0.05, 50);
   const TARGET = new THREE.Vector3(-0.42, -0.05, 0.45);
   const HOME = new THREE.Vector3(1.85, 1.45, 2.7);
   camera.position.copy(HOME);
 
-  scene.add(new THREE.HemisphereLight(0xcfe8ff, 0x1a1f2b, 1.1));
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8478, 1.5));
   const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(3, 5, 2); scene.add(sun);
-  const rim = new THREE.DirectionalLight(0x3fd6ee, 0.6); rim.position.set(-3, 2, -3); scene.add(rim);
+  const rim = new THREE.DirectionalLight(0xbfe6f0, 0.8); rim.position.set(-3, 2, -3); scene.add(rim);
 
-  const grid = new THREE.GridHelper(8, 32, 0x1c2a3a, 0x121a26); grid.position.y = -0.42; scene.add(grid);
+  const grid = new THREE.GridHelper(8, 32, 0xc9c1ae, 0xe2dccf); grid.position.y = -0.42; scene.add(grid);
 
   const M = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.55, metalness: 0.25, ...o });
   const carbon = M(0x2a2f38, { roughness: 0.4, metalness: 0.5 });
-  const shellMat = M(0xd9dde3, { transparent: true, opacity: 0.32, depthWrite: false, roughness: 0.3 });
+  const shellMat = M(0x7f93a6, { transparent: true, opacity: 0.3, depthWrite: false, roughness: 0.3 });
 
   const parts = {}; // term id -> { group, home, explode }
   const part = (id, explode = [0, 0, 0]) => {
@@ -74,7 +74,7 @@ function init() {
       const blade = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.008, 0.055), M(0x11151c, { roughness: 0.3 }));
       blade.position.x = (b ? -1 : 1) * 0.18; blade.rotation.x = (b ? -1 : 1) * 0.15; hub.add(blade);
     }
-    const disc = new THREE.Mesh(new THREE.CircleGeometry(0.37, 48), M(0x3fd6ee, { transparent: true, opacity: 0.05, side: THREE.DoubleSide, depthWrite: false }));
+    const disc = new THREE.Mesh(new THREE.CircleGeometry(0.37, 48), M(0x0e6e8c, { transparent: true, opacity: 0.06, side: THREE.DoubleSide, depthWrite: false }));
     disc.rotation.x = -Math.PI / 2; disc.position.set(tip.x, 0.055, tip.z); drone.add(disc);
     hub.userData.dir = i % 2 ? 1 : -1; props.push(hub);
   }
@@ -138,10 +138,10 @@ function init() {
   const curve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(0.2, -0.05, 0.2), new THREE.Vector3(-0.3, 0.9, 1.1), gcsTop);
   const link = part('mavlink'); scene.add(link);
   const lineGeo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(60));
-  const line = new THREE.Line(lineGeo, new THREE.LineDashedMaterial({ color: 0x3fd6ee, dashSize: 0.05, gapSize: 0.04 }));
+  const line = new THREE.Line(lineGeo, new THREE.LineDashedMaterial({ color: 0x0e6e8c, dashSize: 0.05, gapSize: 0.04 }));
   line.computeLineDistances(); link.add(line); parts.mavlink.mats.push(line.material);
   const pulses = [];
-  for (let i = 0; i < 6; i++) { const p = add(link, new THREE.SphereGeometry(0.018, 10, 8), M(i % 2 ? 0x9ad06b : 0x3fd6ee, { emissive: i % 2 ? 0x9ad06b : 0x3fd6ee }), [0, 0, 0]); p.userData.t = i / 6; p.userData.back = i % 2 === 1; pulses.push(p); }
+  for (let i = 0; i < 6; i++) { const p = add(link, new THREE.SphereGeometry(0.018, 10, 8), M(i % 2 ? 0x0c7a53 : 0x0e6e8c, { emissive: i % 2 ? 0x0c7a53 : 0x0e6e8c }), [0, 0, 0]); p.userData.t = i / 6; p.userData.back = i % 2 === 1; pulses.push(p); }
   const lock = part('encryption'); scene.add(lock);
   const mid = curve.getPoint(0.5);
   add(lock, new THREE.BoxGeometry(0.07, 0.06, 0.03), M(0xffd166, { emissive: 0x4a3a10 }), [mid.x, mid.y, mid.z]);
@@ -175,7 +175,7 @@ function init() {
   function setActive(id) {
     active = id;
     for (const [k, p] of Object.entries(parts)) for (const m of p.mats) {
-      if (m.emissive) m.emissive.setHex(k === id ? 0x3fd6ee : (m.userData.e0 ??= m.emissive.getHex()));
+      if (m.emissive) m.emissive.setHex(k === id ? 0xb3362c : (m.userData.e0 ??= m.emissive.getHex()));
       if (m.emissive) m.emissiveIntensity = k === id ? 1.2 : 1;
       m.transparent = true; m.opacity = !id || k === id ? (m.userData.o0 ??= m.opacity) : 0.25;
     }
@@ -197,7 +197,7 @@ function init() {
   }
   btn('spin').onclick = () => { controls.autoRotate = !controls.autoRotate; syncBtns(); };
   btn('explode').onclick = () => { explodeTarget = explodeTarget ? 0 : 1; syncBtns(); };
-  btn('xray').onclick = () => { xray = !xray; shell.material.opacity = xray ? 0.32 : 0.95; shell.material.depthWrite = !xray; syncBtns(); };
+  btn('xray').onclick = () => { xray = !xray; shell.material.opacity = xray ? 0.3 : 0.95; shell.material.depthWrite = !xray; syncBtns(); };
   btn('home').onclick = () => { camera.position.copy(HOME); controls.target.copy(TARGET); explodeTarget = 1; syncBtns(); };
   syncBtns(); setActive(null);
 

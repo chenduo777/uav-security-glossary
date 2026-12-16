@@ -99,7 +99,10 @@ function hero() {
     o.push(`</g></a>`);
   });
   o.push(`</svg>`);
-  return o.join('\n');
+  // 淺色底配色
+  const PAL = { '#07090d': '#f6f3ec', '#121a26': '#e6e1d6', '#101a28': '#ffffff', '#2a3a50': '#d3ccbc', '#e8f4f8': '#1c1f26',
+    '#4d6478': '#6b7483', '#5d7080': '#6b7483', '#3fd6ee': '#0e6e8c', '#0d1420': '#ffffff', 'rgba(255,255,255,.28)': 'rgba(28,31,38,.3)' };
+  return o.join('\n').replace(/#07090d|#121a26|#101a28|#2a3a50|#e8f4f8|#4d6478|#5d7080|#3fd6ee|#0d1420|rgba\(255,255,255,\.28\)/g, m => PAL[m]);
 }
 const HOT3D = [...HOT, [13, 'flight-time', '飛行電池', '最大運行 54 分鐘', 'OnSec p5（6.2.3）']];
 const hot3d = HOT3D.map(([n, id, title]) => `        <a class="hot" href="${link(id)}" data-term="${id}" aria-label="${esc(title)}">${n}</a>`).join('\n');
