@@ -83,7 +83,7 @@ if (stage >= 4) {
   const hot3d = [...html.matchAll(/class="hot" href="#t-([^"]+)" data-term="([^"]+)"/g)];
   ok(hot3d.length >= 10, `3D 熱點只有 ${hot3d.length} 個，至少 10`);
   for (const [, h, t] of hot3d) ok(h === t && gids.has(t), `3D 熱點 ${t} 連結不符或不在 GLOSSARY`);
-  ok(/<script type="module" src="assets\/uav3d.js"><\/script>/.test(html), '沒有載入 assets/uav3d.js');
+  ok(/<script type="module" src="assets\/uav3d.js\?v=[0-9a-f]{10}"><\/script>/.test(html), '沒有載入 assets/uav3d.js');
   let bundle = ''; try { bundle = read('assets/uav3d.js'); } catch {}
   ok(bundle.length > 100000 && bundle.includes('uav3d-defs'), 'assets/uav3d.js 不存在或不是打包後的模型程式');
 }

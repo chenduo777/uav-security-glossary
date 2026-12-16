@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { createHash } from 'node:crypto';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = p => readFileSync(join(root, p), 'utf8');
@@ -215,6 +216,7 @@ let html = read('src/page.html')
   .replace('{{SOURCES}}', () => sources)
   .replace('{{INDEX}}', () => index)
   .replace('{{JS}}', () => js)
+  .replace('{{BUNDLEV}}', () => createHash('sha256').update(read('assets/uav3d.js')).digest('hex').slice(0, 10))
   .replace(/\{\{TERMS:(\w+)\}\}/g, (_, ch) => termsFor(ch));
 if (/\{\{[A-Z]/.test(html)) throw new Error('還有沒替換的 placeholder');
 writeFileSync(join(root, 'index.html'), html);
