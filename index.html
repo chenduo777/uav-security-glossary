@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>無人機資安檢測 名詞全解｜看懂三份送測表單</title>
+<meta name="description" content="給初學者的無人機資安檢測名詞教學：用 IF800 實例，看懂 TTC 送測申請書、TTC 自我宣告表、OnSec 委託申請單的每一格。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#faf8f4; --panel:#ffffff; --ink:#1c1f26; --body:#333a45; --mut:#5d6675; --faint:#6b7483;
+  --rule:#e6e1d6; --rule2:#d3ccbc;
+  --teal:#0e6e8c; --teal-d:#0b5871; --amber:#a96812; --red:#b3362c; --green:#0c7a53; --blue:#1d55c4; --gold:#96742a;
+  --serif:"Noto Serif TC",Georgia,"Times New Roman","PMingLiU",serif;
+  --sans:"Noto Sans TC","Microsoft JhengHei","PingFang TC",-apple-system,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--paper);color:var(--body);line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+::selection{background:#dbeaf2}
+b,strong{color:var(--ink)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:#f1ede4;padding:1px 5px;border-radius:3px}
+
+/* masthead */
+.mast{border-top:6px solid var(--ink);padding:34px 0 0}
+.mast .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:12px}
+.mast .no{font-size:14px;letter-spacing:.18em;color:var(--faint)}
+h1{font-family:var(--serif);font-size:clamp(32px,6vw,56px);font-weight:800;line-height:1.22;color:var(--ink);margin:22px 0 10px}
+h1 .lt{color:var(--teal)}
+.standfirst{font-size:19px;color:var(--mut);max-width:780px;line-height:1.9}
+.byline{display:flex;gap:18px;flex-wrap:wrap;font-size:14.5px;color:var(--faint);letter-spacing:.06em;margin:16px 0 26px}
+.byline b{color:var(--mut);font-weight:600}
+
+/* nav */
+nav.toc{position:sticky;top:0;z-index:60;background:rgba(250,248,244,.97);border-top:1px solid var(--ink);border-bottom:1px solid var(--rule2)}
+nav.toc .in{max-width:1080px;margin:0 auto;padding:0 24px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
+nav.toc a{flex-shrink:0;font-size:14.5px;color:var(--mut);padding:12px 9px 10px;border-bottom:2px solid transparent;font-weight:600;white-space:nowrap}
+nav.toc a i{font-style:normal;font-family:var(--serif);color:var(--faint);margin-right:6px;font-size:14px}
+nav.toc a:hover{color:var(--ink);text-decoration:none}
+nav.toc a.on{color:var(--ink);border-bottom-color:var(--red)}
+#pbar{position:fixed;top:0;left:0;height:3px;background:var(--red);width:0;z-index:70}
+
+/* hero */
+figure.plate{margin:0 0 8px}
+#hero .svgbox{background:#07090d;border-radius:4px;overflow:hidden}
+#hero svg{display:block;width:100%;height:auto}
+#hero .hs{cursor:pointer}
+#hero .hs .dot{transition:r .15s}
+#hero .hs.on .dot,#hero .hs:hover .dot{fill:#ffd166}
+#hero .hs.on .card,#hero .hs:hover .card{stroke:#3fd6ee;fill:#13223a}
+#hero .part{transition:filter .15s,opacity .15s}
+#hero .part.on{filter:drop-shadow(0 0 6px #3fd6ee) brightness(1.5)}
+#hero .flow{stroke-dasharray:6 8;animation:flow 1.2s linear infinite}
+#hero .flow.rev{animation-direction:reverse}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@media (prefers-reduced-motion:reduce){#hero .flow{animation:none}}
+.hero-cap{background:#0d141f;color:#cfe3ec;padding:14px 18px;font-size:15px;min-height:60px;border-radius:0 0 4px 4px}
+.hero-cap b{color:#3fd6ee}
+.hero-cap .hint{color:#6b8aa3}
+.hero-list{display:none}
+@media(max-width:760px){
+  .hero-list{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+  .hero-list a{display:block;background:#101a28;color:#e8f4f8;padding:8px 10px;border-radius:4px;font-size:14px}
+  .hero-list a span{color:#3fd6ee;font-weight:800;margin-right:6px}
+}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--rule2);border-left:none;border-right:none;margin:30px 0 8px}
+.st{padding:18px 18px 16px;border-right:1px solid var(--rule)}
+.st:last-child{border-right:none}
+.st .v{font-family:var(--serif);font-size:30px;font-weight:800;color:var(--ink);line-height:1.2}
+.st .l{font-size:14px;color:var(--mut)}
+@media(max-width:880px){.stats{grid-template-columns:repeat(2,1fr)}.st{border-bottom:1px solid var(--rule)}.st:last-child{grid-column:span 2}}
+
+/* chapters */
+section{padding:56px 0 10px;border-bottom:1px solid var(--rule)}
+section:target,section{scroll-margin-top:52px}
+.ch-head{display:flex;gap:18px;align-items:baseline;margin-bottom:18px}
+.ch-no{font-family:var(--serif);font-size:44px;font-weight:800;color:var(--red);line-height:1}
+h2{font-family:var(--serif);font-size:clamp(25px,3.6vw,34px);font-weight:800;color:var(--ink);line-height:1.3}
+h3{font-family:var(--serif);font-size:21px;color:var(--ink);margin:30px 0 10px;padding-left:12px;border-left:4px solid var(--teal)}
+section p{margin:10px 0;max-width:860px}
+.why{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--red);padding:16px 20px;margin:12px 0 18px;font-size:16.5px}
+.why .big{display:block;font-family:var(--serif);font-size:20px;color:var(--ink);font-weight:700;margin-bottom:6px}
+ul.pts{margin:8px 0 8px 22px}
+ul.pts li{margin:4px 0}
+
+/* details / svg */
+details.fold{background:var(--panel);border:1px solid var(--rule);margin:14px 0;border-radius:3px}
+details.fold>summary{cursor:pointer;padding:12px 16px;font-weight:700;color:var(--ink);list-style:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::before{content:"＋";color:var(--teal);margin-right:8px;font-weight:800}
+details.fold[open]>summary::before{content:"－"}
+details.fold .svgbox{padding:6px 12px 14px}
+.svgbox svg{width:100%;height:auto;display:block}
+
+/* term cards */
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;margin:16px 0}
+.term{background:var(--panel);border:1px solid var(--rule);border-top:3px solid var(--teal);padding:14px 16px;scroll-margin-top:64px;font-size:15px}
+.term:target{border-top-color:var(--red);box-shadow:0 0 0 3px #f3d9d6}
+.term h4{font-family:var(--serif);font-size:18.5px;color:var(--ink);line-height:1.35}
+.term h4 .ab{font-family:var(--sans);font-size:13px;font-weight:700;color:#fff;background:var(--teal);padding:1px 7px;border-radius:3px;margin-left:6px;vertical-align:2px}
+.term .en{font-size:13px;color:var(--faint);margin-bottom:6px}
+.term .def{color:var(--body)}
+.term .ana{color:var(--mut);font-size:14.5px;margin-top:6px}
+.term .ana::before{content:"比喻　";color:var(--amber);font-weight:700}
+.term .fm{margin-top:8px;display:flex;flex-wrap:wrap;gap:5px}
+.chip{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:10px;border:1px solid var(--rule2);color:var(--mut);background:#fbfaf7;line-height:1.7}
+.chip.A{border-color:#b8d3de;color:var(--teal-d)}
+.chip.D{border-color:#cfe0c8;color:var(--green)}
+.chip.O{border-color:#e6d2b4;color:var(--amber)}
+.term .ex{margin-top:9px;padding-top:8px;border-top:1px dashed var(--rule2);font-size:14px}
+.term .ex b{color:var(--red);margin-right:4px}
+.src{font-size:12px;color:var(--faint);margin-left:4px;white-space:nowrap}
+
+/* tables */
+.tbl{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--panel)}
+th,td{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1ede4;color:var(--ink);font-weight:700;white-space:nowrap}
+td.q{font-weight:700;color:var(--ink);white-space:nowrap}
+td.na{color:#b5b0a5}
+
+/* clause cards */
+.clauses{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;margin:14px 0}
+.clause{background:var(--panel);border:1px solid var(--rule);padding:14px 16px;font-size:14.5px;position:relative}
+.clause .no{font-family:var(--serif);font-weight:800;font-size:22px;color:var(--teal)}
+.clause.c81 .no{color:var(--amber)}
+.clause.c82 .no{color:var(--red)}
+.clause h4{display:inline;font-family:var(--serif);font-size:18px;color:var(--ink);margin-left:8px}
+.clause .tag{position:absolute;top:14px;right:14px;font-size:12px;padding:1px 8px;border-radius:10px;background:#eef5f7;color:var(--teal-d)}
+.clause.c81 .tag{background:#f7efe2;color:var(--amber)}
+.clause.c82 .tag{background:#f8e9e7;color:var(--red)}
+.clause dl{margin-top:8px}
+.clause dt{font-weight:700;color:var(--mut);font-size:13px;margin-top:6px}
+.clause dd{margin:0}
+
+/* legend / index */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mut);margin:10px 0}
+#q{width:100%;max-width:520px;font-size:17px;padding:10px 14px;border:1px solid var(--rule2);border-radius:4px;background:#fff;font-family:inherit}
+#q:focus{outline:2px solid var(--teal);border-color:transparent}
+.idx{columns:3 260px;column-gap:28px;margin:16px 0;font-size:15px}
+.idx a{display:block;break-inside:avoid;padding:3px 0;border-bottom:1px dotted var(--rule)}
+.idx a .e{color:var(--faint);font-size:13px;margin-left:6px}
+.idx a[hidden]{display:none}
+#qn{color:var(--mut);font-size:14px;margin-left:10px}
+
+footer{padding:36px 0 60px;color:var(--faint);font-size:14px}
+footer p{margin:6px 0}
+
+</style>
+</head>
+<body>
+<div id="pbar"></div>
+
+<header class="mast"><div class="wrap">
+  <div class="row"><span class="no">無人機資安研究筆記 ・ 給初學者</span><span class="no">最近更新 2026 年 12 月</span></div>
+  <h1>看懂<span class="lt">無人機資安檢測</span><br>三份送測表單的每一個名詞</h1>
+  <p class="standfirst">從零開始：<b>飛控、GNSS、MAVLink、SHA-256、SBOM、AES-128</b> 這些字是什麼意思、為什麼表單要問、該去哪裡找答案。全站用 <b>IF800 四軸無人機</b>當實例示範怎麼填。</p>
+  <div class="byline">
+    <span><b>對象</b>　第一次接觸無人機資安送測的人</span>
+    <span><b>依據</b>　遙控無人機資安檢測規範 v2.0</span>
+    <span><b>性質</b>　教學整理，非官方文件</span>
+  </div>
+
+  <figure class="plate" id="hero">
+    <div class="svgbox"><svg viewBox="0 0 1500 840" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif" role="img" aria-label="無人機與地面控制站的互動解剖圖">
+<rect width="1500" height="840" fill="#07090d"/><g stroke="#121a26"><path d="M0 420h1500M375 0v840M750 0v840M1125 0v840"/></g>
+<text x="330" y="70" font-size="12" letter-spacing="4" fill="#4d6478" font-weight="700">UAV SYSTEM ・ 模擬解剖圖</text>
+<text x="330" y="94" font-size="22" font-weight="800" fill="#e8f4f8">一套無人機系統 = 天上的機體 ＋ 地上的控制站 ＋ 中間的無線鏈路</text>
+<g class="drone">
+<line x1="560" y1="420" x2="440" y2="300" stroke="#2c3b50" stroke-width="18" stroke-linecap="round"/>
+<line x1="560" y1="420" x2="680" y2="300" stroke="#2c3b50" stroke-width="18" stroke-linecap="round"/>
+<line x1="560" y1="420" x2="440" y2="540" stroke="#2c3b50" stroke-width="18" stroke-linecap="round"/>
+<line x1="560" y1="420" x2="680" y2="540" stroke="#2c3b50" stroke-width="18" stroke-linecap="round"/>
+<circle cx="440" cy="300" r="74" fill="#0e1622" stroke="#24364d" stroke-width="2" stroke-dasharray="4 6"/><circle cx="440" cy="300" r="16" fill="#2c3b50"/><g stroke="#4d6478" stroke-width="5" stroke-linecap="round"><line x1="380" y1="290" x2="500" y2="310"><animateTransform attributeName="transform" type="rotate" from="0 440 300" to="360 440 300" dur="0.9s" repeatCount="indefinite"/></line></g>
+<circle cx="680" cy="300" r="74" fill="#0e1622" stroke="#24364d" stroke-width="2" stroke-dasharray="4 6"/><circle cx="680" cy="300" r="16" fill="#2c3b50"/><g stroke="#4d6478" stroke-width="5" stroke-linecap="round"><line x1="620" y1="290" x2="740" y2="310"><animateTransform attributeName="transform" type="rotate" from="0 680 300" to="360 680 300" dur="0.9s" repeatCount="indefinite"/></line></g>
+<circle cx="440" cy="540" r="74" fill="#0e1622" stroke="#24364d" stroke-width="2" stroke-dasharray="4 6"/><circle cx="440" cy="540" r="16" fill="#2c3b50"/><g stroke="#4d6478" stroke-width="5" stroke-linecap="round"><line x1="380" y1="530" x2="500" y2="550"><animateTransform attributeName="transform" type="rotate" from="0 440 540" to="360 440 540" dur="0.9s" repeatCount="indefinite"/></line></g>
+<circle cx="680" cy="540" r="74" fill="#0e1622" stroke="#24364d" stroke-width="2" stroke-dasharray="4 6"/><circle cx="680" cy="540" r="16" fill="#2c3b50"/><g stroke="#4d6478" stroke-width="5" stroke-linecap="round"><line x1="620" y1="530" x2="740" y2="550"><animateTransform attributeName="transform" type="rotate" from="0 680 540" to="360 680 540" dur="0.9s" repeatCount="indefinite"/></line></g>
+<rect x="488" y="350" width="144" height="150" rx="18" fill="#152234" stroke="#35506f" stroke-width="2"/>
+<rect class="part p-bat" x="500" y="436" width="120" height="22" rx="4" fill="#1d2d42"/>
+<g class="part p-fc"><rect x="548" y="396" width="48" height="48" rx="4" fill="#1b4a5a" stroke="#3fd6ee"/><text x="572" y="425" text-anchor="middle" font-size="13" font-weight="800" fill="#bff3fb">FC</text></g>
+<g class="part p-fw"><rect x="502" y="398" width="40" height="28" rx="3" fill="#2a2440" stroke="#9b8cff"/><text x="522" y="417" text-anchor="middle" font-size="12" font-weight="800" fill="#d6ceff">{ }</text></g>
+<g class="part p-gnss"><circle cx="520" cy="332" r="20" fill="#2b3a25" stroke="#9ad06b" stroke-width="2"/><circle cx="600" cy="332" r="20" fill="#2b3a25" stroke="#9ad06b" stroke-width="2"/><text x="560" y="304" text-anchor="middle" font-size="11" fill="#9ad06b">GNSS ×2</text></g>
+<g class="part p-comm"><rect x="594" y="460" width="36" height="24" rx="3" fill="#3a2b1d" stroke="#f0a04b"/><line x1="625" y1="462" x2="660" y2="420" stroke="#f0a04b" stroke-width="2"/><circle cx="660" cy="420" r="4" fill="#f0a04b"/></g>
+<g class="part p-rid"><rect x="494" y="462" width="28" height="18" rx="3" fill="#232f45" stroke="#7aa7ff"/></g>
+<g class="part p-pay"><circle cx="560" cy="520" r="18" fill="#1a1f2b" stroke="#c8d3e0" stroke-width="2"/><circle cx="560" cy="520" r="7" fill="#3fd6ee"/></g>
+</g>
+<g class="part p-link"><path d="M664 410 Q 770 200 880 400" fill="none" stroke="#1f6f86" stroke-width="3"/>
+<path class="flow" d="M664 410 Q 770 200 880 400" fill="none" stroke="#3fd6ee" stroke-width="3"/>
+<path class="flow rev" d="M672 418 Q 770 222 872 408" fill="none" stroke="#9ad06b" stroke-width="2" opacity=".8"/></g>
+<text x="700" y="232" font-size="12" fill="#6b8aa3">指令 ↓　遙測 ↑</text>
+<g class="part p-lock"><rect x="826" y="288" width="22" height="18" rx="3" fill="#ffd166"/><path d="M830 289 v-6 a7 7 0 0 1 14 0 v6" fill="none" stroke="#ffd166" stroke-width="3"/></g>
+<g class="part p-gcs"><rect x="860" y="350" width="230" height="150" rx="22" fill="#1a2433" stroke="#4d6478" stroke-width="2"/>
+<circle cx="884" cy="470" r="14" fill="#2c3b50" stroke="#6b8aa3"/><circle cx="1066" cy="470" r="14" fill="#2c3b50" stroke="#6b8aa3"/></g>
+<g class="part p-screen"><rect x="900" y="362" width="150" height="96" rx="4" fill="#0c2a33" stroke="#3fd6ee"/>
+<path d="M912 440 l25 -30 l22 18 l30 -34 l25 20" fill="none" stroke="#3fd6ee" stroke-width="2"/><text x="912" y="378" font-size="11" fill="#9fdcea" font-weight="700">IGC</text></g>
+<g class="part p-auth"><rect x="1016" y="368" width="28" height="22" rx="3" fill="#13223a" stroke="#ff8fa3"/><text x="1030" y="384" text-anchor="middle" font-size="11" fill="#ff8fa3">***</text></g>
+<g class="part p-port"><rect x="848" y="378" width="40" height="16" rx="3" fill="#13223a" stroke="#9ad06b"/><text x="868" y="390" text-anchor="middle" font-size="9.5" fill="#9ad06b">:14550</text></g>
+<text x="975" y="540" text-anchor="middle" font-size="13" fill="#6b8aa3">GS-ONE 手持地面站（兼作遙控器）</text>
+<text x="560" y="640" text-anchor="middle" font-size="13" fill="#6b8aa3">IF800 四軸多旋翼（俯視）</text>
+<text x="330" y="790" font-size="12" fill="#5d7080">示意圖，非實際比例。零件與數值依 IF800 公開規格表；「需廠商提供」表示公開資料查不到。</text>
+<a href="#t-gnss" aria-label="衛星定位 GNSS"><g class="hs" data-term="gnss" data-part="p-gnss">
+<path d="M294 169 L520 332" stroke="rgba(255,255,255,.28)" stroke-width="1.1" fill="none"/>
+<rect class="card" x="24" y="120" width="270" height="98" rx="6" fill="#101a28" stroke="#2a3a50"/>
+<circle cx="46" cy="146" r="12" fill="#3fd6ee"/><text x="46" y="151" text-anchor="middle" font-size="13" font-weight="800" fill="#0d1420">1</text>
+<text x="66" y="151" font-size="15" font-weight="800" fill="#e8f4f8">衛星定位 GNSS</text>
+<text x="66" y="176" font-size="13" font-weight="700" fill="#3fd6ee">IF800：雙 Here4（u-blox F9P）</text>
+<text x="66" y="198" font-size="11.5" fill="#6b8aa3">申請書 p3</text>
+<circle class="dot" cx="520" cy="332" r="13" fill="#3fd6ee" stroke="#0d1420" stroke-width="2.5"/><text x="520" y="337" text-anchor="middle" font-size="13" font-weight="800" fill="#0d1420" pointer-events="none">1</text>
+</g></a>
+<a href="#t-ardupilot" aria-label="飛控韌體"><g class="hs" data-term="ardupilot" data-part="p-fw">
+<path d="M294 281 L522 412" stroke="rgba(255,255,255,.28)" stroke-width="1.1" fill="none"/>
+<rect class="card" x="24" y="232" width="270" height="98" rx="6" fill="#101a28" stroke="#2a3a50"/>
+<circle cx="46" cy="258" r="12" fill="#3fd6ee"/><text x="46" y="263" text-anchor="middle" font-size="13" font-weight="800" fill="#0d1420">2</text>
+<text x="66" y="263" font-size="15" font-weight="800" fill="#e8f4f8">飛控韌體</text>
+<text x="66" y="288" font-size="13" font-weight="700" fill="#3fd6ee">IF800：ArduPilot 4.5.6</text>
+<text x="66" y="310" font-size="11.5" fill="#6b8aa3">自宣表 p1・OnSec p3</text>
+<circle class="dot" cx="522" cy="412" r="13" fill="#3fd6ee" stroke="#0d1420" stroke-width="2.5"/><text x="522" y="417" text-anchor="middle" font-size="13" font-weight="800" fill="#0d1420" pointer-events="none">2</text>
+</g></a>
+<a href="#t-fc" aria-label="飛行控制模組（飛控）"><g class="hs" data-term="fc" data-part="p-fc">
+<path d="M294 393 L572 420" stroke="rgba(255,255,255,.28)" stroke-width="1.1" fill="none"/>
+<rect class="card" x="24" y="344" width="270" height="98" rx="6" fill="#101a28" stroke="#2a3a50"/>
+<circle cx="46" cy="370" r="12" fill="#3fd6ee"/><text x="46" y="375" text-anchor="middle" font-size="13" font-weight="800" fill="#0d1420">3</text>
+<text x="66" y="375" font-size="15" font-weight="800" fill="#e8f4f8">飛行控制模組（飛控）</text>
+<text x="66" y="400" font-size="13" font-weight="700" fill="#3fd6ee">IF800：Cube Orange+</text>
+<text x="66" y="422" font-size="11.5" fill="#6b8aa3">申請書 p3・自宣表 p1</text>
+<circle class="dot" cx="572" cy="420" r="13" fill="#3fd6ee" stroke="#0d1420" stroke-width="2.5"/><text x="572" y="425" text-anchor="middle" font-size="13" font-weight="800" fill="#0d1420" pointer-events="none">3</text>
+</g></a>
+<a href="#t-remote-id" aria-label="遠端識別 Remote ID"><g class="hs" data-term="remote-id" data-part="p-rid">
+<path d="M294 505 L508 470" stroke="rgba(255,255,255,.28)" stroke-width="1.1" fill="none"/>
+<rect class="card" x="24" y="456" width="270" height="98" rx="6" fill="#101a28" stroke="#2a3a50"/>
+<circle cx="46" cy="482" r="12" fill="#3fd6ee"/><text x="46" y="487" text-anchor="middle" font-size="13" font-weight="800" fill="#0d1420">4</text>
+<text x="66" y="487" font-size="15" font-weight="800" fill="#e8f4f8">遠端識別 Remote ID</text>
+<text x="66" y="512" font-size="13" font-weight="700" fill="#3fd6ee">IF800：nRF52840 藍牙晶片</text>
+<text x="66" y="534" font-size="11.5" fill="#6b8aa3">規格表</text>
+<circle class="dot" cx="508" cy="470" r="13" fill="#3fd6ee" stroke="#0d1420" stroke-width="2.5"/><text x="508" y="475" text-anchor="middle" font-size="13" font-weight="800" fill="#0d1420" pointer-events="none">4</text>
+</g></a>
+<a href="#t-comm-module" aria-label="通訊模組（機載）"><g class="hs" data-term="comm-module" data-part="p-comm">
+<path d="M294 617 L612 470" stroke="rgba(255,255,255,.28)" stroke-width="1.1" fill="none"/>
+<rect class="card" x="24" y="568" width="270" height="98" rx="6" fill="#101a28" stroke="#2a3a50"/>
+<circle cx="46" cy="594" r="12" fill="#3fd6ee"/><text x="46" y="599" text-anchor="middle" font-size="13" font-weight="800" fill="#0d1420">5</text>
+<text x="66" y="599" font-size="15" font-weight="800" fill="#e8f4f8">通訊模組（機載）</text>
+<text x="66" y="624" font-size="13" font-weight="700" fill="#3fd6ee">IF800：需廠商提供</text>
+<text x="66" y="646" font-size="11.5" fill="#6b8aa3">申請書 p3–4</text>
+<circle class="dot" cx="612" cy="470" r="13" fill="#3fd6ee" stroke="#0d1420" stroke-width="2.5"/><text x="612" y="475" text-anchor="middle" font-size="13" font-weight="800" fill="#0d1420" pointer-events="none">5</text>
+</g></a>
+<a href="#t-payload" aria-label="酬載／攝影"><g class="hs" data-term="payload" data-part="p-pay">
+<path d="M294 729 L560 520" stroke="rgba(255,255,255,.28)" stroke-width="1.1" fill="none"/>
+<rect class="card" x="24" y="680" width="270" height="98" rx="6" fill="#101a28" stroke="#2a3a50"/>
+<circle cx="46" cy="706" r="12" fill="#3fd6ee"/><text x="46" y="711" text-anchor="middle" font-size="13" font-weight="800" fill="#0d1420">6</text>
+<text x="66" y="711" font-size="15" font-weight="800" fill="#e8f4f8">酬載／攝影</text>
+<text x="66" y="736" font-size="13" font-weight="700" fill="#3fd6ee">IF800：可換裝，相機未寫</text>
+<text x="66" y="758" font-size="11.5" fill="#6b8aa3">自宣表 p2</text>
+<circle class="dot" cx="560" cy="520" r="13" fill="#3fd6ee" stroke="#0d1420" stroke-width="2.5"/><text x="560" y="525" text-anchor="middle" font-size="13" font-weight="800" fill="#0d1420" pointer-events="none">6</text>
+</g></a>
+<a href="#t-mavlink" aria-label="通訊協定 MAVLink"><g class="hs" data-term="mavlink" data-part="p-link">
+<path d="M1206 169 L760 252" stroke="rgba(255,255,255,.28)" stroke-width="1.1" fill="none"/>
+<rect class="card" x="1206" y="120" width="270" height="98" rx="6" fill="#101a28" stroke="#2a3a50"/>
+<circle cx="1228" cy="146" r="12" fill="#3fd6ee"/><text x="1228" y="151" text-anchor="middle" font-size="13" font-weight="800" fill="#0d1420">7</text>
+<text x="1248" y="151" font-size="15" font-weight="800" fill="#e8f4f8">通訊協定 MAVLink</text>
+<text x="1248" y="176" font-size="13" font-weight="700" fill="#3fd6ee">IF800：2.4 GHz 鏈路</text>
+<text x="1248" y="198" font-size="11.5" fill="#6b8aa3">申請書 p4</text>
+<circle class="dot" cx="760" cy="252" r="13" fill="#3fd6ee" stroke="#0d1420" stroke-width="2.5"/><text x="760" y="257" text-anchor="middle" font-size="13" font-weight="800" fill="#0d1420" pointer-events="none">7</text>
+</g></a>
+<a href="#t-encryption" aria-label="無線通訊加密"><g class="hs" data-term="encryption" data-part="p-lock">
+<path d="M1206 281 L812 300" stroke="rgba(255,255,255,.28)" stroke-width="1.1" fill="none"/>
+<rect class="card" x="1206" y="232" width="270" height="98" rx="6" fill="#101a28" stroke="#2a3a50"/>
+<circle cx="1228" cy="258" r="12" fill="#3fd6ee"/><text x="1228" y="263" text-anchor="middle" font-size="13" font-weight="800" fill="#0d1420">8</text>
+<text x="1248" y="263" font-size="15" font-weight="800" fill="#e8f4f8">無線通訊加密</text>
+<text x="1248" y="288" font-size="13" font-weight="700" fill="#3fd6ee">IF800：AES-128／FIPS 140-3</text>
+<text x="1248" y="310" font-size="11.5" fill="#6b8aa3">自宣表 p2・OnSec p4</text>
+<circle class="dot" cx="812" cy="300" r="13" fill="#3fd6ee" stroke="#0d1420" stroke-width="2.5"/><text x="812" y="305" text-anchor="middle" font-size="13" font-weight="800" fill="#0d1420" pointer-events="none">8</text>
+</g></a>
+<a href="#t-port" aria-label="通訊埠 Port"><g class="hs" data-term="port" data-part="p-port">
+<path d="M1206 393 L868 352" stroke="rgba(255,255,255,.28)" stroke-width="1.1" fill="none"/>
+<rect class="card" x="1206" y="344" width="270" height="98" rx="6" fill="#101a28" stroke="#2a3a50"/>
+<circle cx="1228" cy="370" r="12" fill="#3fd6ee"/><text x="1228" y="375" text-anchor="middle" font-size="13" font-weight="800" fill="#0d1420">9</text>
+<text x="1248" y="375" font-size="15" font-weight="800" fill="#e8f4f8">通訊埠 Port</text>
+<text x="1248" y="400" font-size="13" font-weight="700" fill="#3fd6ee">IF800：UDP 14550</text>
+<text x="1248" y="422" font-size="11.5" fill="#6b8aa3">自宣表 p1・OnSec p5</text>
+<circle class="dot" cx="868" cy="352" r="13" fill="#3fd6ee" stroke="#0d1420" stroke-width="2.5"/><text x="868" y="357" text-anchor="middle" font-size="13" font-weight="800" fill="#0d1420" pointer-events="none">9</text>
+</g></a>
+<a href="#t-authn" aria-label="身分鑑別"><g class="hs" data-term="authn" data-part="p-auth">
+<path d="M1206 505 L1030 380" stroke="rgba(255,255,255,.28)" stroke-width="1.1" fill="none"/>
+<rect class="card" x="1206" y="456" width="270" height="98" rx="6" fill="#101a28" stroke="#2a3a50"/>
+<circle cx="1228" cy="482" r="12" fill="#3fd6ee"/><text x="1228" y="487" text-anchor="middle" font-size="13" font-weight="800" fill="#0d1420">10</text>
+<text x="1248" y="487" font-size="15" font-weight="800" fill="#e8f4f8">身分鑑別</text>
+<text x="1248" y="512" font-size="13" font-weight="700" fill="#3fd6ee">IF800：需廠商提供</text>
+<text x="1248" y="534" font-size="11.5" fill="#6b8aa3">自宣表 p2・OnSec p5</text>
+<circle class="dot" cx="1030" cy="380" r="13" fill="#3fd6ee" stroke="#0d1420" stroke-width="2.5"/><text x="1030" y="385" text-anchor="middle" font-size="13" font-weight="800" fill="#0d1420" pointer-events="none">10</text>
+</g></a>
+<a href="#t-gcs-sw" aria-label="地面站軟體"><g class="hs" data-term="gcs-sw" data-part="p-screen">
+<path d="M1206 617 L955 418" stroke="rgba(255,255,255,.28)" stroke-width="1.1" fill="none"/>
+<rect class="card" x="1206" y="568" width="270" height="98" rx="6" fill="#101a28" stroke="#2a3a50"/>
+<circle cx="1228" cy="594" r="12" fill="#3fd6ee"/><text x="1228" y="599" text-anchor="middle" font-size="13" font-weight="800" fill="#0d1420">11</text>
+<text x="1248" y="599" font-size="15" font-weight="800" fill="#e8f4f8">地面站軟體</text>
+<text x="1248" y="624" font-size="13" font-weight="700" fill="#3fd6ee">IF800：IGC 1.6.13</text>
+<text x="1248" y="646" font-size="11.5" fill="#6b8aa3">自宣表 p1・OnSec p3</text>
+<circle class="dot" cx="955" cy="418" r="13" fill="#3fd6ee" stroke="#0d1420" stroke-width="2.5"/><text x="955" y="423" text-anchor="middle" font-size="13" font-weight="800" fill="#0d1420" pointer-events="none">11</text>
+</g></a>
+<a href="#t-gcs" aria-label="地面控制站 GCS"><g class="hs" data-term="gcs" data-part="p-gcs">
+<path d="M1206 729 L975 500" stroke="rgba(255,255,255,.28)" stroke-width="1.1" fill="none"/>
+<rect class="card" x="1206" y="680" width="270" height="98" rx="6" fill="#101a28" stroke="#2a3a50"/>
+<circle cx="1228" cy="706" r="12" fill="#3fd6ee"/><text x="1228" y="711" text-anchor="middle" font-size="13" font-weight="800" fill="#0d1420">12</text>
+<text x="1248" y="711" font-size="15" font-weight="800" fill="#e8f4f8">地面控制站 GCS</text>
+<text x="1248" y="736" font-size="13" font-weight="700" fill="#3fd6ee">IF800：Aerora GS-ONE</text>
+<text x="1248" y="758" font-size="11.5" fill="#6b8aa3">申請書 p6・OnSec p2</text>
+<circle class="dot" cx="975" cy="500" r="13" fill="#3fd6ee" stroke="#0d1420" stroke-width="2.5"/><text x="975" y="505" text-anchor="middle" font-size="13" font-weight="800" fill="#0d1420" pointer-events="none">12</text>
+</g></a>
+</svg></div>
+    <figcaption class="hero-cap" id="herocap" aria-live="polite"><span class="hint">滑鼠移到編號上看說明（手機請點下方列表），點一下跳到名詞解釋。</span></figcaption>
+    <div class="hero-list"><a href="#t-gnss"><span>1</span>衛星定位 GNSS</a><a href="#t-ardupilot"><span>2</span>飛控韌體</a><a href="#t-fc"><span>3</span>飛行控制模組（飛控）</a><a href="#t-remote-id"><span>4</span>遠端識別 Remote ID</a><a href="#t-comm-module"><span>5</span>通訊模組（機載）</a><a href="#t-payload"><span>6</span>酬載／攝影</a><a href="#t-mavlink"><span>7</span>通訊協定 MAVLink</a><a href="#t-encryption"><span>8</span>無線通訊加密</a><a href="#t-port"><span>9</span>通訊埠 Port</a><a href="#t-authn"><span>10</span>身分鑑別</a><a href="#t-gcs-sw"><span>11</span>地面站軟體</a><a href="#t-gcs"><span>12</span>地面控制站 GCS</a></div>
+  </figure>
+
+  <div class="stats">
+    <div class="st"><div class="v">3 份</div><div class="l">送測表單（TTC ×2、OnSec ×1）</div></div>
+    <div class="st"><div class="v">18 頁</div><div class="l">表單總頁數</div></div>
+    <div class="st"><div class="v">18 條</div><div class="l">檢測條文（6.2.1～8.2.6）</div></div>
+    <div class="st"><div class="v">99 個</div><div class="l">名詞解釋</div></div>
+    <div class="st"><div class="v">6 種</div><div class="l">來源標記（文件→網路→判斷→廠商）</div></div>
+  </div>
+</div></header>
+
+<nav class="toc"><div class="in">
+  <a href="#overview"><i>01</i>全貌</a>
+  <a href="#levels"><i>02</i>檢測等級</a>
+  <a href="#uav"><i>03</i>無人機本體</a>
+  <a href="#gcs"><i>04</i>地面控制站</a>
+  <a href="#firmware"><i>05</i>軟體與韌體</a>
+  <a href="#network"><i>06</i>通訊與網路</a>
+  <a href="#auth"><i>07</i>帳密與加密</a>
+  <a href="#clauses"><i>08</i>條文逐條</a>
+  <a href="#safety"><i>09</i>定位與失聯</a>
+  <a href="#forms"><i>10</i>填表實戰</a>
+  <a href="#index"><i>索</i>名詞索引</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ============ 01 ============ -->
+<section id="overview">
+  <div class="ch-head"><div class="ch-no">01</div><h2>全貌：誰訂規則、誰來考、要交什麼</h2></div>
+  <div class="why"><span class="big">無人機資安檢測，就是請實驗室幫你的產品「考試」。</span>
+    數位發展部和交通部訂了一本《遙控無人機資安檢測規範》（考試範圍），實驗室照著考（TTC、OnSec 等），通過後拿到合格報告，再登錄到民航局的系統。三份表單就是「報名表」加「自我介紹」。</div>
+
+  <h3>一張圖看送測流程</h3>
+  <details class="fold" open><summary>圖：從準備資料到拿到合格報告</summary>
+  <div class="svgbox"><svg viewBox="0 0 960 190" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8b94a3"/></marker></defs>
+    <g font-size="15" text-anchor="middle">
+      <rect x="10" y="40" width="160" height="90" rx="6" fill="#eef5f7" stroke="#0e6e8c"/><text x="90" y="75" font-weight="700" fill="#1c1f26">① 收集原廠資料</text><text x="90" y="100" font-size="12.5" fill="#5d6675">規格表、元件規格書</text><text x="90" y="118" font-size="12.5" fill="#5d6675">韌體檔、APK</text>
+      <rect x="200" y="40" width="160" height="90" rx="6" fill="#eef5f7" stroke="#0e6e8c"/><text x="280" y="75" font-weight="700" fill="#1c1f26">② 填寫表單</text><text x="280" y="100" font-size="12.5" fill="#5d6675">申請書＋自我宣告</text><text x="280" y="118" font-size="12.5" fill="#5d6675">本站教的就是這步</text>
+      <rect x="390" y="40" width="160" height="90" rx="6" fill="#f7efe2" stroke="#a96812"/><text x="470" y="75" font-weight="700" fill="#1c1f26">③ 送實驗室</text><text x="470" y="100" font-size="12.5" fill="#5d6675">實機＋地面站</text><text x="470" y="118" font-size="12.5" fill="#5d6675">TTC／OnSec</text>
+      <rect x="580" y="40" width="160" height="90" rx="6" fill="#f7efe2" stroke="#a96812"/><text x="660" y="75" font-weight="700" fill="#1c1f26">④ 逐條檢測</text><text x="660" y="100" font-size="12.5" fill="#5d6675">第 6 章＋增項</text><text x="660" y="118" font-size="12.5" fill="#5d6675">比對你宣告的內容</text>
+      <rect x="770" y="40" width="180" height="90" rx="6" fill="#e7f3ec" stroke="#0c7a53"/><text x="860" y="75" font-weight="700" fill="#1c1f26">⑤ 合格報告</text><text x="860" y="100" font-size="12.5" fill="#5d6675">登錄民航局</text><text x="860" y="118" font-size="12.5" fill="#5d6675">指定資訊系統</text>
+    </g>
+    <g stroke="#8b94a3" stroke-width="2" marker-end="url(#ar)"><line x1="172" y1="85" x2="196" y2="85"/><line x1="362" y1="85" x2="386" y2="85"/><line x1="552" y1="85" x2="576" y2="85"/><line x1="742" y1="85" x2="766" y2="85"/></g>
+    <text x="10" y="165" font-size="13" fill="#b3362c">關鍵：實驗室會「驗證你寫的」。表單上宣告 UDP 14550，掃出來卻多開了 22 埠，就是問題。</text>
+  </svg></div></details>
+
+  <h3>三份表單是什麼關係</h3>
+  <div class="tbl"><table>
+    <tr><th>表單</th><th>實驗室</th><th>頁數</th><th>主要內容</th></tr>
+    <tr><td class="q">送測申請書暨產品測試資訊需求 v1.4</td><td>TTC</td><td>7</td><td>廠商資訊、無人機零件清單（含晶片和國家）、各測項要交的資料</td></tr>
+    <tr><td class="q">遙控無人機資安檢測自我宣告表 Rev.1.4</td><td>TTC</td><td>3</td><td>規範附錄 C 的自我宣告：軟韌體版本與雜湊、通訊埠、帳密、加密</td></tr>
+    <tr><td class="q">OnSec_FT_140 委託申請單 v3.0</td><td>OnSec</td><td>8</td><td>委託資訊＋自我宣告（第 3–4 頁）＋各條文要交的資料（第 5–8 頁）</td></tr>
+  </table></div>
+  <p>OnSec 申請單第 3–4 頁和 TTC 自我宣告表第 1–2 頁問的是<b>同一組問題</b>，答案要一致。第 10 章有完整對照表。</p>
+  <h3>本章名詞</h3>
+<div class="terms">
+<article class="term" id="t-spec">
+  <h4>遙控無人機資安檢測規範</h4>
+  <div class="en">Cybersecurity Testing Specification for Remote-Controlled UAVs</div>
+  <p class="def">數位發展部與交通部發布的檢測標準，規定無人機、地面控制站要測哪些資安項目。現行版本 v2.0（115 年 4 月 30 日）。</p>
+  <p class="ana">像汽車的驗車標準：實驗室照著這本逐條檢查，通過才發合格報告。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p1・檢測基準</span><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p1・檢測標準</span></div>
+  <div class="ex"><b>IF800</b>遙控無人機資安檢測規範 v2.0（表單已印好）<span class="src" title="原廠規格表或元件規格書有寫">📄 文件</span></div>
+</article>
+<article class="term" id="t-report">
+  <h4>合格報告</h4>
+  <div class="en">Test Report</div>
+  <p class="def">實驗室檢測通過後出具的報告，依《遙控無人機管理規則》要登錄到民航局指定的資訊系統。</p>
+  <p class="ana">驗車通過後的那張合格證明。</p>
+  
+  
+</article>
+<article class="term" id="t-ttc">
+  <h4>台灣電子檢驗中心<span class="ab">TTC</span></h4>
+  <div class="en">Taiwan Testing and Certification Center</div>
+  <p class="def">國內的檢測驗證機構，設有無人機資安檢測實驗室。本站的「送測申請書」和「自我宣告表」都是 TTC 的表單。</p>
+  <p class="ana">你把無人機送去「考試」的考場之一。</p>
+  <div class="fm"><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p1・整份表單</span><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p1・整份表單</span></div>
+  
+</article>
+<article class="term" id="t-onsec">
+  <h4>OnSec 實驗室</h4>
+  <div class="en">OnSec</div>
+  <p class="def">另一間無人機資安檢測實驗室，表單編號 OnSec_FT_140。它的委託申請單把「自我宣告」和「各條文要交的資料」合在同一份。</p>
+  <p class="ana">另一個考場，報名表格式不同，但考的是同一本規範。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p1・整份表單</span></div>
+  
+</article>
+<article class="term" id="t-self-declare">
+  <h4>自我宣告表</h4>
+  <div class="en">Self-Declaration Form</div>
+  <p class="def">送測者自己填寫並負責的產品資訊：軟韌體版本、開放的通訊埠、登入方式、加密方式等。規範附錄 C 規定要附上。</p>
+  <p class="ana">考試前交的「自我介紹」，實驗室會依你寫的內容去驗證。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p1・整份表單</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p3・產品自我宣告資訊</span></div>
+  
+</article>
+<article class="term" id="t-applicant-role">
+  <h4>製造商／進口商／經銷商</h4>
+  <div class="en">Manufacturer / Importer / Distributor</div>
+  <p class="def">送測者和這台產品的關係。自己做的勾製造商，從國外買進來賣的勾進口商。</p>
+  <p class="ana">你是「做菜的人」、「進口食材的人」還是「賣菜的人」。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p1・送測者/受測單位</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p3・廠商/受測單位</span></div>
+  <div class="ex"><b>IF800</b>進口商（示範情境；IF800 為美國原廠產品）<span class="src" title="送測案件本身的設定（例如申請範圍），不是產品文件內容">📥 示範情境</span></div>
+</article>
+<article class="term" id="t-serial">
+  <h4>測試件序號<span class="ab">S/N</span></h4>
+  <div class="en">Serial Number</div>
+  <p class="def">送去實驗室那一台實機的序號，讓報告能對應到具體的機器。</p>
+  <p class="ana">像車子的車身號碼。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p1・無人機本體 測試件序號</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p2・地面控制站 測試件序號</span></div>
+  <div class="ex"><b>IF800</b>需廠商提供<span class="src" title="公開資料拿不到，要向原廠索取或實測">🔒 需廠商提供</span></div>
+</article>
+<article class="term" id="t-hw-version">
+  <h4>硬體版本<span class="ab">HW Rev</span></h4>
+  <div class="en">Hardware Revision</div>
+  <p class="def">電路板或機身設計的版次。零件清單不等於硬體版本，文件沒寫就要向原廠問。</p>
+  <p class="ana">同一款手機的「第一批」和「改版後」。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p1・無人機本體 硬體版本</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p2・地面控制站 硬體版本</span></div>
+  <div class="ex"><b>IF800</b>留空，規格表只有零件清單<span class="src" title="公開資料拿不到，要向原廠索取或實測">🔒 需廠商提供</span></div>
+</article>
+<article class="term" id="t-ndaa">
+  <h4>NDAA 合規<span class="ab">NDAA</span></h4>
+  <div class="en">NDAA Compliant</div>
+  <p class="def">符合美國《國防授權法》對無人機零組件來源的限制（主要是排除特定國家製造的關鍵零件）。不是表單欄位，但常出現在規格表。</p>
+  <p class="ana">產品上的「無特定產地零件」標示。</p>
+  
+  <div class="ex"><b>IF800</b>IF800 規格表寫「Ships NDAA compliant」<span class="src" title="原廠規格表或元件規格書有寫">📄 文件</span></div>
+</article>
+<article class="term" id="t-blue-uas">
+  <h4>Blue UAS 清單</h4>
+  <div class="en">Blue UAS</div>
+  <p class="def">美國國防部審查通過、可供美國政府採購的無人機清單。</p>
+  <p class="ana">美國政府的「合格供應商名冊」。</p>
+  
+  <div class="ex"><b>IF800</b>規格表寫「Blue UAS cleared in standard GS-ONE configuration」<span class="src" title="原廠規格表或元件規格書有寫">📄 文件</span></div>
+</article>
+</div>
+</section>
+
+<!-- ============ 02 ============ -->
+<section id="levels">
+  <div class="ch-head"><div class="ch-no">02</div><h2>檢測範圍與等級：第 6 章、8.1、8.2</h2></div>
+  <div class="why"><span class="big">規範像一棟三層樓，要先過一樓才能上二樓。</span>
+    第 6 章是每台必考；8.1 一般安全要求是加考，要搭配第 6 章；8.2 特殊安全要求要再搭配 8.1。業界俗稱「初階／中階／高階」。</div>
+  <details class="fold" open><summary>圖：三層檢測範圍</summary>
+  <div class="svgbox"><svg viewBox="0 0 960 300" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif" font-size="14">
+    <rect x="20" y="200" width="920" height="80" fill="#eef5f7" stroke="#0e6e8c"/>
+    <text x="40" y="230" font-size="18" font-weight="800" fill="#0e6e8c">第 6 章 基本項目（初階）</text>
+    <text x="40" y="258" fill="#333a45">6.2 系統安全：身分鑑別、服務埠、異常流量 ｜ 6.3 軟體：惡意程式、弱點掃描 ｜ 6.4 無線通訊 ｜ 6.5 韌體更新</text>
+    <rect x="120" y="110" width="720" height="80" fill="#f7efe2" stroke="#a96812"/>
+    <text x="140" y="140" font-size="18" font-weight="800" fill="#a96812">＋8.1 一般安全要求增項（中階）</text>
+    <text x="140" y="168" fill="#333a45">定位強化、定位干擾、行動 APP 標章、通訊失效處理、韌體已知漏洞</text>
+    <rect x="220" y="20" width="520" height="80" fill="#f8e9e7" stroke="#b3362c"/>
+    <text x="240" y="50" font-size="18" font-weight="800" fill="#b3362c">＋8.2 特殊安全要求增項（高階）</text>
+    <text x="240" y="78" fill="#333a45">數據儲存、命令連結認證、除錯介面、原始碼、SBOM、軟體更新</text>
+  </svg></div></details>
+  <p>本站的 IF800 示範情境申請的是<b>中階</b>：第 6 章＋8.1。所以三份表單中所有 8.2 的欄位都<b>留空</b>，不是漏填。</p>
+  <h3>本章名詞</h3>
+<div class="terms">
+<article class="term" id="t-ch6">
+  <h4>第 6 章 基本項目</h4>
+  <div class="en">Basic Requirements</div>
+  <p class="def">每台都要測的基本檢測：系統安全（6.2）、軟體安全（6.3）、通訊安全（6.4）、韌體安全（6.5）。</p>
+  <p class="ana">必考科目。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p1・送測級別 ☐基本項目</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p5・條文要求 6.2.1～6.3.2</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p6・6.4.1、6.5.1</span></div>
+  <div class="ex"><b>IF800</b>有送測（示範情境）<span class="src" title="送測案件本身的設定（例如申請範圍），不是產品文件內容">📥 示範情境</span></div>
+</article>
+<article class="term" id="t-ch81">
+  <h4>8.1 一般安全要求增項</h4>
+  <div class="en">General Security Add-on</div>
+  <p class="def">選考的增項，要搭配第 6 章一起測：衛星定位強化、定位干擾處理、行動 APP 標章、通訊失效處理、韌體已知漏洞。</p>
+  <p class="ana">加考科目第一級。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p1・送測級別 ☐一般安全要求增項</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p7・8.1.3～8.1.5</span></div>
+  <div class="ex"><b>IF800</b>有送測（示範情境為中階）<span class="src" title="送測案件本身的設定（例如申請範圍），不是產品文件內容">📥 示範情境</span></div>
+</article>
+<article class="term" id="t-ch82">
+  <h4>8.2 特殊安全要求增項</h4>
+  <div class="en">Special Security Add-on</div>
+  <p class="def">最深的增項，要搭配第 6 章和 8.1：數據儲存、命令連結認證、除錯介面、原始碼掃描、SBOM、軟體更新。</p>
+  <p class="ana">加考科目第二級，要先考過第一級。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p1・送測級別 ☐特殊安全要求增項</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p7・8.2.1～8.2.5</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p8・8.2.6</span><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p7・整頁</span></div>
+  <div class="ex"><b>IF800</b>示範情境不送測，全部留空<span class="src" title="送測案件本身的設定（例如申請範圍），不是產品文件內容">📥 示範情境</span></div>
+</article>
+<article class="term" id="t-tiers">
+  <h4>初階／中階／高階</h4>
+  <div class="en">Basic / Intermediate / Advanced</div>
+  <p class="def">業界常用的分級說法，源自《無人機資安保障規範》。現行檢測規範只分章節，對應大致是：初階 = 第 6 章、中階 = 第 6 章＋8.1、高階 = 再加 8.2。</p>
+  <p class="ana">「初級、中級、高級檢定」的俗稱，正式名稱是章節。</p>
+  <div class="fm"><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p1・申請安全要求</span></div>
+  <div class="ex"><b>IF800</b>示範情境申請中階（第 6 章＋第 8.1 章）<span class="src" title="送測案件本身的設定（例如申請範圍），不是產品文件內容">📥 示範情境</span></div>
+</article>
+<article class="term" id="t-test-target">
+  <h4>測試項目：UAV／GCS</h4>
+  <div class="en">Test Target</div>
+  <p class="def">這次要測的對象：無人機本體、地面控制站，或兩者都測。</p>
+  <p class="ana">只考筆試、只考術科，還是都考。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p1・測試項目</span></div>
+  <div class="ex"><b>IF800</b>兩者都測（示範情境）<span class="src" title="送測案件本身的設定（例如申請範圍），不是產品文件內容">📥 示範情境</span></div>
+</article>
+</div>
+</section>
+
+<!-- ============ 03 ============ -->
+<section id="uav">
+  <div class="ch-head"><div class="ch-no">03</div><h2>拆開一架無人機：表單問的每個零件</h2></div>
+  <div class="why"><span class="big">表單問的不是「這台多好飛」，而是「裡面每個會通訊、會跑程式的零件是誰做的」。</span>
+    TTC 申請書第 3 頁要你寫出飛控、定位、通訊模組，<b>連晶片的廠牌、型號、國家</b>都要。因為資安風險常藏在零件供應鏈裡。</div>
+  <h3>模組和晶片不一樣</h3>
+  <p>「模組」是可以單獨買的一塊板子或一個盒子（例如 CubePilot Here4 定位模組），「晶片」是模組裡的核心 IC（例如裡面的 u-blox NEO-F9P）。表單通常兩個都問，而且廠牌、國家常常不同：Here4 是 CubePilot 在臺灣製造的模組，裡面的 NEO-F9P 則是瑞士 u-blox 的產品。</p>
+  <h3>本章名詞</h3>
+<div class="terms">
+<article class="term" id="t-uav">
+  <h4>無人機<span class="ab">UAV</span></h4>
+  <div class="en">Unmanned Aerial Vehicle</div>
+  <p class="def">可用遙控設備經無線鏈路控制、或依自動駕駛飛行的航空器。規範裡的「遙控無人機系統」= 無人機＋地面控制站＋通訊系統＋相關 APP。</p>
+  <p class="ana">天上那台是「無人機」，連同地上遙控的整套叫「系統」。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p1・測試項目 ☐無人機</span><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p3・參、無人機本體</span></div>
+  <div class="ex"><b>IF800</b>IF800<span class="src" title="原廠規格表或元件規格書有寫">📄 文件</span></div>
+</article>
+<article class="term" id="t-airframe">
+  <h4>機型／構造</h4>
+  <div class="en">Airframe Type</div>
+  <p class="def">無人機的外型結構，例如四軸多旋翼、六軸、定翼機、垂直起降固定翼。</p>
+  <p class="ana">直升機型還是飛機型。</p>
+  <div class="fm"><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p3・構造名稱</span><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p1・機型</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p3・機型</span></div>
+  <div class="ex"><b>IF800</b>四軸多旋翼無人機（規格表「quadcopter」）<span class="src" title="原廠規格表或元件規格書有寫">📄 文件</span></div>
+</article>
+<article class="term" id="t-fc">
+  <h4>飛行控制模組（飛控）<span class="ab">FC</span></h4>
+  <div class="en">Flight Controller</div>
+  <p class="def">無人機的大腦，讀感測器、算姿態、控制馬達。起飛、航行、降落都靠它。</p>
+  <p class="ana">汽車的行車電腦加上自動駕駛。</p>
+  <div class="fm"><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p3・飛行控制模組 廠牌/型號/國家</span><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p1・飛行控制模組 廠牌/型號</span></div>
+  <div class="ex"><b>IF800</b>CubePilot Cube Orange+（臺灣）<span class="src" title="原廠規格表或元件規格書有寫">📄 文件</span></div>
+</article>
+<article class="term" id="t-fc-chip">
+  <h4>飛控晶片<span class="ab">MCU</span></h4>
+  <div class="en">Flight Controller MCU</div>
+  <p class="def">飛控板上真正執行韌體的處理器晶片。表單要的是晶片廠牌、型號、國家，不是飛控模組本身。</p>
+  <p class="ana">行車電腦裡的那顆 CPU。</p>
+  <div class="fm"><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p3・飛行控制晶片 廠牌/型號/國家</span></div>
+  <div class="ex"><b>IF800</b>STMicroelectronics STM32H757ZI（文件沒寫，查 PX4 文件）<span class="src" title="文件沒寫，查原廠線上文件確認">🌐 網路</span></div>
+</article>
+<article class="term" id="t-gnss">
+  <h4>衛星定位模組<span class="ab">GNSS</span></h4>
+  <div class="en">Global Navigation Satellite System</div>
+  <p class="def">接收衛星訊號算出位置的模組。GNSS 是總稱，包含美國 GPS、俄國 GLONASS、歐盟 Galileo、中國北斗。</p>
+  <p class="ana">手機的定位功能，只是無人機要更準、更抗干擾。</p>
+  <div class="fm"><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p3・衛星定位模組 廠牌/型號/國家、支援定位系統</span></div>
+  <div class="ex"><b>IF800</b>CubePilot Here4 雙組；支援 GPS、GLONASS、Galileo、北斗<span class="src" title="原廠規格表或元件規格書有寫">📄 文件</span></div>
+</article>
+<article class="term" id="t-gnss-chip">
+  <h4>衛星定位晶片</h4>
+  <div class="en">GNSS Receiver Chip</div>
+  <p class="def">定位模組裡負責解衛星訊號的核心元件。嚴格說 u-blox NEO-F9P 本身是一顆小模組（內含 F9 晶片），但表單這格通常就填它。</p>
+  <p class="ana">收音機裡那顆調諧晶片。</p>
+  <div class="fm"><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p3・衛星定位晶片 廠牌/型號/國家</span></div>
+  <div class="ex"><b>IF800</b>u-blox NEO-F9P（瑞士，國家為判斷）<span class="src" title="原廠規格表或元件規格書有寫">📄 文件</span></div>
+</article>
+<article class="term" id="t-rtk">
+  <h4>RTK 即時動態定位<span class="ab">RTK</span></h4>
+  <div class="en">Real-Time Kinematic</div>
+  <p class="def">用地面基準站修正衛星誤差，把定位精度從公尺級提升到公分級。NEO-F9P 就是支援 RTK 的晶片。</p>
+  <p class="ana">找一個位置已知的朋友幫你校正手錶。</p>
+  
+  <div class="ex"><b>IF800</b>NEO-F9P 支援多頻 RTK<span class="src" title="原廠規格表或元件規格書有寫">📄 文件</span></div>
+</article>
+<article class="term" id="t-comm-module">
+  <h4>通訊模組</h4>
+  <div class="en">Communication Module / Datalink</div>
+  <p class="def">負責無人機和地面站之間無線傳輸的模組（數傳、圖傳）。機上一顆、地面站一顆，成對運作。</p>
+  <p class="ana">對講機，一支在天上一支在手上。</p>
+  <div class="fm"><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p3・通訊模組 廠牌/型號/國家</span><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p4・通訊協定、使用頻段</span></div>
+  <div class="ex"><b>IF800</b>機載端需廠商提供；地面端 GS-ONE 內為 MeiG SRM930<span class="src" title="公開資料拿不到，要向原廠索取或實測">🔒 需廠商提供</span></div>
+</article>
+<article class="term" id="t-comm-chip">
+  <h4>通訊晶片</h4>
+  <div class="en">RF Transceiver Chip</div>
+  <p class="def">通訊模組裡負責收發無線訊號的晶片。不能拿機上其他藍牙晶片（例如 Remote ID 用的）頂替。</p>
+  <p class="ana">對講機裡那顆發射接收晶片。</p>
+  <div class="fm"><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p4・通訊晶片 廠牌/型號/國家</span></div>
+  <div class="ex"><b>IF800</b>留空，文件沒指明<span class="src" title="公開資料拿不到，要向原廠索取或實測">🔒 需廠商提供</span></div>
+</article>
+<article class="term" id="t-band">
+  <h4>使用頻段</h4>
+  <div class="en">Frequency Band</div>
+  <p class="def">無線電使用的頻率範圍，常見 2.4 GHz、5.8 GHz、900 MHz。頻段影響距離、穿透力和干擾。</p>
+  <p class="ana">收音機的頻道。</p>
+  <div class="fm"><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p4・使用頻段</span></div>
+  <div class="ex"><b>IF800</b>2.4 GHz（GS-ONE）<span class="src" title="原廠規格表或元件規格書有寫">📄 文件</span></div>
+</article>
+<article class="term" id="t-remote-id">
+  <h4>遠端識別<span class="ab">RID</span></h4>
+  <div class="en">Remote ID</div>
+  <p class="def">無人機飛行時持續廣播自己的身分和位置，讓地面的人或執法單位能辨識。通常用藍牙或 Wi-Fi 廣播。</p>
+  <p class="ana">無人機的「電子車牌」。</p>
+  
+  <div class="ex"><b>IF800</b>Nordic nRF52840 藍牙晶片<span class="src" title="原廠規格表或元件規格書有寫">📄 文件</span></div>
+</article>
+<article class="term" id="t-payload">
+  <h4>酬載</h4>
+  <div class="en">Payload</div>
+  <p class="def">無人機掛載去執行任務的設備，例如相機、光達、噴灑器。規範第 6 章不測酬載。</p>
+  <p class="ana">貨車載的貨。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p2・攝影功能</span></div>
+  <div class="ex"><b>IF800</b>可換裝酬載（smart dovetail mount），相機型號未寫<span class="src" title="原廠規格表或元件規格書有寫">📄 文件</span></div>
+</article>
+<article class="term" id="t-camera">
+  <h4>攝影功能與後傳</h4>
+  <div class="en">Camera / Video Downlink</div>
+  <p class="def">機上有沒有相機，以及影像是否即時傳回地面（後傳）。有後傳就多一條要保護的資料流。</p>
+  <p class="ana">行車記錄器只錄在卡上，還是即時上傳雲端。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p2・攝影功能</span></div>
+  <div class="ex"><b>IF800</b>留空，文件沒寫相機<span class="src" title="公開資料拿不到，要向原廠索取或實測">🔒 需廠商提供</span></div>
+</article>
+<article class="term" id="t-autonav">
+  <h4>自主導航功能</h4>
+  <div class="en">Autonomous Navigation</div>
+  <p class="def">不需要人一直操控，可依預設航點自己飛、自己返航。</p>
+  <p class="ana">汽車的自動駕駛。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p2・自主導航功能</span></div>
+  <div class="ex"><b>IF800</b>具備（飛行模式有 Auto、RTL）<span class="src" title="原廠規格表或元件規格書有寫">📄 文件</span></div>
+</article>
+<article class="term" id="t-datasheet">
+  <h4>規格書</h4>
+  <div class="en">Datasheet</div>
+  <p class="def">原廠提供的元件技術文件，寫明規格、介面、加密方式。很多欄位的佐證就是規格書某一頁。</p>
+  <p class="ana">家電的說明書加規格表。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p6・6.4.1 提供通訊模組 Datasheet</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p8・補充資料</span></div>
+  <div class="ex"><b>IF800</b>規格表、NEO-F9P、nRF52840、SRM930 四份<span class="src" title="原廠規格表或元件規格書有寫">📄 文件</span></div>
+</article>
+</div>
+</section>
+
+<!-- ============ 04 ============ -->
+<section id="gcs">
+  <div class="ch-head"><div class="ch-no">04</div><h2>地面控制站：人在地上怎麼控制飛機</h2></div>
+  <div class="why"><span class="big">第 6 章的檢測大多做在地面站上。</span>
+    身分鑑別、服務埠、惡意程式、弱點掃描，對象都是地面控制站（硬體＋作業系統＋軟體）。地面站被入侵，等於駕駛艙被占領。</div>
+  <h3>IF800 的地面站：GS-ONE 配置</h3>
+  <p>IF800 規格表寫明可搭配 GS-ONE 或 Herelink 兩種地面站，而「標準配置」是 GS-ONE。送測前一定要先定案用哪一套，<b>表單只填那一套</b>。GS-ONE 是 7 吋 Android 14 手持設備，本身有搖桿，所以沒有另外的遙控器；上面跑的地面站軟體是原廠的 IGC。</p>
+  <h3>本章名詞</h3>
+<div class="terms">
+<article class="term" id="t-gcs">
+  <h4>地面控制站<span class="ab">GCS</span></h4>
+  <div class="en">Ground Control Station</div>
+  <p class="def">在地面控制無人機的軟硬體整合系統，要能和無人機建立命令與控制連結，並預先設定飛行路徑。</p>
+  <p class="ana">塔台加駕駛艙。</p>
+  <div class="fm"><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p6・肆、地面控制系統</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p1・測試項目 ☐地面控制站</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p2・地面控制站</span></div>
+  <div class="ex"><b>IF800</b>Aerora GS-ONE（7 吋、Android 14）<span class="src" title="原廠規格表或元件規格書有寫">📄 文件</span></div>
+</article>
+<article class="term" id="t-rc">
+  <h4>遙控器<span class="ab">RC</span></h4>
+  <div class="en">Remote Controller</div>
+  <p class="def">有搖桿的手持操控設備。有些產品的地面站本身就有搖桿，兼作遙控器。</p>
+  <p class="ana">遊戲手把。</p>
+  <div class="fm"><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p6・遙控器</span></div>
+  <div class="ex"><b>IF800</b>無獨立遙控器，GS-ONE 兼作遙控<span class="src" title="依一般知識或由文件事實推論">🧠 判斷</span></div>
+</article>
+<article class="term" id="t-gcs-sw">
+  <h4>地面控制軟體</h4>
+  <div class="en">GCS Software</div>
+  <p class="def">在地面站上跑的操控程式：看遙測、規劃航線、改參數。表單會問名稱、廠牌、版本、雜湊值、更新方式。</p>
+  <p class="ana">駕駛艙裡的儀表板和導航程式。</p>
+  <div class="fm"><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p6・地面控制軟體</span><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p1・地面控制站 軟體名稱/版本</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p3・軟體名稱/版本</span></div>
+  <div class="ex"><b>IF800</b>Inspired Ground Control（IGC）1.6.13<span class="src" title="文件沒寫，查原廠線上文件確認">🌐 網路</span></div>
+</article>
+<article class="term" id="t-qgc">
+  <h4>QGroundControl<span class="ab">QGC</span></h4>
+  <div class="en">QGroundControl</div>
+  <p class="def">開源的地面站軟體，支援 PX4 和 ArduPilot。很多廠商的地面站是拿 QGC 改的。</p>
+  <p class="ana">公版導航 App，廠商換皮後自己出。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p3・第三方與原生套件聲明</span></div>
+  <div class="ex"><b>IF800</b>IGC 以 QGroundControl 為基礎<span class="src" title="文件沒寫，查原廠線上文件確認">🌐 網路</span></div>
+</article>
+<article class="term" id="t-mission-planner">
+  <h4>Mission Planner</h4>
+  <div class="en">Mission Planner</div>
+  <p class="def">ArduPilot 社群的 Windows 地面站軟體，常用來刷飛控韌體、調參數。</p>
+  <p class="ana">修車廠用的診斷電腦。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p1・韌體更新方式說明</span></div>
+  <div class="ex"><b>IF800</b>用 Mission Planner 的「Load Custom Firmware」更新飛控<span class="src" title="文件沒寫，查原廠線上文件確認">🌐 網路</span></div>
+</article>
+<article class="term" id="t-mobile-app">
+  <h4>行動 APP 形式</h4>
+  <div class="en">Mobile App</div>
+  <p class="def">地面站軟體如果是裝在一般手機、平板上的 App，就要另外提供 MAS 標章。專用手持設備則不算。</p>
+  <p class="ana">用自己手機的 App 開，還是用原廠專用的遙控器開。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p7・8.1.3 ☐是 Mobile APP</span><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p1・行動應用 APP 基本資安標章</span></div>
+  <div class="ex"><b>IF800</b>不是 Mobile APP（GS-ONE 為專用手持設備）<span class="src" title="依一般知識或由文件事實推論">🧠 判斷</span></div>
+</article>
+<article class="term" id="t-mas">
+  <h4>行動應用 App 基本資安標章<span class="ab">MAS</span></h4>
+  <div class="en">Mobile Application Security Label</div>
+  <p class="def">台灣的行動 App 基本資安檢測標章。地面站採手機 App 形式時，8.1.3 要求提供這個標章。</p>
+  <p class="ana">App 的「安全認證貼紙」。</p>
+  <div class="fm"><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p6・取得行動應用 App 基本資安標章</span><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p1・行動應用 APP 基本資安標章</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p7・8.1.3</span></div>
+  <div class="ex"><b>IF800</b>留空，條件不符<span class="src" title="條件不符或本次不送測">— 不須填</span></div>
+</article>
+<article class="term" id="t-os-bundled">
+  <h4>結合作業系統／獨立軟體</h4>
+  <div class="en">OS-bundled vs Standalone</div>
+  <p class="def">地面站軟體是和 Windows／Linux／Android 綁在一起出貨，還是單獨一個程式可裝在任何電腦。決定 6.2.1、6.2.2 要多宣告哪些東西。</p>
+  <p class="ana">買整台電腦附軟體，還是只買一套軟體。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p5・6.2.1、6.2.2 勾選</span></div>
+  <div class="ex"><b>IF800</b>結合作業系統（GS-ONE 跑 Android 14）<span class="src" title="依一般知識或由文件事實推論">🧠 判斷</span></div>
+</article>
+</div>
+</section>
+
+<!-- ============ 05 ============ -->
+<section id="firmware">
+  <div class="ch-head"><div class="ch-no">05</div><h2>軟體與韌體：名稱、版本、指紋、更新</h2></div>
+  <div class="why"><span class="big">每個程式都要回答四件事：叫什麼、第幾版、指紋多少、怎麼更新。</span>
+    自我宣告表的「軟體版本資訊」欄就是這四格，地面站軟體一組、飛控韌體一組。</div>
+  <details class="fold" open><summary>圖：SHA-256 雜湊值怎麼證明「送測的就是這個檔案」</summary>
+  <div class="svgbox"><svg viewBox="0 0 960 200" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif" font-size="14">
+    <rect x="20" y="30" width="200" height="60" rx="5" fill="#fff" stroke="#0e6e8c"/><text x="120" y="56" text-anchor="middle" font-weight="700" fill="#1c1f26">igc-1.6.13.apk</text><text x="120" y="77" text-anchor="middle" font-size="12" fill="#5d6675">送測的檔案</text>
+    <rect x="300" y="30" width="140" height="60" rx="5" fill="#1c1f26"/><text x="370" y="66" text-anchor="middle" font-weight="700" fill="#fff">SHA-256</text>
+    <rect x="520" y="30" width="420" height="60" rx="5" fill="#eef5f7" stroke="#0e6e8c"/><text x="730" y="58" text-anchor="middle" font-family="Consolas,monospace" font-size="13" fill="#0b5871">9f2c…（共 64 個十六進位字元）…a71e</text><text x="730" y="78" text-anchor="middle" font-size="12" fill="#5d6675">填進表單的「雜湊值」</text>
+    <rect x="20" y="120" width="200" height="60" rx="5" fill="#fff" stroke="#b3362c"/><text x="120" y="146" text-anchor="middle" font-weight="700" fill="#1c1f26">改了 1 個位元的檔案</text><text x="120" y="167" text-anchor="middle" font-size="12" fill="#5d6675">例如被植入後門</text>
+    <rect x="300" y="120" width="140" height="60" rx="5" fill="#1c1f26"/><text x="370" y="156" text-anchor="middle" font-weight="700" fill="#fff">SHA-256</text>
+    <rect x="520" y="120" width="420" height="60" rx="5" fill="#f8e9e7" stroke="#b3362c"/><text x="730" y="148" text-anchor="middle" font-family="Consolas,monospace" font-size="13" fill="#b3362c">04be…（完全不同）…3d90</text><text x="730" y="168" text-anchor="middle" font-size="12" fill="#5d6675">和宣告的不符 → 實驗室立刻發現</text>
+    <g stroke="#8b94a3" stroke-width="2"><line x1="222" y1="60" x2="296" y2="60"/><line x1="442" y1="60" x2="516" y2="60"/><line x1="222" y1="150" x2="296" y2="150"/><line x1="442" y1="150" x2="516" y2="150"/></g>
+  </svg></div></details>
+  <p>自己算雜湊值：Windows 用 <code>certutil -hashfile 檔名 SHA256</code>，macOS／Linux 用 <code>shasum -a 256 檔名</code>。拿不到送測檔案前，這格只能寫「需廠商提供」。</p>
+  <h3>本章名詞</h3>
+<div class="terms">
+<article class="term" id="t-firmware">
+  <h4>韌體<span class="ab">FW</span></h4>
+  <div class="en">Firmware</div>
+  <p class="def">燒在硬體裡、直接控制硬體的程式，例如飛控韌體、通訊模組韌體。和一般「軟體」相比更貼近硬體、更少更新。</p>
+  <p class="ana">家電裡出廠就寫好的控制程式。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p1・飛行控制模組 韌體名稱/版本</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p3・韌體名稱/版本</span></div>
+  <div class="ex"><b>IF800</b>ArduPilot<span class="src" title="原廠規格表或元件規格書有寫">📄 文件</span></div>
+</article>
+<article class="term" id="t-software">
+  <h4>軟體<span class="ab">SW</span></h4>
+  <div class="en">Software</div>
+  <p class="def">跑在作業系統上的應用程式，例如地面站 App。表單裡「軟體」通常指地面站、「韌體」通常指無人機本體。</p>
+  <p class="ana">手機上裝的 App。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p1・地面控制站 軟體</span></div>
+  <div class="ex"><b>IF800</b>IGC<span class="src" title="文件沒寫，查原廠線上文件確認">🌐 網路</span></div>
+</article>
+<article class="term" id="t-ardupilot">
+  <h4>ArduPilot</h4>
+  <div class="en">ArduPilot</div>
+  <p class="def">最常見的開源飛控韌體之一，採 GPLv3 授權。許多商用無人機拿它客製。</p>
+  <p class="ana">飛控界的 Android：開源、很多廠牌拿來改。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p1・韌體名稱</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p1・軟韌體名稱與版本</span></div>
+  <div class="ex"><b>IF800</b>ArduPilot 4.5.6（版本以實機為準）<span class="src" title="原廠規格表或元件規格書有寫">📄 文件</span></div>
+</article>
+<article class="term" id="t-px4">
+  <h4>PX4</h4>
+  <div class="en">PX4 Autopilot</div>
+  <p class="def">另一套主流開源飛控韌體，採 BSD 授權，和 ArduPilot 一樣使用 MAVLink 協定。</p>
+  <p class="ana">ArduPilot 的主要競爭對手。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p3・第三方與原生套件聲明</span></div>
+  <div class="ex"><b>IF800</b>規格表 GS-ONE 欄列出 PX4 支援<span class="src" title="原廠規格表或元件規格書有寫">📄 文件</span></div>
+</article>
+<article class="term" id="t-version">
+  <h4>軟韌體版本</h4>
+  <div class="en">Version Number</div>
+  <p class="def">程式的版次，例如 4.5.6。報告只對送測那個版本有效，版本變了可能要重測。</p>
+  <p class="ana">書的第幾版第幾刷。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p1・軟體版本、韌體版本</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p1・軟韌體名稱與版本</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p2・軟體名稱與版本</span></div>
+  <div class="ex"><b>IF800</b>IGC 1.6.13、ArduPilot 4.5.6<span class="src" title="文件沒寫，查原廠線上文件確認">🌐 網路</span></div>
+</article>
+<article class="term" id="t-sha256">
+  <h4>雜湊值（SHA-256）<span class="ab">SHA256</span></h4>
+  <div class="en">SHA-256 Hash</div>
+  <p class="def">把整個檔案算成一串 64 個十六進位字元的「指紋」。檔案只要改一個位元，雜湊值就完全不同，用來證明送測的就是這個檔案。</p>
+  <p class="ana">檔案的指紋：同一個檔案永遠同一個指紋。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p1・軟體雜湊值、韌體雜湊值</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p3・軟體雜湊值(SHA256)、韌體雜湊值(SHA256)</span></div>
+  <div class="ex"><b>IF800</b>需廠商提供送測檔案後計算<span class="src" title="公開資料拿不到，要向原廠索取或實測">🔒 需廠商提供</span></div>
+</article>
+<article class="term" id="t-fw-update">
+  <h4>軟韌體更新方式</h4>
+  <div class="en">Update Procedure</div>
+  <p class="def">使用者要怎麼把新版本裝上去的具體步驟。表單要的是「步驟」，不是一句「可以更新」。</p>
+  <p class="ana">手機系統更新的操作說明。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p1・軟體更新方式說明、韌體更新方式說明</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p3・更新方式說明</span><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p4・韌體更新安全</span></div>
+  <div class="ex"><b>IF800</b>飛控：USB 連 PC，用 Mission Planner 載入原廠 .apj，先備份參數、拔電池<span class="src" title="文件沒寫，查原廠線上文件確認">🌐 網路</span></div>
+</article>
+<article class="term" id="t-apj">
+  <h4>.apj 韌體檔<span class="ab">.apj</span></h4>
+  <div class="en">ArduPilot Firmware File</div>
+  <p class="def">ArduPilot 的韌體封裝檔格式，刷飛控時載入的就是這種檔案。</p>
+  <p class="ana">飛控專用的「安裝檔」。</p>
+  
+  <div class="ex"><b>IF800</b>原廠提供的 IF800 客製 .apj<span class="src" title="文件沒寫，查原廠線上文件確認">🌐 網路</span></div>
+</article>
+<article class="term" id="t-apk">
+  <h4>APK 安裝檔<span class="ab">APK</span></h4>
+  <div class="en">Android Package</div>
+  <p class="def">Android App 的安裝檔。地面站跑 Android 時，送測要交的「軟體」通常就是 APK。</p>
+  <p class="ana">Android 版的 setup.exe。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p5・6.3.1 提供地面控制站之軟體</span><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p6・惡意程式</span></div>
+  <div class="ex"><b>IF800</b>IGC 的 APK，以 USB 或隨身碟複製到 GS-ONE 安裝<span class="src" title="文件沒寫，查原廠線上文件確認">🌐 網路</span></div>
+</article>
+<article class="term" id="t-update-channel">
+  <h4>軟韌體更新管道</h4>
+  <div class="en">Update Channel</div>
+  <p class="def">產品有沒有提供讓使用者修補漏洞的更新途徑，以及手冊或外盒有沒有寫出來。沒寫在手冊上，6.5.1 和 8.2.6 會直接判不通過。</p>
+  <p class="ana">廠商有沒有「售後維修窗口」，且有沒有印在說明書上。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p2・聲明軟韌體更新管道</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p4・聲明軟韌體更新管道</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p6・6.5.1 手冊是否載明</span></div>
+  <div class="ex"><b>IF800</b>有（USB 更新；原廠線上文件載明 IGC 更新步驟）<span class="src" title="原廠規格表或元件規格書有寫">📄 文件</span></div>
+</article>
+<article class="term" id="t-sbom">
+  <h4>軟體元件組成表<span class="ab">SBOM</span></h4>
+  <div class="en">Software Bill of Materials</div>
+  <p class="def">列出軟體裡用到的所有元件、函式庫及其版本的清單，用來追蹤哪些元件有已知漏洞。</p>
+  <p class="ana">食品包裝上的「成分表」。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p3・地面控制站軟體目錄清單、飛控韌體之軟體目錄清單</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p7・8.2.5 SBOM</span><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p7・未公開揭露應用程式（SBOM）</span></div>
+  <div class="ex"><b>IF800</b>需廠商提供（8.2 本次不送測）<span class="src" title="公開資料拿不到，要向原廠索取或實測">🔒 需廠商提供</span></div>
+</article>
+<article class="term" id="t-third-party">
+  <h4>第三方及原生套件</h4>
+  <div class="en">Third-party / Native Components</div>
+  <p class="def">不是自己寫的程式碼：開源專案、別家的函式庫、作業系統內建元件。原始碼掃描時要先聲明哪些不是自行開發。</p>
+  <p class="ana">菜裡哪些是自己做的，哪些是買現成的醬料。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p3・第三方與原生套件聲明</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p4・第三方及原生套件聲明</span></div>
+  <div class="ex"><b>IF800</b>ArduPilot、MAVLink／PX4、Android 14；IGC 以 QGC 為基礎<span class="src" title="原廠規格表或元件規格書有寫">📄 文件</span></div>
+</article>
+<article class="term" id="t-gpl">
+  <h4>開源授權<span class="ab">GPL</span></h4>
+  <div class="en">Open Source License (GPL / BSD)</div>
+  <p class="def">開源程式的使用條件。ArduPilot 用 GPLv3：修改後散布，就要把原始碼提供給拿到程式的人；PX4 用 BSD：限制較少。</p>
+  <p class="ana">借別人的食譜，有的規定改了要公開，有的不用。</p>
+  
+  <div class="ex"><b>IF800</b>ArduPilot 為 GPLv3<span class="src" title="文件沒寫，查原廠線上文件確認">🌐 網路</span></div>
+</article>
+<article class="term" id="t-source-scan">
+  <h4>原始碼安全掃描<span class="ab">SAST</span></h4>
+  <div class="en">Source Code Scanning (SAST)</div>
+  <p class="def">用工具直接分析程式原始碼找漏洞。8.2.4 要求提供地面站原始碼，不能提供的要現場交付。</p>
+  <p class="ana">不只試開車，還把引擎拆開檢查。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p7・8.2.4</span><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p4・原始碼安全掃描</span><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p7・原始碼安全掃描</span></div>
+  <div class="ex"><b>IF800</b>8.2 不送測，留空<span class="src" title="條件不符或本次不送測">— 不須填</span></div>
+</article>
+<article class="term" id="t-cve">
+  <h4>已知漏洞<span class="ab">CVE</span></h4>
+  <div class="en">Known Vulnerability (CVE)</div>
+  <p class="def">已被公開登錄的安全漏洞，每個有一個 CVE 編號。8.1.5 會拿飛控韌體去比對有沒有已知漏洞。</p>
+  <p class="ana">已經上新聞的「召回瑕疵」。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p7・8.1.5 韌體已知漏洞檢測</span><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p4・韌體已知漏洞檢測（8.1）</span></div>
+  <div class="ex"><b>IF800</b>提供 ArduPilot 韌體檔（需廠商提供）<span class="src" title="公開資料拿不到，要向原廠索取或實測">🔒 需廠商提供</span></div>
+</article>
+<article class="term" id="t-undisclosed-app">
+  <h4>未公開揭露應用程式</h4>
+  <div class="en">Undisclosed Application</div>
+  <p class="def">產品裡藏著、但沒在 SBOM 或文件中揭露的程式。8.2.5 會比對 SBOM 和實際內容。</p>
+  <p class="ana">成分表沒寫、但吃得出來的東西。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p8・未公開揭露應用程式</span><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p7・未公開揭露應用程式（SBOM）</span></div>
+  <div class="ex"><b>IF800</b>8.2 不送測，留空<span class="src" title="條件不符或本次不送測">— 不須填</span></div>
+</article>
+</div>
+</section>
+
+<!-- ============ 06 ============ -->
+<section id="network">
+  <div class="ch-head"><div class="ch-no">06</div><h2>通訊與網路：誰跟誰講話、從哪扇門</h2></div>
+  <div class="why"><span class="big">IP 是門牌，Port 是房號，協定是講的語言。</span>
+    表單要你宣告「哪些房間的門是開著的、每扇門做什麼用」，以及「平常會跟哪些門牌往來」。實驗室再實際掃一遍比對。</div>
+  <details class="fold" open><summary>圖：IF800 的通訊路徑與對應條文</summary>
+  <div class="svgbox"><svg viewBox="0 0 960 250" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif" font-size="13.5">
+    <rect x="20" y="60" width="230" height="120" rx="6" fill="#fff" stroke="#1c1f26"/>
+    <text x="135" y="88" text-anchor="middle" font-weight="800" font-size="16" fill="#1c1f26">IF800 無人機</text>
+    <text x="135" y="112" text-anchor="middle" fill="#333a45">飛控 Cube Orange+</text><text x="135" y="132" text-anchor="middle" fill="#333a45">韌體 ArduPilot</text><text x="135" y="152" text-anchor="middle" fill="#a96812">機載通訊模組（需廠商提供）</text>
+    <rect x="710" y="60" width="230" height="120" rx="6" fill="#fff" stroke="#1c1f26"/>
+    <text x="825" y="88" text-anchor="middle" font-weight="800" font-size="16" fill="#1c1f26">GS-ONE 地面站</text>
+    <text x="825" y="112" text-anchor="middle" fill="#333a45">Android 14＋IGC</text><text x="825" y="132" text-anchor="middle" fill="#333a45">通訊模組 MeiG SRM930</text><text x="825" y="152" text-anchor="middle" fill="#0e6e8c">UDP 14550（慣用值，需確認）</text>
+    <path d="M252 120 H708" stroke="#0e6e8c" stroke-width="3" stroke-dasharray="8 6"/>
+    <text x="480" y="105" text-anchor="middle" font-weight="700" fill="#0e6e8c">2.4 GHz 無線鏈路 ・ MAVLink ・ AES-128</text>
+    <text x="480" y="145" text-anchor="middle" fill="#5d6675">6.4.1 無線通訊安全 ｜ 8.2.2 命令連結認證</text>
+    <text x="135" y="210" text-anchor="middle" fill="#b3362c">8.1.5 韌體已知漏洞</text>
+    <text x="825" y="210" text-anchor="middle" fill="#b3362c">6.2.1 身分鑑別 ・ 6.2.2 服務埠 ・ 6.3 惡意程式／弱點</text>
+    <text x="480" y="232" text-anchor="middle" fill="#b3362c">6.2.3 系統異常流量：整條路上有沒有出現宣告以外的 IP</text>
+  </svg></div></details>
+  <h3>通訊埠表怎麼填</h3>
+  <p>自我宣告表上的「TCP 1883 MQTT」「TCP 8554 rtsp-alt」是<b>灰色範例</b>，示範四個欄位的寫法：類型｜埠號｜對應服務｜目的。IF800 第一列寫成 <code>UDP｜14550｜MAVLink｜飛控與地面站的遙測及操控</code>，其餘開放埠要廠商提供或實驗室實測。</p>
+  <h3>本章名詞</h3>
+<div class="terms">
+<article class="term" id="t-protocol">
+  <h4>通訊協定</h4>
+  <div class="en">Protocol</div>
+  <p class="def">雙方約定好的「訊息格式與對話規則」。協定定了，兩邊才聽得懂彼此。</p>
+  <p class="ana">兩人約定用中文、先說「喂」再說事情。</p>
+  <div class="fm"><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p4・通訊協定</span></div>
+  <div class="ex"><b>IF800</b>MAVLink<span class="src" title="原廠規格表或元件規格書有寫">📄 文件</span></div>
+</article>
+<article class="term" id="t-mavlink">
+  <h4>MAVLink<span class="ab">MAVLink</span></h4>
+  <div class="en">Micro Air Vehicle Link</div>
+  <p class="def">無人機最常用的開源訊息協定，用來傳遙測（位置、電量）和指令（起飛、航點）。ArduPilot、PX4、QGC 都用它。</p>
+  <p class="ana">無人機和地面站之間的「共同語言」。</p>
+  <div class="fm"><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p4・通訊協定</span><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p1・預設啟用通訊埠 對應服務</span></div>
+  <div class="ex"><b>IF800</b>MAVLink（規格表 GS-ONE 欄）<span class="src" title="原廠規格表或元件規格書有寫">📄 文件</span></div>
+</article>
+<article class="term" id="t-ip">
+  <h4>IP 位址<span class="ab">IP</span></h4>
+  <div class="en">IP Address</div>
+  <p class="def">網路上每台設備的地址，例如 192.168.1.10。表單要列出每個設備的 IP 和它跟誰通訊。</p>
+  <p class="ana">門牌號碼。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p1・預期內部及對外流量 IP Address</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p5・6.2.3 網路架構圖須包含各元件之 IP</span></div>
+  <div class="ex"><b>IF800</b>需廠商提供<span class="src" title="公開資料拿不到，要向原廠索取或實測">🔒 需廠商提供</span></div>
+</article>
+<article class="term" id="t-tcp-udp">
+  <h4>TCP 與 UDP</h4>
+  <div class="en">TCP / UDP</div>
+  <p class="def">兩種傳輸方式。TCP 會確認對方收到、遺失會重傳，可靠但慢；UDP 直接丟出去不確認，快但可能遺失。即時遙測常用 UDP。</p>
+  <p class="ana">TCP 像掛號信，UDP 像平信：寄出就不管了。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p1・預設啟用之 TCP/UDP 網路通訊埠</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p5・6.2.2 TCP／UDP</span></div>
+  
+</article>
+<article class="term" id="t-port">
+  <h4>通訊埠</h4>
+  <div class="en">Port</div>
+  <p class="def">同一台設備上區分不同服務的編號（0–65535）。IP 是大樓地址，Port 是幾號房。開著的 Port 越多，可被攻擊的門就越多。</p>
+  <p class="ana">大樓裡的房間號碼。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p1・預設啟用之 TCP/UDP 網路通訊埠與對應服務</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p3・通訊埠</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p5・6.2.2 軟體使用 Port</span></div>
+  <div class="ex"><b>IF800</b>UDP 14550（MAVLink），其餘需廠商提供<span class="src" title="依一般知識或由文件事實推論">🧠 判斷</span></div>
+</article>
+<article class="term" id="t-port-14550">
+  <h4>UDP 14550</h4>
+  <div class="en">MAVLink default port</div>
+  <p class="def">MAVLink 地面站慣用的預設接收埠。看到 14550 幾乎就是 MAVLink 遙測。</p>
+  <p class="ana">大家約定俗成的「MAVLink 專用房間」。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p1・預設啟用通訊埠 第 1 列</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p5・6.2.2 軟體使用 Port UDP</span></div>
+  <div class="ex"><b>IF800</b>UDP｜14550｜MAVLink｜遙測及操控<span class="src" title="依一般知識或由文件事實推論">🧠 判斷</span></div>
+</article>
+<article class="term" id="t-mqtt">
+  <h4>MQTT（TCP 1883）<span class="ab">MQTT</span></h4>
+  <div class="en">Message Queuing Telemetry Transport</div>
+  <p class="def">物聯網常用的輕量訊息協定，預設 TCP 1883。表單範例列出它，示範「通訊埠、服務、目的」怎麼填。</p>
+  <p class="ana">表單上的填寫範例，不是答案。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p1・灰色範例列</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p3・灰色範例列</span></div>
+  <div class="ex"><b>IF800</b>（範例，不用填）<span class="src" title="條件不符或本次不送測">— 不須填</span></div>
+</article>
+<article class="term" id="t-rtsp">
+  <h4>RTSP（TCP 8554）<span class="ab">RTSP</span></h4>
+  <div class="en">Real Time Streaming Protocol</div>
+  <p class="def">串流影像常用的協定，標準埠 554，8554 是常見的替代埠（rtsp-alt）。表單範例的「串流影像轉發服務」就是它。</p>
+  <p class="ana">即時影像的「直播頻道」。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p1・灰色範例列</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p3・灰色範例列</span></div>
+  <div class="ex"><b>IF800</b>（範例，不用填）<span class="src" title="條件不符或本次不送測">— 不須填</span></div>
+</article>
+<article class="term" id="t-traffic">
+  <h4>預期內部及對外流量</h4>
+  <div class="en">Expected Network Traffic</div>
+  <p class="def">宣告正常運作時，哪些 IP 會跟哪些 IP 通訊、做什麼用。實驗室會比對實測流量，多出來的就是「異常流量」。</p>
+  <p class="ana">事先報備「我只會打給這幾個號碼」。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p1・預期內部及對外流量</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p3・預期流量</span><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p4・系統異常流量</span><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p6・系統異常流量</span></div>
+  <div class="ex"><b>IF800</b>需廠商提供<span class="src" title="公開資料拿不到，要向原廠索取或實測">🔒 需廠商提供</span></div>
+</article>
+<article class="term" id="t-abnormal-traffic">
+  <h4>系統異常流量</h4>
+  <div class="en">Abnormal Traffic</div>
+  <p class="def">6.2.3：讓無人機運作一段時間，監看有沒有連到宣告以外的地方（例如偷偷回傳到國外伺服器）。所以要宣告「最大運行時間」。</p>
+  <p class="ana">查通話紀錄，看有沒有打給沒報備的號碼。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p5・6.2.3</span><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p4・系統異常流量</span><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p6・系統異常流量</span></div>
+  <div class="ex"><b>IF800</b>最大運行時間 54 分鐘（無酬載）<span class="src" title="原廠規格表或元件規格書有寫">📄 文件</span></div>
+</article>
+<article class="term" id="t-net-diagram">
+  <h4>網路架構圖</h4>
+  <div class="en">Network Architecture Diagram</div>
+  <p class="def">畫出無人機、地面站、雲端等每個設備、它們的 IP，以及之間的連線用途。6.2.3 和 6.3.2 都要。</p>
+  <p class="ana">家裡的水電配線圖。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p5・6.2.3 (1)、6.3.2</span></div>
+  <div class="ex"><b>IF800</b>留空，文件沒有架構圖<span class="src" title="公開資料拿不到，要向原廠索取或實測">🔒 需廠商提供</span></div>
+</article>
+<article class="term" id="t-wan-lan">
+  <h4>WAN 與 LAN</h4>
+  <div class="en">Wide / Local Area Network</div>
+  <p class="def">LAN 是區域網路（無人機和地面站之間），WAN 是對外網路（連到網際網路）。OnSec 要你分開宣告兩邊開的 Port。</p>
+  <p class="ana">LAN 是家裡的內線電話，WAN 是外線。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p5・6.2.2 OS WAN／OS LAN</span></div>
+  <div class="ex"><b>IF800</b>需廠商提供或實測<span class="src" title="公開資料拿不到，要向原廠索取或實測">🔒 需廠商提供</span></div>
+</article>
+<article class="term" id="t-dynamic-port">
+  <h4>動態開啟之埠號</h4>
+  <div class="en">Dynamic / Ephemeral Ports</div>
+  <p class="def">程式執行時才臨時開啟、號碼不固定的 Port。要宣告範圍，否則掃描時會被當成未宣告的開放埠。</p>
+  <p class="ana">臨時加開的櫃檯。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p5・6.2.2 動態開啟之埠號</span></div>
+  <div class="ex"><b>IF800</b>需廠商提供或實測<span class="src" title="公開資料拿不到，要向原廠索取或實測">🔒 需廠商提供</span></div>
+</article>
+<article class="term" id="t-port-scan">
+  <h4>網路服務埠檢測</h4>
+  <div class="en">Port Scanning</div>
+  <p class="def">6.2.2：實驗室用掃描工具找出地面站實際開著哪些 Port，再和你宣告的比對；多開的、不必要的都是問題。</p>
+  <p class="ana">把大樓每扇門都推推看有沒有鎖。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p5・6.2.2</span><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p6・網路服務埠檢測</span></div>
+  <div class="ex"><b>IF800</b>UDP 14550；其餘需實測<span class="src" title="依一般知識或由文件事實推論">🧠 判斷</span></div>
+</article>
+<article class="term" id="t-vuln-scan">
+  <h4>弱點掃描</h4>
+  <div class="en">Vulnerability Scanning</div>
+  <p class="def">6.3.2：用工具自動檢查系統有沒有已知弱點（過舊版本、錯誤設定）。需要網路架構圖才知道要掃哪些 IP。</p>
+  <p class="ana">健康檢查，照清單一項項驗。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p5・6.3.2</span><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p6・弱點掃描</span></div>
+  <div class="ex"><b>IF800</b>GS-ONE 介面：Wi-Fi 6E、藍牙、5G、USB<span class="src" title="原廠規格表或元件規格書有寫">📄 文件</span></div>
+</article>
+<article class="term" id="t-malware">
+  <h4>惡意程式檢測</h4>
+  <div class="en">Malware Scanning</div>
+  <p class="def">6.3.1：拿地面站軟體去掃毒，確認沒有夾帶病毒、木馬、後門。所以要交出安裝檔。</p>
+  <p class="ana">行李過 X 光機。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p5・6.3.1</span><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p6・惡意程式</span></div>
+  <div class="ex"><b>IF800</b>提供 IGC APK（需廠商提供）<span class="src" title="文件沒寫，查原廠線上文件確認">🌐 網路</span></div>
+</article>
+</div>
+</section>
+
+<!-- ============ 07 ============ -->
+<section id="auth">
+  <div class="ch-head"><div class="ch-no">07</div><h2>帳密與加密：誰能進來、內容會不會被偷看</h2></div>
+  <div class="why"><span class="big">加密防「偷看」，認證防「冒充」，兩件事要分開答。</span>
+    自我宣告表第 2 頁先問登入方式（通行碼或非通行碼）、密碼規則、錯誤鎖定，再問無線加密（WPA2 或其他），最後問無人機與地面站的認證辨識機制。</div>
+  <details class="fold"><summary>圖：加密 vs 認證</summary>
+  <div class="svgbox"><svg viewBox="0 0 960 170" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif" font-size="14">
+    <rect x="20" y="20" width="440" height="130" rx="6" fill="#eef5f7" stroke="#0e6e8c"/>
+    <text x="40" y="50" font-weight="800" font-size="17" fill="#0e6e8c">加密（Encryption）</text>
+    <text x="40" y="78" fill="#333a45">問題：訊號被別人收到，看得懂嗎？</text>
+    <text x="40" y="102" fill="#333a45">做法：AES-128、WPA2-CCMP</text>
+    <text x="40" y="126" fill="#5d6675">表單：無線通訊加密傳輸佐證、6.4.1</text>
+    <rect x="500" y="20" width="440" height="130" rx="6" fill="#f8e9e7" stroke="#b3362c"/>
+    <text x="520" y="50" font-weight="800" font-size="17" fill="#b3362c">認證（Authentication）</text>
+    <text x="520" y="78" fill="#333a45">問題：跟我連線的，真的是我的飛機／地面站嗎？</text>
+    <text x="520" y="102" fill="#333a45">做法：配對金鑰、憑證、通行碼</text>
+    <text x="520" y="126" fill="#5d6675">表單：無人機認證辨識機制、8.2.2</text>
+  </svg></div></details>
+  <p>IF800 的文件只寫了「AES-128 加密、符合 FIPS 140-3」，<b>沒寫認證方式</b>，所以加密欄勾「其他」並填 AES-128，認證辨識欄則留空、標「需廠商提供」。不能因為有加密就推論有認證。</p>
+  <h3>本章名詞</h3>
+<div class="terms">
+<article class="term" id="t-authn">
+  <h4>身分鑑別</h4>
+  <div class="en">Authentication</div>
+  <p class="def">確認「你是誰」的機制：登入地面站、連 Wi-Fi、進參數設定時要不要驗證身分。6.2.1 檢測項目。</p>
+  <p class="ana">進門要刷卡。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p5・6.2.1 身分鑑別</span><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p6・身分鑑別</span></div>
+  <div class="ex"><b>IF800</b>需廠商提供<span class="src" title="公開資料拿不到，要向原廠索取或實測">🔒 需廠商提供</span></div>
+</article>
+<article class="term" id="t-password">
+  <h4>通行碼</h4>
+  <div class="en">Password</div>
+  <p class="def">「通行碼」就是密碼，政府文件的正式用語。表單要你列出每個用密碼登入的介面及其帳密。</p>
+  <p class="ana">門鎖的密碼。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p2・□通行碼</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p3・身分驗證 □通行碼</span></div>
+  <div class="ex"><b>IF800</b>需廠商提供<span class="src" title="公開資料拿不到，要向原廠索取或實測">🔒 需廠商提供</span></div>
+</article>
+<article class="term" id="t-non-password">
+  <h4>非通行碼</h4>
+  <div class="en">Passwordless Authentication</div>
+  <p class="def">不用密碼的驗證方式，例如硬體配對、憑證、實體按鍵配對。勾這個要說明機制。</p>
+  <p class="ana">用鑰匙或指紋開門，不用密碼。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p2・非通行碼 說明</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p3・非通行碼(機制說明)</span></div>
+  <div class="ex"><b>IF800</b>需廠商提供<span class="src" title="公開資料拿不到，要向原廠索取或實測">🔒 需廠商提供</span></div>
+</article>
+<article class="term" id="t-account-table">
+  <h4>帳號／通行碼表</h4>
+  <div class="en">Account &amp; Credential Table</div>
+  <p class="def">列出系統所有帳號（例如 root、admin）、權限、預設密碼。表上的 root／!QAZ3edc 是灰色範例，不是答案。</p>
+  <p class="ana">大樓所有鑰匙的清冊。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p2・作業系統及網頁管理介面權限身分驗證鑑別資訊</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p4・帳號/通行碼表</span></div>
+  <div class="ex"><b>IF800</b>需廠商提供<span class="src" title="公開資料拿不到，要向原廠索取或實測">🔒 需廠商提供</span></div>
+</article>
+<article class="term" id="t-root-admin">
+  <h4>root／admin 權限</h4>
+  <div class="en">Superuser / Administrator</div>
+  <p class="def">root 是 Linux 最高權限帳號，admin 通常指網頁管理介面的管理員。權限越高，被盜用的後果越嚴重。</p>
+  <p class="ana">萬能鑰匙。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p2・身分權限</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p4・身分權限</span></div>
+  
+</article>
+<article class="term" id="t-role-table">
+  <h4>角色與權限對照表<span class="ab">RBAC</span></h4>
+  <div class="en">Role-Permission Matrix</div>
+  <p class="def">列出地面站軟體有哪些使用者角色（操作員、管理員…）、各能做什麼，以及每個角色的帳密。</p>
+  <p class="ana">公司門禁：哪種員工卡能進哪幾層樓。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p5・6.2.1 角色與權限對照表</span></div>
+  <div class="ex"><b>IF800</b>需廠商提供<span class="src" title="公開資料拿不到，要向原廠索取或實測">🔒 需廠商提供</span></div>
+</article>
+<article class="term" id="t-pw-policy">
+  <h4>通行碼強度要求</h4>
+  <div class="en">Password Complexity Policy</div>
+  <p class="def">系統強制的密碼規則：最少幾個字元、要不要大小寫、數字、符號。最好附系統畫面當佐證。</p>
+  <p class="ana">規定密碼不能是 1234。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p2・通行碼強度要求規則</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p4・通行碼強度要求規則</span></div>
+  <div class="ex"><b>IF800</b>需廠商提供<span class="src" title="公開資料拿不到，要向原廠索取或實測">🔒 需廠商提供</span></div>
+</article>
+<article class="term" id="t-lockout">
+  <h4>錯誤鎖定</h4>
+  <div class="en">Account Lockout</div>
+  <p class="def">密碼輸錯幾次（錯誤鎖定次數）就鎖住多久（錯誤鎖定時間），防止被一直猜密碼。</p>
+  <p class="ana">提款卡密碼錯三次被吃卡。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p2・錯誤鎖定時間、錯誤鎖定次數</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p4・錯誤鎖定時間、錯誤鎖定次數</span></div>
+  <div class="ex"><b>IF800</b>需廠商提供<span class="src" title="公開資料拿不到，要向原廠索取或實測">🔒 需廠商提供</span></div>
+</article>
+<article class="term" id="t-encryption">
+  <h4>無線通訊加密</h4>
+  <div class="en">Wireless Encryption</div>
+  <p class="def">把無線傳輸的內容加密，被攔截也看不懂。6.4.1 檢測，佐證通常是通訊模組規格書。</p>
+  <p class="ana">寄信用密碼文寫，路上被拆也看不懂。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p2・無線通訊加密傳輸佐證資訊</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p4・無線通訊加密</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p6・6.4.1</span><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p4・無線通訊安全</span><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p6・無線通訊安全</span></div>
+  <div class="ex"><b>IF800</b>勾「其他」：AES-128（GS-ONE，FIPS 140-3）<span class="src" title="原廠規格表或元件規格書有寫">📄 文件</span></div>
+</article>
+<article class="term" id="t-wpa2">
+  <h4>WPA2<span class="ab">WPA2</span></h4>
+  <div class="en">Wi-Fi Protected Access 2</div>
+  <p class="def">Wi-Fi 的加密標準。表單上的「Wi-Fi WPA2 (CCMP)」指 WPA2 搭配 CCMP 加密模式。沒有使用 Wi-Fi WPA2 的，勾「其他」並說明。</p>
+  <p class="ana">家用 Wi-Fi 的那把鎖。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p2・□Wi-Fi WPA2</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p4・□Wi-Fi WPA2</span></div>
+  <div class="ex"><b>IF800</b>不勾（GS-ONE 鏈路勾「其他」）<span class="src" title="原廠規格表或元件規格書有寫">📄 文件</span></div>
+</article>
+<article class="term" id="t-ccmp">
+  <h4>CCMP<span class="ab">CCMP</span></h4>
+  <div class="en">Counter Mode with CBC-MAC Protocol</div>
+  <p class="def">WPA2 用的加密方式，底層是 AES-128。比舊的 TKIP 安全。</p>
+  <p class="ana">WPA2 那把鎖的鎖心型號。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p2・Wi-Fi WPA2 (CCMP)</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p4・Wi-Fi WPA2 (CCMP)</span></div>
+  
+</article>
+<article class="term" id="t-aes">
+  <h4>AES-128<span class="ab">AES</span></h4>
+  <div class="en">Advanced Encryption Standard, 128-bit</div>
+  <p class="def">國際通用的對稱加密演算法，128 是金鑰長度（位元）。另有 AES-256，金鑰更長。</p>
+  <p class="ana">一種公認很難撬開的保險箱鎖。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p2・其他 說明</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p4・其他(機制說明及佐證)</span></div>
+  <div class="ex"><b>IF800</b>GS-ONE 數據傳輸採 AES-128<span class="src" title="原廠規格表或元件規格書有寫">📄 文件</span></div>
+</article>
+<article class="term" id="t-fips">
+  <h4>FIPS 140-3<span class="ab">FIPS</span></h4>
+  <div class="en">Federal Information Processing Standard 140-3</div>
+  <p class="def">美國國家標準與技術研究院（NIST）的密碼模組安全標準。注意「符合（compliant）」是廠商自稱，「通過驗證（validated）」要有 NIST CMVP 的證書編號才算。</p>
+  <p class="ana">「符合防盜規格」和「拿到官方耐撬測試證書」的差別。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p2・其他 說明</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p4・其他(機制說明及佐證)</span></div>
+  <div class="ex"><b>IF800</b>GS-ONE 規格表寫符合 FIPS 140-3（未附證書編號）<span class="src" title="原廠規格表或元件規格書有寫">📄 文件</span></div>
+</article>
+<article class="term" id="t-uav-auth">
+  <h4>無人機認證辨識機制</h4>
+  <div class="en">UAV–GCS Authentication</div>
+  <p class="def">無人機和地面站連線時，怎麼確認對方是「自己那一台」，而不是冒充者。和加密是兩回事：加密防偷看，認證防冒充。</p>
+  <p class="ana">加密是信封封口，認證是確認寄件人簽名。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p2・無人機認證辨識機制</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p4・無人機認證辨識機制</span></div>
+  <div class="ex"><b>IF800</b>留空，文件只寫加密沒寫認證<span class="src" title="公開資料拿不到，要向原廠索取或實測">🔒 需廠商提供</span></div>
+</article>
+<article class="term" id="t-pairing">
+  <h4>配對</h4>
+  <div class="en">Pairing / Binding</div>
+  <p class="def">讓特定一組無人機和地面站互相認得的程序，例如按配對鍵、交換金鑰。8.2.2 要提供配對操作文件。</p>
+  <p class="ana">藍牙耳機第一次和手機配對。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p7・8.2.2</span></div>
+  <div class="ex"><b>IF800</b>8.2 不送測，留空<span class="src" title="條件不符或本次不送測">— 不須填</span></div>
+</article>
+<article class="term" id="t-c2-link">
+  <h4>命令連結<span class="ab">C2</span></h4>
+  <div class="en">Command and Control Link</div>
+  <p class="def">地面站送指令給無人機的那條通道。被冒充就等於飛機被搶走，所以 8.2.2 專門測它的認證機制。</p>
+  <p class="ana">駕駛艙到飛機的操縱線。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p7・8.2.2 命令連結之認證機制</span><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p4・命令連結認證機制</span><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p7・命令連結認證機制</span></div>
+  <div class="ex"><b>IF800</b>8.2 不送測，留空<span class="src" title="條件不符或本次不送測">— 不須填</span></div>
+</article>
+<article class="term" id="t-debug-if">
+  <h4>工程除錯介面</h4>
+  <div class="en">Debug Interface (UART / JTAG)</div>
+  <p class="def">開發時用來除錯的實體或軟體介面，例如板上的 UART、JTAG 接腳。出貨後還開著，攻擊者就能直接讀寫系統。</p>
+  <p class="ana">工地沒拆掉的後門。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p7・8.2.3</span><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p4・工程除錯介面</span></div>
+  <div class="ex"><b>IF800</b>8.2 不送測，留空<span class="src" title="條件不符或本次不送測">— 不須填</span></div>
+</article>
+<article class="term" id="t-data-storage">
+  <h4>數據儲存安全</h4>
+  <div class="en">Data-at-Rest Protection</div>
+  <p class="def">8.2.1：地面站存的飛行軌跡等資料有沒有加密。要提供存放路徑、匯出檔、解密算法。</p>
+  <p class="ana">日記本有沒有上鎖。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p7・8.2.1</span><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p4・數據儲存安全</span><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p7・數據儲存安全</span></div>
+  <div class="ex"><b>IF800</b>8.2 不送測，留空<span class="src" title="條件不符或本次不送測">— 不須填</span></div>
+</article>
+</div>
+</section>
+
+<!-- ============ 08 ============ -->
+<section id="clauses">
+  <div class="ch-head"><div class="ch-no">08</div><h2>檢測條文逐條：在測什麼、要交什麼</h2></div>
+  <div class="why"><span class="big">OnSec 申請單第 5–8 頁、TTC 申請書第 4、6、7 頁，就是照這 18 條排的。</span>
+    每條先看「在測什麼」，就知道為什麼要交那些資料。</div>
+  <div class="legend"><span><span class="chip A">藍</span> 第 6 章基本</span><span><span class="chip O">橘</span> 8.1 一般增項</span><span><span class="chip" style="color:#b3362c;border-color:#e6c2bd">紅</span> 8.2 特殊增項（IF800 不送測）</span></div>
+  <div class="clauses">
+<div class="clause c6" data-clause="6.2.1" id="cl-6-2-1"><span class="tag">第 6 章</span><span class="no">6.2.1</span><h4>身分鑑別</h4>
+  <dl><dt>在測什麼</dt><dd>地面站的登入機制夠不夠強：有沒有預設弱密碼、能不能被暴力猜密碼。</dd><dt>要交什麼</dt><dd>勾選地面站軟體是否結合作業系統；角色與權限對照表、每個角色的帳密。</dd><dt>IF800</dt><dd>勾「結合作業系統」（GS-ONE 跑 Android 14）；權限表需廠商提供。</dd><dt>表單位置</dt><dd>OnSec p5・申請書 p6・<a href="#t-authn">名詞解釋</a></dd></dl></div>
+<div class="clause c6" data-clause="6.2.2" id="cl-6-2-2"><span class="tag">第 6 章</span><span class="no">6.2.2</span><h4>網路服務埠檢測</h4>
+  <dl><dt>在測什麼</dt><dd>掃描地面站實際開了哪些埠，和宣告的比對，有沒有多開不必要的服務。</dd><dt>要交什麼</dt><dd>軟體使用的 TCP／UDP／動態埠；結合作業系統時，另列 OS 的 WAN、LAN 埠。</dd><dt>IF800</dt><dd>UDP 14550（MAVLink）；其餘需廠商提供或實測。</dd><dt>表單位置</dt><dd>OnSec p5・申請書 p6・<a href="#t-port-scan">名詞解釋</a></dd></dl></div>
+<div class="clause c6" data-clause="6.2.3" id="cl-6-2-3"><span class="tag">第 6 章</span><span class="no">6.2.3</span><h4>系統異常流量</h4>
+  <dl><dt>在測什麼</dt><dd>讓系統實際運作，監看有沒有連到宣告以外的 IP（例如偷偷回傳）。</dd><dt>要交什麼</dt><dd>網路架構圖（每個元件的 IP 與用途）、無人機最大運行時間。</dd><dt>IF800</dt><dd>最大運行時間 54 分鐘；架構圖需廠商提供。</dd><dt>表單位置</dt><dd>OnSec p5・申請書 p4、p6・<a href="#t-abnormal-traffic">名詞解釋</a></dd></dl></div>
+<div class="clause c6" data-clause="6.3.1" id="cl-6-3-1"><span class="tag">第 6 章</span><span class="no">6.3.1</span><h4>惡意程式</h4>
+  <dl><dt>在測什麼</dt><dd>地面站軟體有沒有夾帶病毒、木馬、後門。</dd><dt>要交什麼</dt><dd>地面控制站的軟體（安裝檔）。</dd><dt>IF800</dt><dd>提供 GS-ONE 上的 IGC APK（檔案需廠商提供）。</dd><dt>表單位置</dt><dd>OnSec p5・申請書 p6・<a href="#t-malware">名詞解釋</a></dd></dl></div>
+<div class="clause c6" data-clause="6.3.2" id="cl-6-3-2"><span class="tag">第 6 章</span><span class="no">6.3.2</span><h4>弱點掃描</h4>
+  <dl><dt>在測什麼</dt><dd>用掃描工具找已知弱點：過舊的元件、錯誤設定。</dd><dt>要交什麼</dt><dd>網路架構圖，含各元件 IP 與用途。</dd><dt>IF800</dt><dd>GS-ONE 介面：Wi-Fi 6E、藍牙、5G、USB（SRM930 規格書）。</dd><dt>表單位置</dt><dd>OnSec p5・申請書 p6・<a href="#t-vuln-scan">名詞解釋</a></dd></dl></div>
+<div class="clause c6" data-clause="6.4.1" id="cl-6-4-1"><span class="tag">第 6 章</span><span class="no">6.4.1</span><h4>無線通訊安全</h4>
+  <dl><dt>在測什麼</dt><dd>無人機與地面站之間的無線傳輸有沒有加密。</dd><dt>要交什麼</dt><dd>無線通訊規格文件（通訊模組 Datasheet）；初階無法加密者，提供外盒或手冊資訊。</dd><dt>IF800</dt><dd>IF800 規格表：2.4 GHz、AES-128、FIPS 140-3。</dd><dt>表單位置</dt><dd>OnSec p6・申請書 p4、p6・<a href="#t-encryption">名詞解釋</a></dd></dl></div>
+<div class="clause c6" data-clause="6.5.1" id="cl-6-5-1"><span class="tag">第 6 章</span><span class="no">6.5.1</span><h4>韌體更新安全</h4>
+  <dl><dt>在測什麼</dt><dd>地面站能不能更新韌體，更新管道有沒有寫在手冊或外盒上。</dd><dt>要交什麼</dt><dd>更新文件、更新檔；手冊或外盒何處載明。沒載明即不通過。</dd><dt>IF800</dt><dd>支援（SRM930 可 USB 更新）；原廠線上文件載明 IGC 更新步驟。</dd><dt>表單位置</dt><dd>OnSec p6・<a href="#t-update-channel">名詞解釋</a></dd></dl></div>
+<div class="clause c81" data-clause="8.1.1" id="cl-8-1-1"><span class="tag">8.1 一般</span><span class="no">8.1.1</span><h4>衛星定位系統強化能力</h4>
+  <dl><dt>在測什麼</dt><dd>定位系統有沒有強化，例如多星系、多頻、多組接收器。</dd><dt>要交什麼</dt><dd>依實驗室要求，多為實測。</dd><dt>IF800</dt><dd>雙 Here4，支援 GPS、GLONASS、Galileo、北斗。</dd><dt>表單位置</dt><dd>OnSec p1 註明・<a href="#t-gnss-harden">名詞解釋</a></dd></dl></div>
+<div class="clause c81" data-clause="8.1.2" id="cl-8-1-2"><span class="tag">8.1 一般</span><span class="no">8.1.2</span><h4>衛星定位系統干擾處理能力</h4>
+  <dl><dt>在測什麼</dt><dd>衛星訊號被干擾時，無人機能否偵測並安全處理。</dd><dt>要交什麼</dt><dd>依實驗室要求，多為實測。</dd><dt>IF800</dt><dd>由實驗室實測。</dd><dt>表單位置</dt><dd>OnSec p1 註明・<a href="#t-jamming">名詞解釋</a></dd></dl></div>
+<div class="clause c81" data-clause="8.1.3" id="cl-8-1-3"><span class="tag">8.1 一般</span><span class="no">8.1.3</span><h4>取得行動 APP 基本資安標章</h4>
+  <dl><dt>在測什麼</dt><dd>地面站如果是手機 App，要先取得 MAS 標章。</dd><dt>要交什麼</dt><dd>勾選是否為 Mobile APP；是的話提供 App 與 MAS 標章。</dd><dt>IF800</dt><dd>勾「不是 Mobile APP」（GS-ONE 為專用手持設備）。</dd><dt>表單位置</dt><dd>OnSec p7・申請書 p6・<a href="#t-mas">名詞解釋</a></dd></dl></div>
+<div class="clause c81" data-clause="8.1.4" id="cl-8-1-4"><span class="tag">8.1 一般</span><span class="no">8.1.4</span><h4>無線通訊失效處理能力</h4>
+  <dl><dt>在測什麼</dt><dd>和地面站失聯時，無人機會不會自動迫降或返航。</dd><dt>要交什麼</dt><dd>無人機飛行中失去訊號、執行迫降或返航的影片。</dd><dt>IF800</dt><dd>具備 RTL、Land 模式；失聯行為影片需廠商提供。</dd><dt>表單位置</dt><dd>OnSec p7・<a href="#t-failsafe">名詞解釋</a></dd></dl></div>
+<div class="clause c81" data-clause="8.1.5" id="cl-8-1-5"><span class="tag">8.1 一般</span><span class="no">8.1.5</span><h4>韌體已知漏洞檢測</h4>
+  <dl><dt>在測什麼</dt><dd>飛控韌體有沒有已公開的漏洞（CVE）。</dd><dt>要交什麼</dt><dd>韌體更新機制文件、無人機飛控韌體檔。</dd><dt>IF800</dt><dd>勾「支援韌體更新」；ArduPilot 韌體檔需廠商提供。</dd><dt>表單位置</dt><dd>OnSec p7・申請書 p4・<a href="#t-cve">名詞解釋</a></dd></dl></div>
+<div class="clause c82" data-clause="8.2.1" id="cl-8-2-1"><span class="tag">8.2 特殊</span><span class="no">8.2.1</span><h4>數據儲存安全</h4>
+  <dl><dt>在測什麼</dt><dd>地面站儲存的飛行軌跡等資料有沒有加密保護。</dd><dt>要交什麼</dt><dd>儲存位置、匯出的軌跡檔、解密算法與參數、加解密程式碼截圖。</dd><dt>IF800</dt><dd>不送測，留空。</dd><dt>表單位置</dt><dd>OnSec p7・申請書 p4、p7・<a href="#t-data-storage">名詞解釋</a></dd></dl></div>
+<div class="clause c82" data-clause="8.2.2" id="cl-8-2-2"><span class="tag">8.2 特殊</span><span class="no">8.2.2</span><h4>命令連結之認證機制</h4>
+  <dl><dt>在測什麼</dt><dd>地面站送指令的通道能不能被冒充。</dd><dt>要交什麼</dt><dd>無人機與地面站配對的操作文件。</dd><dt>IF800</dt><dd>不送測，留空。</dd><dt>表單位置</dt><dd>OnSec p7・申請書 p4、p7・<a href="#t-c2-link">名詞解釋</a></dd></dl></div>
+<div class="clause c82" data-clause="8.2.3" id="cl-8-2-3"><span class="tag">8.2 特殊</span><span class="no">8.2.3</span><h4>工程除錯介面</h4>
+  <dl><dt>在測什麼</dt><dd>出貨後是否還留著能進系統的除錯介面。</dd><dt>要交什麼</dt><dd>是否支援除錯模式、進入方法；外露介面的用途與功能。</dd><dt>IF800</dt><dd>不送測，留空。</dd><dt>表單位置</dt><dd>OnSec p7・申請書 p4・<a href="#t-debug-if">名詞解釋</a></dd></dl></div>
+<div class="clause c82" data-clause="8.2.4" id="cl-8-2-4"><span class="tag">8.2 特殊</span><span class="no">8.2.4</span><h4>原始碼安全掃描</h4>
+  <dl><dt>在測什麼</dt><dd>直接分析地面站原始碼找漏洞。</dd><dt>要交什麼</dt><dd>地面站原始碼，無法提供則現場交付。</dd><dt>IF800</dt><dd>不送測，留空。</dd><dt>表單位置</dt><dd>OnSec p7・申請書 p4、p7・<a href="#t-source-scan">名詞解釋</a></dd></dl></div>
+<div class="clause c82" data-clause="8.2.5" id="cl-8-2-5"><span class="tag">8.2 特殊</span><span class="no">8.2.5</span><h4>未公開揭露應用程式</h4>
+  <dl><dt>在測什麼</dt><dd>比對 SBOM 和實際內容，找沒揭露的程式。</dd><dt>要交什麼</dt><dd>地面站軟體元件組成表（SBOM）。</dd><dt>IF800</dt><dd>不送測，留空。</dd><dt>表單位置</dt><dd>OnSec p7–8・申請書 p7・<a href="#t-undisclosed-app">名詞解釋</a></dd></dl></div>
+<div class="clause c82" data-clause="8.2.6" id="cl-8-2-6"><span class="tag">8.2 特殊</span><span class="no">8.2.6</span><h4>軟體更新安全</h4>
+  <dl><dt>在測什麼</dt><dd>地面站軟體的更新機制與管道。</dd><dt>要交什麼</dt><dd>軟體更新文件、更新檔；手冊或外盒何處載明。</dd><dt>IF800</dt><dd>不送測，留空。</dd><dt>表單位置</dt><dd>OnSec p8・申請書 p7・<a href="#t-update-channel">名詞解釋</a></dd></dl></div>
+  </div>
+</section>
+
+<!-- ============ 09 ============ -->
+<section id="safety">
+  <div class="ch-head"><div class="ch-no">09</div><h2>定位與失聯：訊號出事時飛機怎麼辦</h2></div>
+  <div class="why"><span class="big">8.1 增項有三條在測「出狀況時的反應」。</span>
+    衛星定位被干擾或欺騙、和地面站失聯時，無人機會不會亂飛。OnSec 申請單第 1 頁在送測級別旁特別註明了 8.1.1、8.1.2、8.1.4 這三項。</div>
+  <h3>本章名詞</h3>
+<div class="terms">
+<article class="term" id="t-gnss-harden">
+  <h4>衛星定位系統強化能力</h4>
+  <div class="en">GNSS Resilience</div>
+  <p class="def">8.1.1：定位不只靠單一衛星系統、或有其他輔助（多星系、多頻、雙模組），一個被干擾還能繼續定位。</p>
+  <p class="ana">同時看好幾個時鐘，壞一個還有別的。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p1・送測級別 一般安全要求增項 註明 8.1.1</span></div>
+  <div class="ex"><b>IF800</b>雙 Here4、四大星系<span class="src" title="原廠規格表或元件規格書有寫">📄 文件</span></div>
+</article>
+<article class="term" id="t-jamming">
+  <h4>定位干擾</h4>
+  <div class="en">GNSS Jamming</div>
+  <p class="def">用強力雜訊蓋掉衛星訊號，讓無人機收不到定位。8.1.2 測無人機遇到干擾時會不會安全處理。</p>
+  <p class="ana">在對方耳邊大吼，讓他聽不到導航。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p1・送測級別 註明 8.1.2</span></div>
+  
+</article>
+<article class="term" id="t-spoofing">
+  <h4>定位欺騙</h4>
+  <div class="en">GNSS Spoofing</div>
+  <p class="def">發送假的衛星訊號，讓無人機以為自己在別的地方，可能被引導飛走。比干擾更難察覺。</p>
+  <p class="ana">換掉路標，讓人走錯路還不自知。</p>
+  
+  
+</article>
+<article class="term" id="t-failsafe">
+  <h4>無線通訊失效處理</h4>
+  <div class="en">Link-loss Failsafe</div>
+  <p class="def">8.1.4：收不到地面站訊號時，無人機要自動迫降或返航。要提供實際飛行影片佐證。</p>
+  <p class="ana">風箏線斷了，風箏要自己安全落地。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p7・8.1.4</span><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p1・送測級別 註明 8.1.4</span></div>
+  <div class="ex"><b>IF800</b>具備 RTL、Land 模式；失聯行為影片需廠商提供<span class="src" title="原廠規格表或元件規格書有寫">📄 文件</span></div>
+</article>
+<article class="term" id="t-rtl">
+  <h4>自動返航<span class="ab">RTL</span></h4>
+  <div class="en">Return to Launch</div>
+  <p class="def">飛回起飛點降落的飛行模式。失聯、低電量時常自動觸發。</p>
+  <p class="ana">迷路時「回家」按鈕。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p7・8.1.4</span></div>
+  <div class="ex"><b>IF800</b>規格表 Flight Modes 列有 RTL<span class="src" title="原廠規格表或元件規格書有寫">📄 文件</span></div>
+</article>
+<article class="term" id="t-land">
+  <h4>原地降落</h4>
+  <div class="en">Land Mode</div>
+  <p class="def">在目前位置直接降落的模式。表單的「迫降」通常指這個。</p>
+  <p class="ana">找不到路就先停在路邊。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p7・8.1.4 迫降</span></div>
+  <div class="ex"><b>IF800</b>規格表 Flight Modes 列有 Land<span class="src" title="原廠規格表或元件規格書有寫">📄 文件</span></div>
+</article>
+<article class="term" id="t-flight-time">
+  <h4>最大運行時間</h4>
+  <div class="en">Max Flight Time</div>
+  <p class="def">一顆電池最久能飛多久。6.2.3 監看異常流量時要知道一次能觀察多久。</p>
+  <p class="ana">手機充飽能用多久。</p>
+  <div class="fm"><span class="chip O" title="OnSec_FT_140 無人機資安檢測委託申請單 v3.0">OnSec 申請單 p5・6.2.3 (2)</span></div>
+  <div class="ex"><b>IF800</b>54 分鐘（無酬載）；1.5 kg 酬載 35 分鐘以上<span class="src" title="原廠規格表或元件規格書有寫">📄 文件</span></div>
+</article>
+</div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="forms">
+  <div class="ch-head"><div class="ch-no">10</div><h2>填表實戰：同一個問題在三份表單的哪裡</h2></div>
+  <div class="why"><span class="big">先找文件，再查網路，再做判斷，都沒有就寫「需廠商提供」。</span>
+    絕不編造。雜湊值、序號、密碼、實際 IP 這類只有原廠或實測才知道的，誠實標註比亂填安全得多。</div>
+  <h3>來源的六種標記</h3>
+  <div class="legend"><span>📄 <b>文件</b>：原廠規格表或元件規格書有寫</span><span>🌐 <b>網路</b>：文件沒寫，查原廠線上文件確認</span><span>🧠 <b>判斷</b>：依一般知識或由文件事實推論</span><span>🔒 <b>需廠商提供</b>：公開資料拿不到，要向原廠索取或實測</span><span>📥 <b>示範情境</b>：送測案件本身的設定（例如申請範圍），不是產品文件內容</span><span>— <b>不須填</b>：條件不符或本次不送測</span></div>
+  <h3>三份表單欄位對照（IF800 範例）</h3>
+  <div class="tbl"><table>
+    <tr><th>問題</th><th>TTC 申請書</th><th>TTC 自宣表</th><th>OnSec 申請單</th><th>IF800 填法</th></tr>
+<tr class="map"><td class="q"><a href="#t-airframe">產品名稱／型號</a></td><td>p3</td><td>p1</td><td>p3</td><td>IF800／IF800</td></tr>
+<tr class="map"><td class="q"><a href="#t-airframe">機型（構造）</a></td><td>p3</td><td>p1</td><td>p3</td><td>四軸多旋翼無人機</td></tr>
+<tr class="map"><td class="q"><a href="#t-applicant-role">製造廠商／廠牌</a></td><td>p3</td><td>p1</td><td>p1、p3</td><td>Inspired Flight Technologies（美國）</td></tr>
+<tr class="map"><td class="q"><a href="#t-applicant-role">送測者身分</a></td><td class="na">—</td><td>p1</td><td>p3</td><td>進口商（示範情境）</td></tr>
+<tr class="map"><td class="q"><a href="#t-fc">飛控模組 廠牌／型號</a></td><td>p3</td><td>p1</td><td class="na">—</td><td>CubePilot Cube Orange+</td></tr>
+<tr class="map"><td class="q"><a href="#t-fc-chip">飛控晶片</a></td><td>p3</td><td class="na">—</td><td class="na">—</td><td>STMicroelectronics STM32H757ZI</td></tr>
+<tr class="map"><td class="q"><a href="#t-gnss">衛星定位模組／晶片</a></td><td>p3</td><td class="na">—</td><td class="na">—</td><td>Here4 ×2／u-blox NEO-F9P</td></tr>
+<tr class="map"><td class="q"><a href="#t-comm-module">通訊模組、協定、頻段</a></td><td>p3–4</td><td class="na">—</td><td class="na">—</td><td>機載模組需廠商提供；MAVLink；2.4 GHz</td></tr>
+<tr class="map"><td class="q"><a href="#t-gcs-sw">地面站軟體 名稱／版本</a></td><td>p6</td><td>p1</td><td>p2、p3</td><td>Inspired Ground Control（IGC）1.6.13</td></tr>
+<tr class="map"><td class="q"><a href="#t-sha256">地面站軟體 雜湊值</a></td><td class="na">—</td><td>p1</td><td>p3</td><td>需廠商提供</td></tr>
+<tr class="map"><td class="q"><a href="#t-fw-update">地面站軟體 更新方式</a></td><td class="na">—</td><td>p1</td><td>p3</td><td>IGC APK 以 USB／隨身碟複製到 GS-ONE 安裝</td></tr>
+<tr class="map"><td class="q"><a href="#t-ardupilot">飛控韌體 名稱／版本</a></td><td class="na">—</td><td>p1</td><td>p1、p3</td><td>ArduPilot 4.5.6（以實機為準）</td></tr>
+<tr class="map"><td class="q"><a href="#t-sha256">飛控韌體 雜湊值</a></td><td class="na">—</td><td>p1</td><td>p3</td><td>需廠商提供</td></tr>
+<tr class="map"><td class="q"><a href="#t-fw-update">飛控韌體 更新方式</a></td><td>p4</td><td>p1</td><td>p3</td><td>USB 連 PC，Mission Planner 載入原廠 .apj</td></tr>
+<tr class="map"><td class="q"><a href="#t-mas">行動 APP 資安標章</a></td><td>p6</td><td>p1</td><td>p3、p7</td><td>留空（不是 Mobile APP）</td></tr>
+<tr class="map"><td class="q"><a href="#t-port">預設開啟的通訊埠</a></td><td>p6</td><td>p1</td><td>p3、p5</td><td>UDP｜14550｜MAVLink；其餘需廠商提供</td></tr>
+<tr class="map"><td class="q"><a href="#t-traffic">預期流量／IP</a></td><td>p4、p6</td><td>p1</td><td>p3、p5</td><td>需廠商提供</td></tr>
+<tr class="map"><td class="q"><a href="#t-authn">身分驗證方式</a></td><td>p6</td><td>p2</td><td>p3、p5</td><td>需廠商提供</td></tr>
+<tr class="map"><td class="q"><a href="#t-lockout">帳號、密碼強度、錯誤鎖定</a></td><td class="na">—</td><td>p2</td><td>p4</td><td>需廠商提供</td></tr>
+<tr class="map"><td class="q"><a href="#t-encryption">無線通訊加密</a></td><td>p4、p6</td><td>p2</td><td>p4、p6</td><td>勾「其他」：AES-128（FIPS 140-3）</td></tr>
+<tr class="map"><td class="q"><a href="#t-uav-auth">無人機認證辨識機制</a></td><td class="na">—</td><td>p2</td><td>p4</td><td>留空（需廠商提供）</td></tr>
+<tr class="map"><td class="q"><a href="#t-update-channel">軟韌體更新管道</a></td><td class="na">—</td><td>p2</td><td>p4、p6</td><td>有</td></tr>
+<tr class="map"><td class="q"><a href="#t-autonav">自主導航功能</a></td><td class="na">—</td><td>p2</td><td class="na">—</td><td>具備</td></tr>
+<tr class="map"><td class="q"><a href="#t-camera">攝影功能</a></td><td class="na">—</td><td>p2</td><td class="na">—</td><td>留空（需廠商提供）</td></tr>
+<tr class="map"><td class="q"><a href="#t-third-party">第三方及原生套件</a></td><td class="na">—</td><td>p3</td><td>p4</td><td>ArduPilot、MAVLink／PX4、Android 14；IGC 基於 QGC</td></tr>
+<tr class="map"><td class="q"><a href="#t-sbom">軟體目錄清單 SBOM</a></td><td>p7</td><td>p3</td><td>p7–8</td><td>需廠商提供（8.2 不送測）</td></tr>
+<tr class="map"><td class="q"><a href="#t-flight-time">無人機最大運行時間</a></td><td class="na">—</td><td class="na">—</td><td>p5</td><td>54 分鐘（無酬載）</td></tr>
+<tr class="map"><td class="q"><a href="#t-gcs">附件清單</a></td><td class="na">—</td><td class="na">—</td><td>p2</td><td>GS-ONE、GS-ONE 熱插拔電池、飛行電池</td></tr>
+  </table></div>
+  <h3>本章名詞</h3>
+<div class="terms">
+<article class="term" id="t-doc-first">
+  <h4>文件優先原則</h4>
+  <div class="en">Document-first Rule</div>
+  <p class="def">先查原廠文件，文件有寫就以文件為準；沒寫才查網路；網路也沒有才用一般知識判斷；都沒有就標「需廠商提供」，絕不編造。</p>
+  <p class="ana">先看說明書，再上網查，最後才問人，不知道就說不知道。</p>
+  
+  
+</article>
+<article class="term" id="t-vendor-provide">
+  <h4>需廠商提供</h4>
+  <div class="en">Vendor-supplied</div>
+  <p class="def">公開資料拿不到、只能向原廠要或由實驗室實測的欄位：雜湊值、序號、帳密、實際 IP、SBOM。</p>
+  <p class="ana">只有屋主才有的鑰匙。</p>
+  
+  
+</article>
+<article class="term" id="t-config">
+  <h4>送測配置</h4>
+  <div class="en">Test Configuration</div>
+  <p class="def">同一款無人機可能有不同地面站或通訊模組組合，送測時要先確定是哪一套，表單只填那一套的資料。</p>
+  <p class="ana">同一款車有汽油版和油電版，驗哪一台就填哪一台。</p>
+  
+  <div class="ex"><b>IF800</b>標準 GS-ONE 配置（不用 Herelink）<span class="src" title="原廠規格表或元件規格書有寫">📄 文件</span></div>
+</article>
+<article class="term" id="t-base-model">
+  <h4>同系列基礎機型</h4>
+  <div class="en">Base Model of a Series</div>
+  <p class="def">如果這台是某個已認證機型的衍生型號，要寫出基礎機型和差異的資安評估。</p>
+  <p class="ana">新車是舊車的小改款，要說明改了哪些。</p>
+  <div class="fm"><span class="chip D" title="TTC 遙控無人機資安檢測自我宣告表 ICS-WM46 F1 Rev.1.4">TTC 自宣表 p3・認證同系列機型之基礎機型、與基礎型號差異說明</span></div>
+  <div class="ex"><b>IF800</b>留空，文件沒提同系列<span class="src" title="公開資料拿不到，要向原廠索取或實測">🔒 需廠商提供</span></div>
+</article>
+</div>
+</section>
+
+<!-- ============ 索引 ============ -->
+<section id="index">
+  <div class="ch-head"><div class="ch-no">索</div><h2>名詞索引</h2></div>
+  <p>輸入中文、英文或縮寫（例如「雜湊」「sbom」「GNSS」）。</p>
+  <input id="q" type="search" placeholder="搜尋名詞…" aria-label="搜尋名詞"><span id="qn"></span>
+  <div class="idx" id="idx">
+<a href="#t-apj" data-s=".apj 韌體檔 ardupilot firmware file .apj ">.apj 韌體檔<span class="e">.apj</span></a>
+<a href="#t-abnormal-traffic" data-s="系統異常流量 abnormal traffic  ">系統異常流量<span class="e">Abnormal Traffic</span></a>
+<a href="#t-account-table" data-s="帳號/通行碼表 account &amp; credential table  ">帳號／通行碼表<span class="e">Account &amp; Credential Table</span></a>
+<a href="#t-lockout" data-s="錯誤鎖定 account lockout  ">錯誤鎖定<span class="e">Account Lockout</span></a>
+<a href="#t-aes" data-s="aes-128 advanced encryption standard, 128-bit aes ">AES-128<span class="e">AES</span></a>
+<a href="#t-airframe" data-s="機型/構造 airframe type  ">機型／構造<span class="e">Airframe Type</span></a>
+<a href="#t-apk" data-s="apk 安裝檔 android package apk ">APK 安裝檔<span class="e">APK</span></a>
+<a href="#t-ardupilot" data-s="ardupilot ardupilot  ">ArduPilot<span class="e">ArduPilot</span></a>
+<a href="#t-authn" data-s="身分鑑別 authentication  ">身分鑑別<span class="e">Authentication</span></a>
+<a href="#t-autonav" data-s="自主導航功能 autonomous navigation  ">自主導航功能<span class="e">Autonomous Navigation</span></a>
+<a href="#t-base-model" data-s="同系列基礎機型 base model of a series  ">同系列基礎機型<span class="e">Base Model of a Series</span></a>
+<a href="#t-tiers" data-s="初階/中階/高階 basic / intermediate / advanced  ">初階／中階／高階<span class="e">Basic / Intermediate / Advanced</span></a>
+<a href="#t-ch6" data-s="第 6 章 基本項目 basic requirements  ">第 6 章 基本項目<span class="e">Basic Requirements</span></a>
+<a href="#t-blue-uas" data-s="blue uas 清單 blue uas  ">Blue UAS 清單<span class="e">Blue UAS</span></a>
+<a href="#t-c2-link" data-s="命令連結 command and control link c2 ">命令連結<span class="e">C2</span></a>
+<a href="#t-camera" data-s="攝影功能與後傳 camera / video downlink  ">攝影功能與後傳<span class="e">Camera / Video Downlink</span></a>
+<a href="#t-ccmp" data-s="ccmp counter mode with cbc-mac protocol ccmp ">CCMP<span class="e">CCMP</span></a>
+<a href="#t-comm-module" data-s="通訊模組 communication module / datalink  ">通訊模組<span class="e">Communication Module / Datalink</span></a>
+<a href="#t-cve" data-s="已知漏洞 known vulnerability (cve) cve ">已知漏洞<span class="e">CVE</span></a>
+<a href="#t-spec" data-s="遙控無人機資安檢測規範 cybersecurity testing specification for remote-controlled uavs  ">遙控無人機資安檢測規範<span class="e">Cybersecurity Testing Specification for Remote-Controlled UAVs</span></a>
+<a href="#t-data-storage" data-s="數據儲存安全 data-at-rest protection  ">數據儲存安全<span class="e">Data-at-Rest Protection</span></a>
+<a href="#t-datasheet" data-s="規格書 datasheet  ">規格書<span class="e">Datasheet</span></a>
+<a href="#t-debug-if" data-s="工程除錯介面 debug interface (uart / jtag)  ">工程除錯介面<span class="e">Debug Interface (UART / JTAG)</span></a>
+<a href="#t-doc-first" data-s="文件優先原則 document-first rule  ">文件優先原則<span class="e">Document-first Rule</span></a>
+<a href="#t-dynamic-port" data-s="動態開啟之埠號 dynamic / ephemeral ports  ">動態開啟之埠號<span class="e">Dynamic / Ephemeral Ports</span></a>
+<a href="#t-traffic" data-s="預期內部及對外流量 expected network traffic  ">預期內部及對外流量<span class="e">Expected Network Traffic</span></a>
+<a href="#t-fc" data-s="飛行控制模組(飛控) flight controller fc ">飛行控制模組（飛控）<span class="e">FC</span></a>
+<a href="#t-fips" data-s="fips 140-3 federal information processing standard 140-3 fips ">FIPS 140-3<span class="e">FIPS</span></a>
+<a href="#t-band" data-s="使用頻段 frequency band  ">使用頻段<span class="e">Frequency Band</span></a>
+<a href="#t-firmware" data-s="韌體 firmware fw ">韌體<span class="e">FW</span></a>
+<a href="#t-gcs" data-s="地面控制站 ground control station gcs ">地面控制站<span class="e">GCS</span></a>
+<a href="#t-gcs-sw" data-s="地面控制軟體 gcs software  ">地面控制軟體<span class="e">GCS Software</span></a>
+<a href="#t-ch81" data-s="8.1 一般安全要求增項 general security add-on  ">8.1 一般安全要求增項<span class="e">General Security Add-on</span></a>
+<a href="#t-gnss" data-s="衛星定位模組 global navigation satellite system gnss gps glonass galileo beidou 北斗">衛星定位模組<span class="e">GNSS</span></a>
+<a href="#t-jamming" data-s="定位干擾 gnss jamming  ">定位干擾<span class="e">GNSS Jamming</span></a>
+<a href="#t-gnss-chip" data-s="衛星定位晶片 gnss receiver chip  ">衛星定位晶片<span class="e">GNSS Receiver Chip</span></a>
+<a href="#t-gnss-harden" data-s="衛星定位系統強化能力 gnss resilience  ">衛星定位系統強化能力<span class="e">GNSS Resilience</span></a>
+<a href="#t-spoofing" data-s="定位欺騙 gnss spoofing  ">定位欺騙<span class="e">GNSS Spoofing</span></a>
+<a href="#t-gpl" data-s="開源授權 open source license (gpl / bsd) gpl ">開源授權<span class="e">GPL</span></a>
+<a href="#t-hw-version" data-s="硬體版本 hardware revision hw rev ">硬體版本<span class="e">HW Rev</span></a>
+<a href="#t-ip" data-s="ip 位址 ip address ip ">IP 位址<span class="e">IP</span></a>
+<a href="#t-land" data-s="原地降落 land mode  ">原地降落<span class="e">Land Mode</span></a>
+<a href="#t-failsafe" data-s="無線通訊失效處理 link-loss failsafe  ">無線通訊失效處理<span class="e">Link-loss Failsafe</span></a>
+<a href="#t-malware" data-s="惡意程式檢測 malware scanning  ">惡意程式檢測<span class="e">Malware Scanning</span></a>
+<a href="#t-applicant-role" data-s="製造商/進口商/經銷商 manufacturer / importer / distributor  ">製造商／進口商／經銷商<span class="e">Manufacturer / Importer / Distributor</span></a>
+<a href="#t-mas" data-s="行動應用 app 基本資安標章 mobile application security label mas ">行動應用 App 基本資安標章<span class="e">MAS</span></a>
+<a href="#t-mavlink" data-s="mavlink micro air vehicle link mavlink ">MAVLink<span class="e">MAVLink</span></a>
+<a href="#t-port-14550" data-s="udp 14550 mavlink default port  ">UDP 14550<span class="e">MAVLink default port</span></a>
+<a href="#t-flight-time" data-s="最大運行時間 max flight time  ">最大運行時間<span class="e">Max Flight Time</span></a>
+<a href="#t-fc-chip" data-s="飛控晶片 flight controller mcu mcu ">飛控晶片<span class="e">MCU</span></a>
+<a href="#t-mission-planner" data-s="mission planner mission planner  ">Mission Planner<span class="e">Mission Planner</span></a>
+<a href="#t-mobile-app" data-s="行動 app 形式 mobile app  ">行動 APP 形式<span class="e">Mobile App</span></a>
+<a href="#t-mqtt" data-s="mqtt(tcp 1883) message queuing telemetry transport mqtt ">MQTT（TCP 1883）<span class="e">MQTT</span></a>
+<a href="#t-ndaa" data-s="ndaa 合規 ndaa compliant ndaa ">NDAA 合規<span class="e">NDAA</span></a>
+<a href="#t-net-diagram" data-s="網路架構圖 network architecture diagram  ">網路架構圖<span class="e">Network Architecture Diagram</span></a>
+<a href="#t-onsec" data-s="onsec 實驗室 onsec  ">OnSec 實驗室<span class="e">OnSec</span></a>
+<a href="#t-os-bundled" data-s="結合作業系統/獨立軟體 os-bundled vs standalone  ">結合作業系統／獨立軟體<span class="e">OS-bundled vs Standalone</span></a>
+<a href="#t-pairing" data-s="配對 pairing / binding  ">配對<span class="e">Pairing / Binding</span></a>
+<a href="#t-password" data-s="通行碼 password  ">通行碼<span class="e">Password</span></a>
+<a href="#t-pw-policy" data-s="通行碼強度要求 password complexity policy  ">通行碼強度要求<span class="e">Password Complexity Policy</span></a>
+<a href="#t-non-password" data-s="非通行碼 passwordless authentication  ">非通行碼<span class="e">Passwordless Authentication</span></a>
+<a href="#t-payload" data-s="酬載 payload  ">酬載<span class="e">Payload</span></a>
+<a href="#t-port" data-s="通訊埠 port  ">通訊埠<span class="e">Port</span></a>
+<a href="#t-port-scan" data-s="網路服務埠檢測 port scanning  ">網路服務埠檢測<span class="e">Port Scanning</span></a>
+<a href="#t-protocol" data-s="通訊協定 protocol  ">通訊協定<span class="e">Protocol</span></a>
+<a href="#t-px4" data-s="px4 px4 autopilot  ">PX4<span class="e">PX4 Autopilot</span></a>
+<a href="#t-qgc" data-s="qgroundcontrol qgroundcontrol qgc ">QGroundControl<span class="e">QGC</span></a>
+<a href="#t-role-table" data-s="角色與權限對照表 role-permission matrix rbac ">角色與權限對照表<span class="e">RBAC</span></a>
+<a href="#t-rc" data-s="遙控器 remote controller rc ">遙控器<span class="e">RC</span></a>
+<a href="#t-comm-chip" data-s="通訊晶片 rf transceiver chip  ">通訊晶片<span class="e">RF Transceiver Chip</span></a>
+<a href="#t-remote-id" data-s="遠端識別 remote id rid bluetooth 藍牙">遠端識別<span class="e">RID</span></a>
+<a href="#t-rtk" data-s="rtk 即時動態定位 real-time kinematic rtk ">RTK 即時動態定位<span class="e">RTK</span></a>
+<a href="#t-rtl" data-s="自動返航 return to launch rtl ">自動返航<span class="e">RTL</span></a>
+<a href="#t-rtsp" data-s="rtsp(tcp 8554) real time streaming protocol rtsp ">RTSP（TCP 8554）<span class="e">RTSP</span></a>
+<a href="#t-serial" data-s="測試件序號 serial number s/n ">測試件序號<span class="e">S/N</span></a>
+<a href="#t-source-scan" data-s="原始碼安全掃描 source code scanning (sast) sast ">原始碼安全掃描<span class="e">SAST</span></a>
+<a href="#t-sbom" data-s="軟體元件組成表 software bill of materials sbom ">軟體元件組成表<span class="e">SBOM</span></a>
+<a href="#t-self-declare" data-s="自我宣告表 self-declaration form  ">自我宣告表<span class="e">Self-Declaration Form</span></a>
+<a href="#t-sha256" data-s="雜湊值(sha-256) sha-256 hash sha256 ">雜湊值（SHA-256）<span class="e">SHA256</span></a>
+<a href="#t-ch82" data-s="8.2 特殊安全要求增項 special security add-on  ">8.2 特殊安全要求增項<span class="e">Special Security Add-on</span></a>
+<a href="#t-root-admin" data-s="root/admin 權限 superuser / administrator  ">root／admin 權限<span class="e">Superuser / Administrator</span></a>
+<a href="#t-software" data-s="軟體 software sw ">軟體<span class="e">SW</span></a>
+<a href="#t-tcp-udp" data-s="tcp 與 udp tcp / udp  ">TCP 與 UDP<span class="e">TCP / UDP</span></a>
+<a href="#t-config" data-s="送測配置 test configuration  ">送測配置<span class="e">Test Configuration</span></a>
+<a href="#t-report" data-s="合格報告 test report  ">合格報告<span class="e">Test Report</span></a>
+<a href="#t-test-target" data-s="測試項目:uav/gcs test target  ">測試項目：UAV／GCS<span class="e">Test Target</span></a>
+<a href="#t-third-party" data-s="第三方及原生套件 third-party / native components  ">第三方及原生套件<span class="e">Third-party / Native Components</span></a>
+<a href="#t-ttc" data-s="台灣電子檢驗中心 taiwan testing and certification center ttc ">台灣電子檢驗中心<span class="e">TTC</span></a>
+<a href="#t-uav" data-s="無人機 unmanned aerial vehicle uav ">無人機<span class="e">UAV</span></a>
+<a href="#t-uav-auth" data-s="無人機認證辨識機制 uav–gcs authentication  ">無人機認證辨識機制<span class="e">UAV–GCS Authentication</span></a>
+<a href="#t-undisclosed-app" data-s="未公開揭露應用程式 undisclosed application  ">未公開揭露應用程式<span class="e">Undisclosed Application</span></a>
+<a href="#t-update-channel" data-s="軟韌體更新管道 update channel  ">軟韌體更新管道<span class="e">Update Channel</span></a>
+<a href="#t-fw-update" data-s="軟韌體更新方式 update procedure  ">軟韌體更新方式<span class="e">Update Procedure</span></a>
+<a href="#t-vendor-provide" data-s="需廠商提供 vendor-supplied  ">需廠商提供<span class="e">Vendor-supplied</span></a>
+<a href="#t-version" data-s="軟韌體版本 version number  ">軟韌體版本<span class="e">Version Number</span></a>
+<a href="#t-vuln-scan" data-s="弱點掃描 vulnerability scanning  ">弱點掃描<span class="e">Vulnerability Scanning</span></a>
+<a href="#t-wan-lan" data-s="wan 與 lan wide / local area network  ">WAN 與 LAN<span class="e">Wide / Local Area Network</span></a>
+<a href="#t-encryption" data-s="無線通訊加密 wireless encryption  ">無線通訊加密<span class="e">Wireless Encryption</span></a>
+<a href="#t-wpa2" data-s="wpa2 wi-fi protected access 2 wpa2 wifi wi-fi">WPA2<span class="e">WPA2</span></a>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <p>依據：數位發展部、交通部《遙控無人機資安檢測規範》v2.0（115 年 4 月 30 日）；各表單版本見第 01 章。</p>
+  <p>IF800 範例值取自原廠公開規格表與元件規格書，以及原廠線上文件；標「需廠商提供」者為公開資料無法取得的欄位。本站為教學整理，非官方文件，實際送測以實驗室最新表單為準。</p>
+</div></footer>
+
+<script>
+(function(){
+var D={"gnss":{"zh":"衛星定位模組","def":"接收衛星訊號算出位置的模組。GNSS 是總稱，包含美國 GPS、俄國 GLONASS、歐盟 Galileo、中國北斗。"},"ardupilot":{"zh":"ArduPilot","def":"最常見的開源飛控韌體之一，採 GPLv3 授權。許多商用無人機拿它客製。"},"fc":{"zh":"飛行控制模組（飛控）","def":"無人機的大腦，讀感測器、算姿態、控制馬達。起飛、航行、降落都靠它。"},"remote-id":{"zh":"遠端識別","def":"無人機飛行時持續廣播自己的身分和位置，讓地面的人或執法單位能辨識。通常用藍牙或 Wi-Fi 廣播。"},"comm-module":{"zh":"通訊模組","def":"負責無人機和地面站之間無線傳輸的模組（數傳、圖傳）。機上一顆、地面站一顆，成對運作。"},"payload":{"zh":"酬載","def":"無人機掛載去執行任務的設備，例如相機、光達、噴灑器。規範第 6 章不測酬載。"},"mavlink":{"zh":"MAVLink","def":"無人機最常用的開源訊息協定，用來傳遙測（位置、電量）和指令（起飛、航點）。ArduPilot、PX4、QGC 都用它。"},"encryption":{"zh":"無線通訊加密","def":"把無線傳輸的內容加密，被攔截也看不懂。6.4.1 檢測，佐證通常是通訊模組規格書。"},"port":{"zh":"通訊埠","def":"同一台設備上區分不同服務的編號（0–65535）。IP 是大樓地址，Port 是幾號房。開著的 Port 越多，可被攻擊的門就越多。"},"authn":{"zh":"身分鑑別","def":"確認「你是誰」的機制：登入地面站、連 Wi-Fi、進參數設定時要不要驗證身分。6.2.1 檢測項目。"},"gcs-sw":{"zh":"地面控制軟體","def":"在地面站上跑的操控程式：看遙測、規劃航線、改參數。表單會問名稱、廠牌、版本、雜湊值、更新方式。"},"gcs":{"zh":"地面控制站","def":"在地面控制無人機的軟硬體整合系統，要能和無人機建立命令與控制連結，並預先設定飛行路徑。"}};
+var bar=document.getElementById('pbar');
+var links=[].slice.call(document.querySelectorAll('nav.toc a'));
+var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+function onScroll(){var h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+var y=window.scrollY+80,cur=-1;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i;});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+var cap=document.getElementById('herocap');var hs=[].slice.call(document.querySelectorAll('#hero .hs'));
+function show(g,on){var p=document.querySelectorAll('#hero .'+g.getAttribute('data-part'));
+[].forEach.call(p,function(e){e.classList.toggle('on',on);});g.classList.toggle('on',on);
+if(on){var d=D[g.getAttribute('data-term')];cap.textContent='';var b=document.createElement('b');b.textContent=d.zh;cap.appendChild(b);cap.appendChild(document.createTextNode('　'+d.def));}}
+hs.forEach(function(g){
+g.addEventListener('mouseenter',function(){show(g,true);});g.addEventListener('mouseleave',function(){show(g,false);});
+g.parentNode.addEventListener('focus',function(){show(g,true);});g.parentNode.addEventListener('blur',function(){show(g,false);});
+});
+var q=document.getElementById('q'),qn=document.getElementById('qn'),items=[].slice.call(document.querySelectorAll('#idx a'));
+q.addEventListener('input',function(){var v=q.value.normalize('NFKC').trim().toLowerCase(),n=0;
+items.forEach(function(a){var m=!v||a.getAttribute('data-s').indexOf(v)>=0;a.hidden=!m;if(m)n++;});
+qn.textContent=v?('找到 '+n+' 個'):'';});
+})();
+</script>
+</body>
+</html>

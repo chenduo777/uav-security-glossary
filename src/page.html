@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>無人機資安檢測 名詞全解｜看懂三份送測表單</title>
+<meta name="description" content="給初學者的無人機資安檢測名詞教學：用 IF800 實例，看懂 TTC 送測申請書、TTC 自我宣告表、OnSec 委託申請單的每一格。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@700;800&display=swap" rel="stylesheet">
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+<div id="pbar"></div>
+
+<header class="mast"><div class="wrap">
+  <div class="row"><span class="no">無人機資安研究筆記 ・ 給初學者</span><span class="no">最近更新 2026 年 12 月</span></div>
+  <h1>看懂<span class="lt">無人機資安檢測</span><br>三份送測表單的每一個名詞</h1>
+  <p class="standfirst">從零開始：<b>飛控、GNSS、MAVLink、SHA-256、SBOM、AES-128</b> 這些字是什麼意思、為什麼表單要問、該去哪裡找答案。全站用 <b>IF800 四軸無人機</b>當實例示範怎麼填。</p>
+  <div class="byline">
+    <span><b>對象</b>　第一次接觸無人機資安送測的人</span>
+    <span><b>依據</b>　遙控無人機資安檢測規範 v2.0</span>
+    <span><b>性質</b>　教學整理，非官方文件</span>
+  </div>
+
+  <figure class="plate" id="hero">
+    <div class="svgbox">{{HERO}}</div>
+    <figcaption class="hero-cap" id="herocap" aria-live="polite"><span class="hint">滑鼠移到編號上看說明（手機請點下方列表），點一下跳到名詞解釋。</span></figcaption>
+    <div class="hero-list">{{HEROLIST}}</div>
+  </figure>
+
+  <div class="stats">
+    <div class="st"><div class="v">3 份</div><div class="l">送測表單（TTC ×2、OnSec ×1）</div></div>
+    <div class="st"><div class="v">18 頁</div><div class="l">表單總頁數</div></div>
+    <div class="st"><div class="v">18 條</div><div class="l">檢測條文（6.2.1～8.2.6）</div></div>
+    <div class="st"><div class="v">{{COUNT}} 個</div><div class="l">名詞解釋</div></div>
+    <div class="st"><div class="v">6 種</div><div class="l">來源標記（文件→網路→判斷→廠商）</div></div>
+  </div>
+</div></header>
+
+<nav class="toc"><div class="in">
+  <a href="#overview"><i>01</i>全貌</a>
+  <a href="#levels"><i>02</i>檢測等級</a>
+  <a href="#uav"><i>03</i>無人機本體</a>
+  <a href="#gcs"><i>04</i>地面控制站</a>
+  <a href="#firmware"><i>05</i>軟體與韌體</a>
+  <a href="#network"><i>06</i>通訊與網路</a>
+  <a href="#auth"><i>07</i>帳密與加密</a>
+  <a href="#clauses"><i>08</i>條文逐條</a>
+  <a href="#safety"><i>09</i>定位與失聯</a>
+  <a href="#forms"><i>10</i>填表實戰</a>
+  <a href="#index"><i>索</i>名詞索引</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ============ 01 ============ -->
+<section id="overview">
+  <div class="ch-head"><div class="ch-no">01</div><h2>全貌：誰訂規則、誰來考、要交什麼</h2></div>
+  <div class="why"><span class="big">無人機資安檢測，就是請實驗室幫你的產品「考試」。</span>
+    數位發展部和交通部訂了一本《遙控無人機資安檢測規範》（考試範圍），實驗室照著考（TTC、OnSec 等），通過後拿到合格報告，再登錄到民航局的系統。三份表單就是「報名表」加「自我介紹」。</div>
+
+  <h3>一張圖看送測流程</h3>
+  <details class="fold" open><summary>圖：從準備資料到拿到合格報告</summary>
+  <div class="svgbox"><svg viewBox="0 0 960 190" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8b94a3"/></marker></defs>
+    <g font-size="15" text-anchor="middle">
+      <rect x="10" y="40" width="160" height="90" rx="6" fill="#eef5f7" stroke="#0e6e8c"/><text x="90" y="75" font-weight="700" fill="#1c1f26">① 收集原廠資料</text><text x="90" y="100" font-size="12.5" fill="#5d6675">規格表、元件規格書</text><text x="90" y="118" font-size="12.5" fill="#5d6675">韌體檔、APK</text>
+      <rect x="200" y="40" width="160" height="90" rx="6" fill="#eef5f7" stroke="#0e6e8c"/><text x="280" y="75" font-weight="700" fill="#1c1f26">② 填寫表單</text><text x="280" y="100" font-size="12.5" fill="#5d6675">申請書＋自我宣告</text><text x="280" y="118" font-size="12.5" fill="#5d6675">本站教的就是這步</text>
+      <rect x="390" y="40" width="160" height="90" rx="6" fill="#f7efe2" stroke="#a96812"/><text x="470" y="75" font-weight="700" fill="#1c1f26">③ 送實驗室</text><text x="470" y="100" font-size="12.5" fill="#5d6675">實機＋地面站</text><text x="470" y="118" font-size="12.5" fill="#5d6675">TTC／OnSec</text>
+      <rect x="580" y="40" width="160" height="90" rx="6" fill="#f7efe2" stroke="#a96812"/><text x="660" y="75" font-weight="700" fill="#1c1f26">④ 逐條檢測</text><text x="660" y="100" font-size="12.5" fill="#5d6675">第 6 章＋增項</text><text x="660" y="118" font-size="12.5" fill="#5d6675">比對你宣告的內容</text>
+      <rect x="770" y="40" width="180" height="90" rx="6" fill="#e7f3ec" stroke="#0c7a53"/><text x="860" y="75" font-weight="700" fill="#1c1f26">⑤ 合格報告</text><text x="860" y="100" font-size="12.5" fill="#5d6675">登錄民航局</text><text x="860" y="118" font-size="12.5" fill="#5d6675">指定資訊系統</text>
+    </g>
+    <g stroke="#8b94a3" stroke-width="2" marker-end="url(#ar)"><line x1="172" y1="85" x2="196" y2="85"/><line x1="362" y1="85" x2="386" y2="85"/><line x1="552" y1="85" x2="576" y2="85"/><line x1="742" y1="85" x2="766" y2="85"/></g>
+    <text x="10" y="165" font-size="13" fill="#b3362c">關鍵：實驗室會「驗證你寫的」。表單上宣告 UDP 14550，掃出來卻多開了 22 埠，就是問題。</text>
+  </svg></div></details>
+
+  <h3>三份表單是什麼關係</h3>
+  <div class="tbl"><table>
+    <tr><th>表單</th><th>實驗室</th><th>頁數</th><th>主要內容</th></tr>
+    <tr><td class="q">送測申請書暨產品測試資訊需求 v1.4</td><td>TTC</td><td>7</td><td>廠商資訊、無人機零件清單（含晶片和國家）、各測項要交的資料</td></tr>
+    <tr><td class="q">遙控無人機資安檢測自我宣告表 Rev.1.4</td><td>TTC</td><td>3</td><td>規範附錄 C 的自我宣告：軟韌體版本與雜湊、通訊埠、帳密、加密</td></tr>
+    <tr><td class="q">OnSec_FT_140 委託申請單 v3.0</td><td>OnSec</td><td>8</td><td>委託資訊＋自我宣告（第 3–4 頁）＋各條文要交的資料（第 5–8 頁）</td></tr>
+  </table></div>
+  <p>OnSec 申請單第 3–4 頁和 TTC 自我宣告表第 1–2 頁問的是<b>同一組問題</b>，答案要一致。第 10 章有完整對照表。</p>
+  {{TERMS:overview}}
+</section>
+
+<!-- ============ 02 ============ -->
+<section id="levels">
+  <div class="ch-head"><div class="ch-no">02</div><h2>檢測範圍與等級：第 6 章、8.1、8.2</h2></div>
+  <div class="why"><span class="big">規範像一棟三層樓，要先過一樓才能上二樓。</span>
+    第 6 章是每台必考；8.1 一般安全要求是加考，要搭配第 6 章；8.2 特殊安全要求要再搭配 8.1。業界俗稱「初階／中階／高階」。</div>
+  <details class="fold" open><summary>圖：三層檢測範圍</summary>
+  <div class="svgbox"><svg viewBox="0 0 960 300" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif" font-size="14">
+    <rect x="20" y="200" width="920" height="80" fill="#eef5f7" stroke="#0e6e8c"/>
+    <text x="40" y="230" font-size="18" font-weight="800" fill="#0e6e8c">第 6 章 基本項目（初階）</text>
+    <text x="40" y="258" fill="#333a45">6.2 系統安全：身分鑑別、服務埠、異常流量 ｜ 6.3 軟體：惡意程式、弱點掃描 ｜ 6.4 無線通訊 ｜ 6.5 韌體更新</text>
+    <rect x="120" y="110" width="720" height="80" fill="#f7efe2" stroke="#a96812"/>
+    <text x="140" y="140" font-size="18" font-weight="800" fill="#a96812">＋8.1 一般安全要求增項（中階）</text>
+    <text x="140" y="168" fill="#333a45">定位強化、定位干擾、行動 APP 標章、通訊失效處理、韌體已知漏洞</text>
+    <rect x="220" y="20" width="520" height="80" fill="#f8e9e7" stroke="#b3362c"/>
+    <text x="240" y="50" font-size="18" font-weight="800" fill="#b3362c">＋8.2 特殊安全要求增項（高階）</text>
+    <text x="240" y="78" fill="#333a45">數據儲存、命令連結認證、除錯介面、原始碼、SBOM、軟體更新</text>
+  </svg></div></details>
+  <p>本站的 IF800 示範情境申請的是<b>中階</b>：第 6 章＋8.1。所以三份表單中所有 8.2 的欄位都<b>留空</b>，不是漏填。</p>
+  {{TERMS:levels}}
+</section>
+
+<!-- ============ 03 ============ -->
+<section id="uav">
+  <div class="ch-head"><div class="ch-no">03</div><h2>拆開一架無人機：表單問的每個零件</h2></div>
+  <div class="why"><span class="big">表單問的不是「這台多好飛」，而是「裡面每個會通訊、會跑程式的零件是誰做的」。</span>
+    TTC 申請書第 3 頁要你寫出飛控、定位、通訊模組，<b>連晶片的廠牌、型號、國家</b>都要。因為資安風險常藏在零件供應鏈裡。</div>
+  <h3>模組和晶片不一樣</h3>
+  <p>「模組」是可以單獨買的一塊板子或一個盒子（例如 CubePilot Here4 定位模組），「晶片」是模組裡的核心 IC（例如裡面的 u-blox NEO-F9P）。表單通常兩個都問，而且廠牌、國家常常不同：Here4 是 CubePilot 在臺灣製造的模組，裡面的 NEO-F9P 則是瑞士 u-blox 的產品。</p>
+  {{TERMS:uav}}
+</section>
+
+<!-- ============ 04 ============ -->
+<section id="gcs">
+  <div class="ch-head"><div class="ch-no">04</div><h2>地面控制站：人在地上怎麼控制飛機</h2></div>
+  <div class="why"><span class="big">第 6 章的檢測大多做在地面站上。</span>
+    身分鑑別、服務埠、惡意程式、弱點掃描，對象都是地面控制站（硬體＋作業系統＋軟體）。地面站被入侵，等於駕駛艙被占領。</div>
+  <h3>IF800 的地面站：GS-ONE 配置</h3>
+  <p>IF800 規格表寫明可搭配 GS-ONE 或 Herelink 兩種地面站，而「標準配置」是 GS-ONE。送測前一定要先定案用哪一套，<b>表單只填那一套</b>。GS-ONE 是 7 吋 Android 14 手持設備，本身有搖桿，所以沒有另外的遙控器；上面跑的地面站軟體是原廠的 IGC。</p>
+  {{TERMS:gcs}}
+</section>
+
+<!-- ============ 05 ============ -->
+<section id="firmware">
+  <div class="ch-head"><div class="ch-no">05</div><h2>軟體與韌體：名稱、版本、指紋、更新</h2></div>
+  <div class="why"><span class="big">每個程式都要回答四件事：叫什麼、第幾版、指紋多少、怎麼更新。</span>
+    自我宣告表的「軟體版本資訊」欄就是這四格，地面站軟體一組、飛控韌體一組。</div>
+  <details class="fold" open><summary>圖：SHA-256 雜湊值怎麼證明「送測的就是這個檔案」</summary>
+  <div class="svgbox"><svg viewBox="0 0 960 200" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif" font-size="14">
+    <rect x="20" y="30" width="200" height="60" rx="5" fill="#fff" stroke="#0e6e8c"/><text x="120" y="56" text-anchor="middle" font-weight="700" fill="#1c1f26">igc-1.6.13.apk</text><text x="120" y="77" text-anchor="middle" font-size="12" fill="#5d6675">送測的檔案</text>
+    <rect x="300" y="30" width="140" height="60" rx="5" fill="#1c1f26"/><text x="370" y="66" text-anchor="middle" font-weight="700" fill="#fff">SHA-256</text>
+    <rect x="520" y="30" width="420" height="60" rx="5" fill="#eef5f7" stroke="#0e6e8c"/><text x="730" y="58" text-anchor="middle" font-family="Consolas,monospace" font-size="13" fill="#0b5871">9f2c…（共 64 個十六進位字元）…a71e</text><text x="730" y="78" text-anchor="middle" font-size="12" fill="#5d6675">填進表單的「雜湊值」</text>
+    <rect x="20" y="120" width="200" height="60" rx="5" fill="#fff" stroke="#b3362c"/><text x="120" y="146" text-anchor="middle" font-weight="700" fill="#1c1f26">改了 1 個位元的檔案</text><text x="120" y="167" text-anchor="middle" font-size="12" fill="#5d6675">例如被植入後門</text>
+    <rect x="300" y="120" width="140" height="60" rx="5" fill="#1c1f26"/><text x="370" y="156" text-anchor="middle" font-weight="700" fill="#fff">SHA-256</text>
+    <rect x="520" y="120" width="420" height="60" rx="5" fill="#f8e9e7" stroke="#b3362c"/><text x="730" y="148" text-anchor="middle" font-family="Consolas,monospace" font-size="13" fill="#b3362c">04be…（完全不同）…3d90</text><text x="730" y="168" text-anchor="middle" font-size="12" fill="#5d6675">和宣告的不符 → 實驗室立刻發現</text>
+    <g stroke="#8b94a3" stroke-width="2"><line x1="222" y1="60" x2="296" y2="60"/><line x1="442" y1="60" x2="516" y2="60"/><line x1="222" y1="150" x2="296" y2="150"/><line x1="442" y1="150" x2="516" y2="150"/></g>
+  </svg></div></details>
+  <p>自己算雜湊值：Windows 用 <code>certutil -hashfile 檔名 SHA256</code>，macOS／Linux 用 <code>shasum -a 256 檔名</code>。拿不到送測檔案前，這格只能寫「需廠商提供」。</p>
+  {{TERMS:firmware}}
+</section>
+
+<!-- ============ 06 ============ -->
+<section id="network">
+  <div class="ch-head"><div class="ch-no">06</div><h2>通訊與網路：誰跟誰講話、從哪扇門</h2></div>
+  <div class="why"><span class="big">IP 是門牌，Port 是房號，協定是講的語言。</span>
+    表單要你宣告「哪些房間的門是開著的、每扇門做什麼用」，以及「平常會跟哪些門牌往來」。實驗室再實際掃一遍比對。</div>
+  <details class="fold" open><summary>圖：IF800 的通訊路徑與對應條文</summary>
+  <div class="svgbox"><svg viewBox="0 0 960 250" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif" font-size="13.5">
+    <rect x="20" y="60" width="230" height="120" rx="6" fill="#fff" stroke="#1c1f26"/>
+    <text x="135" y="88" text-anchor="middle" font-weight="800" font-size="16" fill="#1c1f26">IF800 無人機</text>
+    <text x="135" y="112" text-anchor="middle" fill="#333a45">飛控 Cube Orange+</text><text x="135" y="132" text-anchor="middle" fill="#333a45">韌體 ArduPilot</text><text x="135" y="152" text-anchor="middle" fill="#a96812">機載通訊模組（需廠商提供）</text>
+    <rect x="710" y="60" width="230" height="120" rx="6" fill="#fff" stroke="#1c1f26"/>
+    <text x="825" y="88" text-anchor="middle" font-weight="800" font-size="16" fill="#1c1f26">GS-ONE 地面站</text>
+    <text x="825" y="112" text-anchor="middle" fill="#333a45">Android 14＋IGC</text><text x="825" y="132" text-anchor="middle" fill="#333a45">通訊模組 MeiG SRM930</text><text x="825" y="152" text-anchor="middle" fill="#0e6e8c">UDP 14550（慣用值，需確認）</text>
+    <path d="M252 120 H708" stroke="#0e6e8c" stroke-width="3" stroke-dasharray="8 6"/>
+    <text x="480" y="105" text-anchor="middle" font-weight="700" fill="#0e6e8c">2.4 GHz 無線鏈路 ・ MAVLink ・ AES-128</text>
+    <text x="480" y="145" text-anchor="middle" fill="#5d6675">6.4.1 無線通訊安全 ｜ 8.2.2 命令連結認證</text>
+    <text x="135" y="210" text-anchor="middle" fill="#b3362c">8.1.5 韌體已知漏洞</text>
+    <text x="825" y="210" text-anchor="middle" fill="#b3362c">6.2.1 身分鑑別 ・ 6.2.2 服務埠 ・ 6.3 惡意程式／弱點</text>
+    <text x="480" y="232" text-anchor="middle" fill="#b3362c">6.2.3 系統異常流量：整條路上有沒有出現宣告以外的 IP</text>
+  </svg></div></details>
+  <h3>通訊埠表怎麼填</h3>
+  <p>自我宣告表上的「TCP 1883 MQTT」「TCP 8554 rtsp-alt」是<b>灰色範例</b>，示範四個欄位的寫法：類型｜埠號｜對應服務｜目的。IF800 第一列寫成 <code>UDP｜14550｜MAVLink｜飛控與地面站的遙測及操控</code>，其餘開放埠要廠商提供或實驗室實測。</p>
+  {{TERMS:network}}
+</section>
+
+<!-- ============ 07 ============ -->
+<section id="auth">
+  <div class="ch-head"><div class="ch-no">07</div><h2>帳密與加密：誰能進來、內容會不會被偷看</h2></div>
+  <div class="why"><span class="big">加密防「偷看」，認證防「冒充」，兩件事要分開答。</span>
+    自我宣告表第 2 頁先問登入方式（通行碼或非通行碼）、密碼規則、錯誤鎖定，再問無線加密（WPA2 或其他），最後問無人機與地面站的認證辨識機制。</div>
+  <details class="fold"><summary>圖：加密 vs 認證</summary>
+  <div class="svgbox"><svg viewBox="0 0 960 170" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif" font-size="14">
+    <rect x="20" y="20" width="440" height="130" rx="6" fill="#eef5f7" stroke="#0e6e8c"/>
+    <text x="40" y="50" font-weight="800" font-size="17" fill="#0e6e8c">加密（Encryption）</text>
+    <text x="40" y="78" fill="#333a45">問題：訊號被別人收到，看得懂嗎？</text>
+    <text x="40" y="102" fill="#333a45">做法：AES-128、WPA2-CCMP</text>
+    <text x="40" y="126" fill="#5d6675">表單：無線通訊加密傳輸佐證、6.4.1</text>
+    <rect x="500" y="20" width="440" height="130" rx="6" fill="#f8e9e7" stroke="#b3362c"/>
+    <text x="520" y="50" font-weight="800" font-size="17" fill="#b3362c">認證（Authentication）</text>
+    <text x="520" y="78" fill="#333a45">問題：跟我連線的，真的是我的飛機／地面站嗎？</text>
+    <text x="520" y="102" fill="#333a45">做法：配對金鑰、憑證、通行碼</text>
+    <text x="520" y="126" fill="#5d6675">表單：無人機認證辨識機制、8.2.2</text>
+  </svg></div></details>
+  <p>IF800 的文件只寫了「AES-128 加密、符合 FIPS 140-3」，<b>沒寫認證方式</b>，所以加密欄勾「其他」並填 AES-128，認證辨識欄則留空、標「需廠商提供」。不能因為有加密就推論有認證。</p>
+  {{TERMS:auth}}
+</section>
+
+<!-- ============ 08 ============ -->
+<section id="clauses">
+  <div class="ch-head"><div class="ch-no">08</div><h2>檢測條文逐條：在測什麼、要交什麼</h2></div>
+  <div class="why"><span class="big">OnSec 申請單第 5–8 頁、TTC 申請書第 4、6、7 頁，就是照這 18 條排的。</span>
+    每條先看「在測什麼」，就知道為什麼要交那些資料。</div>
+  <div class="legend"><span><span class="chip A">藍</span> 第 6 章基本</span><span><span class="chip O">橘</span> 8.1 一般增項</span><span><span class="chip" style="color:#b3362c;border-color:#e6c2bd">紅</span> 8.2 特殊增項（IF800 不送測）</span></div>
+  <div class="clauses">
+{{CLAUSES}}
+  </div>
+</section>
+
+<!-- ============ 09 ============ -->
+<section id="safety">
+  <div class="ch-head"><div class="ch-no">09</div><h2>定位與失聯：訊號出事時飛機怎麼辦</h2></div>
+  <div class="why"><span class="big">8.1 增項有三條在測「出狀況時的反應」。</span>
+    衛星定位被干擾或欺騙、和地面站失聯時，無人機會不會亂飛。OnSec 申請單第 1 頁在送測級別旁特別註明了 8.1.1、8.1.2、8.1.4 這三項。</div>
+  {{TERMS:safety}}
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="forms">
+  <div class="ch-head"><div class="ch-no">10</div><h2>填表實戰：同一個問題在三份表單的哪裡</h2></div>
+  <div class="why"><span class="big">先找文件，再查網路，再做判斷，都沒有就寫「需廠商提供」。</span>
+    絕不編造。雜湊值、序號、密碼、實際 IP 這類只有原廠或實測才知道的，誠實標註比亂填安全得多。</div>
+  <h3>來源的六種標記</h3>
+  <div class="legend">{{SOURCES}}</div>
+  <h3>三份表單欄位對照（IF800 範例）</h3>
+  <div class="tbl"><table>
+    <tr><th>問題</th><th>TTC 申請書</th><th>TTC 自宣表</th><th>OnSec 申請單</th><th>IF800 填法</th></tr>
+{{MAP}}
+  </table></div>
+  {{TERMS:forms}}
+</section>
+
+<!-- ============ 索引 ============ -->
+<section id="index">
+  <div class="ch-head"><div class="ch-no">索</div><h2>名詞索引</h2></div>
+  <p>輸入中文、英文或縮寫（例如「雜湊」「sbom」「GNSS」）。</p>
+  <input id="q" type="search" placeholder="搜尋名詞…" aria-label="搜尋名詞"><span id="qn"></span>
+  <div class="idx" id="idx">
+{{INDEX}}
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <p>依據：數位發展部、交通部《遙控無人機資安檢測規範》v2.0（115 年 4 月 30 日）；各表單版本見第 01 章。</p>
+  <p>IF800 範例值取自原廠公開規格表與元件規格書，以及原廠線上文件；標「需廠商提供」者為公開資料無法取得的欄位。本站為教學整理，非官方文件，實際送測以實驗室最新表單為準。</p>
+</div></footer>
+
+<script>
+{{JS}}
+</script>
+</body>
+</html>
