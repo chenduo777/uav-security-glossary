@@ -24,7 +24,7 @@ const card = t => `<article class="term" id="t-${t.id}">
   <p class="def">${esc(t.def)}</p>
   ${t.analogy ? `<p class="ana">${esc(t.analogy)}</p>` : ''}
   ${t.forms.length ? `<div class="fm">${t.forms.map(f => `<span class="chip ${f.f}" title="${esc(FORMS[f.f].name)}">${esc(FORMS[f.f].short)} p${f.p}・${esc(f.field)}</span>`).join('')}</div>` : ''}
-  ${t.if800 ? `<div class="ex"><b>IF800</b>${esc(t.if800)}${srcTag(t.src)}</div>` : ''}
+  ${t.if800 ? `<div class="ex"><b>IF800</b>${esc(t.if800)}</div>` : ''}
 </article>`;
 const termsFor = ch => `<h3>本章名詞</h3>\n<div class="terms">\n${G.filter(t => t.ch === ch).map(card).join('\n')}\n</div>`;
 
