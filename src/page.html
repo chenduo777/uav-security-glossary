@@ -55,7 +55,7 @@
     <div class="st"><div class="v">18 頁</div><div class="l">表單總頁數</div></div>
     <div class="st"><div class="v">18 條</div><div class="l">檢測條文（6.2.1～8.2.6）</div></div>
     <div class="st"><div class="v">{{COUNT}} 個</div><div class="l">名詞解釋</div></div>
-    <div class="st"><div class="v">6 種</div><div class="l">來源標記（文件→網路→判斷→廠商）</div></div>
+    <div class="st"><div class="v">39 列</div><div class="l">模擬填寫範例（第 10 章）</div></div>
   </div>
 </div></header>
 
@@ -235,14 +235,19 @@
 
 <!-- ============ 10 ============ -->
 <section id="forms">
-  <div class="ch-head"><div class="ch-no">10</div><h2>填表實戰：同一個問題在三份表單的哪裡</h2></div>
-  <div class="why"><span class="big">先找文件，再查網路，再做判斷，都沒有就寫「需廠商提供」。</span>
-    絕不編造。雜湊值、序號、密碼、實際 IP 這類只有原廠或實測才知道的，誠實標註比亂填安全得多。</div>
-  <h3>來源的六種標記</h3>
-  <div class="legend">{{SOURCES}}</div>
-  <h3>三份表單欄位對照（IF800 範例）</h3>
+  <div class="ch-head"><div class="ch-no">10</div><h2>填表實戰：一份填好的表單長什麼樣子</h2></div>
+  <div class="why"><span class="big">下表模擬一家廠商把 IF800 三份表單填完的樣子。</span>
+    公開規格查得到的照實填；雜湊值、序號、IP、帳號這類只有原廠才知道的，用<b>模擬值</b>示範格式。這些模擬值是教學用的假資料，不是 IF800 的真實資訊，實際送測請以原廠提供的為準。</div>
+  <h3>填寫時要注意</h3>
+  <ul class="pts">
+    <li>同一個問題在三份表單要填一樣的值，尤其是版本和雜湊值。</li>
+    <li>雜湊值要用送測那一個檔案實際算出來，換了版本就要重算。</li>
+    <li>密碼不要寫在表單正文，表單只列帳號與權限，密碼依實驗室指示另外交付。</li>
+    <li>宣告的通訊埠和 IP 要和實機一致，實驗室會掃描比對。</li>
+  </ul>
+  <h3>三份表單欄位對照（模擬廠商填寫）</h3>
   <div class="tbl"><table>
-    <tr><th>問題</th><th>TTC 申請書</th><th>TTC 自宣表</th><th>OnSec 申請單</th><th>IF800 填法</th></tr>
+    <tr><th>問題</th><th>TTC 申請書</th><th>TTC 自宣表</th><th>OnSec 申請單</th><th>模擬填寫值</th></tr>
 {{MAP}}
   </table></div>
   {{TERMS:forms}}
