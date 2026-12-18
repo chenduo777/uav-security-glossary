@@ -55,7 +55,7 @@
     <div class="st"><div class="v">18 頁</div><div class="l">表單總頁數</div></div>
     <div class="st"><div class="v">18 條</div><div class="l">檢測條文（6.2.1～8.2.6）</div></div>
     <div class="st"><div class="v">{{COUNT}} 個</div><div class="l">名詞解釋</div></div>
-    <div class="st"><div class="v">39 列</div><div class="l">模擬填寫範例（第 10 章）</div></div>
+    <div class="st"><div class="v">39 列</div><div class="l">模擬填寫範例（第 11 章）</div></div>
   </div>
 </div></header>
 
@@ -66,10 +66,11 @@
   <a href="#gcs"><i>04</i>地面控制站</a>
   <a href="#firmware"><i>05</i>軟體與韌體</a>
   <a href="#network"><i>06</i>通訊與網路</a>
-  <a href="#auth"><i>07</i>帳密與加密</a>
-  <a href="#clauses"><i>08</i>條文逐條</a>
-  <a href="#safety"><i>09</i>定位與失聯</a>
-  <a href="#forms"><i>10</i>填表實戰</a>
+  <a href="#rf"><i>07</i>RF 規格</a>
+  <a href="#auth"><i>08</i>帳密與加密</a>
+  <a href="#clauses"><i>09</i>條文逐條</a>
+  <a href="#safety"><i>10</i>定位與失聯</a>
+  <a href="#forms"><i>11</i>填表實戰</a>
   <a href="#index"><i>索</i>名詞索引</a>
 </div></nav>
 
@@ -103,7 +104,7 @@
     <tr><td class="q">遙控無人機資安檢測自我宣告表 Rev.1.4</td><td>TTC</td><td>3</td><td>規範附錄 C 的自我宣告：軟韌體版本與雜湊、通訊埠、帳密、加密</td></tr>
     <tr><td class="q">OnSec_FT_140 委託申請單 v3.0</td><td>OnSec</td><td>8</td><td>委託資訊＋自我宣告（第 3–4 頁）＋各條文要交的資料（第 5–8 頁）</td></tr>
   </table></div>
-  <p>OnSec 申請單第 3–4 頁和 TTC 自我宣告表第 1–2 頁問的是<b>同一組問題</b>，答案要一致。第 10 章有完整對照表。</p>
+  <p>OnSec 申請單第 3–4 頁和 TTC 自我宣告表第 1–2 頁問的是<b>同一組問題</b>，答案要一致。第 11 章有完整對照表。</p>
   {{TERMS:overview}}
 </section>
 
@@ -192,9 +193,58 @@
   {{TERMS:network}}
 </section>
 
-<!-- ============ 07 ============ -->
+<!-- ============ 07 RF ============ -->
+<section id="rf">
+  <div class="ch-head"><div class="ch-no">07</div><h2>RF 規格：無線電的「身分證」</h2></div>
+  <div class="why"><span class="big">第 06 章講「傳什麼」，這章講「怎麼用電波傳」。</span>
+    送審時常要附一張 <b>RF 規格總表</b>：機上和地面站每個會發射無線電的東西（發射源）各填一列，寫出頻段、調變方式、速率、頻寬、通道間隔、功率和天線。這些數字決定訊號能傳多遠、多穩、會不會干擾別人，也是電信審驗看的重點。</div>
+
+  <h3>先看一列怎麼讀</h3>
+  <p>以「數傳 2.4 GHz」那列為例：它在 2.4 GHz 頻段，用 OFDM 調變，最快每秒傳 30 Mb，每次占用 20 MHz 寬的頻道，可選的頻道彼此相隔 5 MHz，發射機輸出 20 dBm（100 mW），經過 3 dBi 的天線放大後，實際朝空中射出的強度（EIRP）約 23 dBm。</p>
+
+  <h3>RF 規格總表範例</h3>
+  <div class="why" style="border-left-color:var(--amber)"><b>以下為教學示意值</b>，示範每格的寫法與單位，<b>不是 IF800 的實測或原廠數據</b>。IF800 原廠規格表只寫了 GS-ONE 使用 2.4 GHz，其餘欄位要向原廠索取 RF 測試報告或模組規格書。</div>
+  <div class="tbl"><table>
+    <tr><th>發射源</th><th>模組</th><th>頻段</th><th>調變方式</th><th>Data rate</th><th>TX/RX 頻寬</th><th>Channel spacing</th><th>最大輸出功率</th><th>天線型式</th><th>天線最大增益</th></tr>
+    <tr><td class="q">遙控</td><td>GS-ONE</td><td>2.4 GHz</td><td>FHSS（GFSK）</td><td>250 kbps</td><td>1 MHz</td><td>2 MHz</td><td>20 dBm</td><td>全向偶極（雙頻）</td><td>3.0 dBi</td></tr>
+    <tr><td class="q">遙控</td><td>GS-ONE</td><td>5.8 GHz</td><td>FHSS（GFSK）</td><td>250 kbps</td><td>1 MHz</td><td>2 MHz</td><td>20 dBm</td><td>全向偶極（雙頻）</td><td>5.0 dBi</td></tr>
+    <tr><td class="q">數傳</td><td>Viulinx Dual-band</td><td>2.4 GHz</td><td>OFDM</td><td>最高 30 Mbps</td><td>20 MHz</td><td>5 MHz</td><td>20 dBm</td><td>全向偶極（雙頻）</td><td>3.0 dBi</td></tr>
+    <tr><td class="q">數傳</td><td>Viulinx Dual-band</td><td>5.8 GHz</td><td>OFDM</td><td>最高 30 Mbps</td><td>20 MHz</td><td>5 MHz</td><td>20 dBm</td><td>全向偶極（雙頻）</td><td>5.0 dBi</td></tr>
+  </table></div>
+
+  <details class="fold" open><summary>圖：頻寬、通道間隔，和 EIRP 怎麼算</summary>
+  <div class="svgbox"><svg viewBox="0 0 960 330" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif" font-size="13">
+    <text x="20" y="26" font-weight="800" font-size="15" fill="#1c1f26">頻寬 vs 通道間隔（FHSS 遙控，示意）</text>
+    <line x1="30" y1="140" x2="470" y2="140" stroke="#8b94a3"/>
+    <g fill="#eef5f7" stroke="#0e6e8c">
+      <rect x="60" y="70" width="40" height="70"/><rect x="140" y="70" width="40" height="70"/><rect x="220" y="70" width="40" height="70" fill="#0e6e8c"/><rect x="300" y="70" width="40" height="70"/><rect x="380" y="70" width="40" height="70"/>
+    </g>
+    <text x="240" y="62" text-anchor="middle" fill="#0e6e8c" font-weight="700">現在跳到這一格</text>
+    <path d="M220 155 h40" stroke="#b3362c" stroke-width="2"/><text x="240" y="172" text-anchor="middle" fill="#b3362c">頻寬 1 MHz</text>
+    <path d="M80 190 h80" stroke="#a96812" stroke-width="2"/><text x="120" y="207" text-anchor="middle" fill="#a96812">通道間隔 2 MHz</text>
+    <text x="30" y="240" fill="#5d6675">頻寬：一個頻道實際占多寬。</text>
+    <text x="30" y="260" fill="#5d6675">通道間隔：相鄰兩個頻道中心相距多遠。</text>
+    <text x="30" y="280" fill="#5d6675">FHSS 會在這些格子之間快速亂跳，被干擾一格也不怕。</text>
+    <text x="520" y="26" font-weight="800" font-size="15" fill="#1c1f26">EIRP＝輸出功率＋天線增益（－線損）</text>
+    <g text-anchor="middle">
+      <rect x="520" y="60" width="120" height="60" rx="5" fill="#fff" stroke="#0e6e8c"/><text x="580" y="86" font-weight="700" fill="#1c1f26">發射機</text><text x="580" y="106" fill="#0e6e8c">20 dBm</text>
+      <text x="660" y="95" font-size="20" fill="#8b94a3">＋</text>
+      <rect x="680" y="60" width="120" height="60" rx="5" fill="#fff" stroke="#0e6e8c"/><text x="740" y="86" font-weight="700" fill="#1c1f26">天線</text><text x="740" y="106" fill="#0e6e8c">3 dBi</text>
+      <text x="820" y="95" font-size="20" fill="#8b94a3">＝</text>
+      <rect x="840" y="60" width="110" height="60" rx="5" fill="#f8e9e7" stroke="#b3362c"/><text x="895" y="86" font-weight="700" fill="#1c1f26">EIRP</text><text x="895" y="106" fill="#b3362c">23 dBm</text>
+    </g>
+    <text x="520" y="160" fill="#5d6675">dBm 是對數單位：0 dBm = 1 mW，每加 10 就 ×10，每加 3 約 ×2。</text>
+    <text x="520" y="182" fill="#5d6675">20 dBm = 100 mW；23 dBm ≈ 200 mW；25 dBm ≈ 316 mW。</text>
+    <text x="520" y="204" fill="#5d6675">同一支雙頻天線在 5.8 GHz 增益 5 dBi → EIRP 約 25 dBm。</text>
+    <text x="520" y="240" fill="#b3362c">法規限制的通常是 EIRP，不是發射機功率，</text>
+    <text x="520" y="260" fill="#b3362c">所以換一支增益更高的天線，可能就超標。</text>
+  </svg></div></details>
+  {{TERMS:rf}}
+</section>
+
+<!-- ============ 08 ============ -->
 <section id="auth">
-  <div class="ch-head"><div class="ch-no">07</div><h2>帳密與加密：誰能進來、內容會不會被偷看</h2></div>
+  <div class="ch-head"><div class="ch-no">08</div><h2>帳密與加密：誰能進來、內容會不會被偷看</h2></div>
   <div class="why"><span class="big">加密防「偷看」，認證防「冒充」，兩件事要分開答。</span>
     自我宣告表第 2 頁先問登入方式（通行碼或非通行碼）、密碼規則、錯誤鎖定，再問無線加密（WPA2 或其他），最後問無人機與地面站的認證辨識機制。</div>
   <details class="fold"><summary>圖：加密 vs 認證</summary>
@@ -216,7 +266,7 @@
 
 <!-- ============ 08 ============ -->
 <section id="clauses">
-  <div class="ch-head"><div class="ch-no">08</div><h2>檢測條文逐條：在測什麼、要交什麼</h2></div>
+  <div class="ch-head"><div class="ch-no">09</div><h2>檢測條文逐條：在測什麼、要交什麼</h2></div>
   <div class="why"><span class="big">OnSec 申請單第 5–8 頁、TTC 申請書第 4、6、7 頁，就是照這 18 條排的。</span>
     每條先看「在測什麼」，就知道為什麼要交那些資料。</div>
   <div class="legend"><span><span class="chip A">藍</span> 第 6 章基本</span><span><span class="chip O">橘</span> 8.1 一般增項</span><span><span class="chip" style="color:#b3362c;border-color:#e6c2bd">紅</span> 8.2 特殊增項（IF800 不送測）</span></div>
@@ -227,7 +277,7 @@
 
 <!-- ============ 09 ============ -->
 <section id="safety">
-  <div class="ch-head"><div class="ch-no">09</div><h2>定位與失聯：訊號出事時飛機怎麼辦</h2></div>
+  <div class="ch-head"><div class="ch-no">10</div><h2>定位與失聯：訊號出事時飛機怎麼辦</h2></div>
   <div class="why"><span class="big">8.1 增項有三條在測「出狀況時的反應」。</span>
     衛星定位被干擾或欺騙、和地面站失聯時，無人機會不會亂飛。OnSec 申請單第 1 頁在送測級別旁特別註明了 8.1.1、8.1.2、8.1.4 這三項。</div>
   {{TERMS:safety}}
@@ -235,7 +285,7 @@
 
 <!-- ============ 10 ============ -->
 <section id="forms">
-  <div class="ch-head"><div class="ch-no">10</div><h2>填表實戰：一份填好的表單長什麼樣子</h2></div>
+  <div class="ch-head"><div class="ch-no">11</div><h2>填表實戰：一份填好的表單長什麼樣子</h2></div>
   <div class="why"><span class="big">下表模擬一家廠商把 IF800 三份表單填完的樣子。</span>
     公開規格查得到的照實填；雜湊值、序號、IP、帳號這類只有原廠才知道的，用<b>模擬值</b>示範格式。這些模擬值是教學用的假資料，不是 IF800 的真實資訊，實際送測請以原廠提供的為準。</div>
   <h3>填寫時要注意</h3>

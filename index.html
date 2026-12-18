@@ -389,8 +389,8 @@ footer p{margin:6px 0}
     <div class="st"><div class="v">3 份</div><div class="l">送測表單（TTC ×2、OnSec ×1）</div></div>
     <div class="st"><div class="v">18 頁</div><div class="l">表單總頁數</div></div>
     <div class="st"><div class="v">18 條</div><div class="l">檢測條文（6.2.1～8.2.6）</div></div>
-    <div class="st"><div class="v">99 個</div><div class="l">名詞解釋</div></div>
-    <div class="st"><div class="v">39 列</div><div class="l">模擬填寫範例（第 10 章）</div></div>
+    <div class="st"><div class="v">113 個</div><div class="l">名詞解釋</div></div>
+    <div class="st"><div class="v">39 列</div><div class="l">模擬填寫範例（第 11 章）</div></div>
   </div>
 </div></header>
 
@@ -401,10 +401,11 @@ footer p{margin:6px 0}
   <a href="#gcs"><i>04</i>地面控制站</a>
   <a href="#firmware"><i>05</i>軟體與韌體</a>
   <a href="#network"><i>06</i>通訊與網路</a>
-  <a href="#auth"><i>07</i>帳密與加密</a>
-  <a href="#clauses"><i>08</i>條文逐條</a>
-  <a href="#safety"><i>09</i>定位與失聯</a>
-  <a href="#forms"><i>10</i>填表實戰</a>
+  <a href="#rf"><i>07</i>RF 規格</a>
+  <a href="#auth"><i>08</i>帳密與加密</a>
+  <a href="#clauses"><i>09</i>條文逐條</a>
+  <a href="#safety"><i>10</i>定位與失聯</a>
+  <a href="#forms"><i>11</i>填表實戰</a>
   <a href="#index"><i>索</i>名詞索引</a>
 </div></nav>
 
@@ -438,7 +439,7 @@ footer p{margin:6px 0}
     <tr><td class="q">遙控無人機資安檢測自我宣告表 Rev.1.4</td><td>TTC</td><td>3</td><td>規範附錄 C 的自我宣告：軟韌體版本與雜湊、通訊埠、帳密、加密</td></tr>
     <tr><td class="q">OnSec_FT_140 委託申請單 v3.0</td><td>OnSec</td><td>8</td><td>委託資訊＋自我宣告（第 3–4 頁）＋各條文要交的資料（第 5–8 頁）</td></tr>
   </table></div>
-  <p>OnSec 申請單第 3–4 頁和 TTC 自我宣告表第 1–2 頁問的是<b>同一組問題</b>，答案要一致。第 10 章有完整對照表。</p>
+  <p>OnSec 申請單第 3–4 頁和 TTC 自我宣告表第 1–2 頁問的是<b>同一組問題</b>，答案要一致。第 11 章有完整對照表。</p>
   <h3>本章名詞</h3>
 <div class="terms">
 <article class="term" id="t-spec">
@@ -671,7 +672,7 @@ footer p{margin:6px 0}
 <article class="term" id="t-band">
   <h4>使用頻段</h4>
   <div class="en">Frequency Band</div>
-  <p class="def">無線電使用的頻率範圍，常見 2.4 GHz、5.8 GHz、900 MHz。頻段影響距離、穿透力和干擾。</p>
+  <p class="def">無線電使用的頻率範圍，常見 2.4 GHz、5.8 GHz、900 MHz。頻段影響距離、穿透力和干擾。更多射頻名詞見第 07 章 RF 規格。</p>
   <p class="ana">收音機的頻道。</p>
   <div class="fm"><span class="chip A" title="TTC 無人機資安檢測 廠商送測申請書暨產品測試資訊需求 v1.4">TTC 申請書 p4・使用頻段</span></div>
   <div class="ex"><b>IF800</b>2.4 GHz（GS-ONE）</div>
@@ -1099,9 +1100,172 @@ footer p{margin:6px 0}
 </div>
 </section>
 
-<!-- ============ 07 ============ -->
+<!-- ============ 07 RF ============ -->
+<section id="rf">
+  <div class="ch-head"><div class="ch-no">07</div><h2>RF 規格：無線電的「身分證」</h2></div>
+  <div class="why"><span class="big">第 06 章講「傳什麼」，這章講「怎麼用電波傳」。</span>
+    送審時常要附一張 <b>RF 規格總表</b>：機上和地面站每個會發射無線電的東西（發射源）各填一列，寫出頻段、調變方式、速率、頻寬、通道間隔、功率和天線。這些數字決定訊號能傳多遠、多穩、會不會干擾別人，也是電信審驗看的重點。</div>
+
+  <h3>先看一列怎麼讀</h3>
+  <p>以「數傳 2.4 GHz」那列為例：它在 2.4 GHz 頻段，用 OFDM 調變，最快每秒傳 30 Mb，每次占用 20 MHz 寬的頻道，可選的頻道彼此相隔 5 MHz，發射機輸出 20 dBm（100 mW），經過 3 dBi 的天線放大後，實際朝空中射出的強度（EIRP）約 23 dBm。</p>
+
+  <h3>RF 規格總表範例</h3>
+  <div class="why" style="border-left-color:var(--amber)"><b>以下為教學示意值</b>，示範每格的寫法與單位，<b>不是 IF800 的實測或原廠數據</b>。IF800 原廠規格表只寫了 GS-ONE 使用 2.4 GHz，其餘欄位要向原廠索取 RF 測試報告或模組規格書。</div>
+  <div class="tbl"><table>
+    <tr><th>發射源</th><th>模組</th><th>頻段</th><th>調變方式</th><th>Data rate</th><th>TX/RX 頻寬</th><th>Channel spacing</th><th>最大輸出功率</th><th>天線型式</th><th>天線最大增益</th></tr>
+    <tr><td class="q">遙控</td><td>GS-ONE</td><td>2.4 GHz</td><td>FHSS（GFSK）</td><td>250 kbps</td><td>1 MHz</td><td>2 MHz</td><td>20 dBm</td><td>全向偶極（雙頻）</td><td>3.0 dBi</td></tr>
+    <tr><td class="q">遙控</td><td>GS-ONE</td><td>5.8 GHz</td><td>FHSS（GFSK）</td><td>250 kbps</td><td>1 MHz</td><td>2 MHz</td><td>20 dBm</td><td>全向偶極（雙頻）</td><td>5.0 dBi</td></tr>
+    <tr><td class="q">數傳</td><td>Viulinx Dual-band</td><td>2.4 GHz</td><td>OFDM</td><td>最高 30 Mbps</td><td>20 MHz</td><td>5 MHz</td><td>20 dBm</td><td>全向偶極（雙頻）</td><td>3.0 dBi</td></tr>
+    <tr><td class="q">數傳</td><td>Viulinx Dual-band</td><td>5.8 GHz</td><td>OFDM</td><td>最高 30 Mbps</td><td>20 MHz</td><td>5 MHz</td><td>20 dBm</td><td>全向偶極（雙頻）</td><td>5.0 dBi</td></tr>
+  </table></div>
+
+  <details class="fold" open><summary>圖：頻寬、通道間隔，和 EIRP 怎麼算</summary>
+  <div class="svgbox"><svg viewBox="0 0 960 330" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif" font-size="13">
+    <text x="20" y="26" font-weight="800" font-size="15" fill="#1c1f26">頻寬 vs 通道間隔（FHSS 遙控，示意）</text>
+    <line x1="30" y1="140" x2="470" y2="140" stroke="#8b94a3"/>
+    <g fill="#eef5f7" stroke="#0e6e8c">
+      <rect x="60" y="70" width="40" height="70"/><rect x="140" y="70" width="40" height="70"/><rect x="220" y="70" width="40" height="70" fill="#0e6e8c"/><rect x="300" y="70" width="40" height="70"/><rect x="380" y="70" width="40" height="70"/>
+    </g>
+    <text x="240" y="62" text-anchor="middle" fill="#0e6e8c" font-weight="700">現在跳到這一格</text>
+    <path d="M220 155 h40" stroke="#b3362c" stroke-width="2"/><text x="240" y="172" text-anchor="middle" fill="#b3362c">頻寬 1 MHz</text>
+    <path d="M80 190 h80" stroke="#a96812" stroke-width="2"/><text x="120" y="207" text-anchor="middle" fill="#a96812">通道間隔 2 MHz</text>
+    <text x="30" y="240" fill="#5d6675">頻寬：一個頻道實際占多寬。</text>
+    <text x="30" y="260" fill="#5d6675">通道間隔：相鄰兩個頻道中心相距多遠。</text>
+    <text x="30" y="280" fill="#5d6675">FHSS 會在這些格子之間快速亂跳，被干擾一格也不怕。</text>
+    <text x="520" y="26" font-weight="800" font-size="15" fill="#1c1f26">EIRP＝輸出功率＋天線增益（－線損）</text>
+    <g text-anchor="middle">
+      <rect x="520" y="60" width="120" height="60" rx="5" fill="#fff" stroke="#0e6e8c"/><text x="580" y="86" font-weight="700" fill="#1c1f26">發射機</text><text x="580" y="106" fill="#0e6e8c">20 dBm</text>
+      <text x="660" y="95" font-size="20" fill="#8b94a3">＋</text>
+      <rect x="680" y="60" width="120" height="60" rx="5" fill="#fff" stroke="#0e6e8c"/><text x="740" y="86" font-weight="700" fill="#1c1f26">天線</text><text x="740" y="106" fill="#0e6e8c">3 dBi</text>
+      <text x="820" y="95" font-size="20" fill="#8b94a3">＝</text>
+      <rect x="840" y="60" width="110" height="60" rx="5" fill="#f8e9e7" stroke="#b3362c"/><text x="895" y="86" font-weight="700" fill="#1c1f26">EIRP</text><text x="895" y="106" fill="#b3362c">23 dBm</text>
+    </g>
+    <text x="520" y="160" fill="#5d6675">dBm 是對數單位：0 dBm = 1 mW，每加 10 就 ×10，每加 3 約 ×2。</text>
+    <text x="520" y="182" fill="#5d6675">20 dBm = 100 mW；23 dBm ≈ 200 mW；25 dBm ≈ 316 mW。</text>
+    <text x="520" y="204" fill="#5d6675">同一支雙頻天線在 5.8 GHz 增益 5 dBi → EIRP 約 25 dBm。</text>
+    <text x="520" y="240" fill="#b3362c">法規限制的通常是 EIRP，不是發射機功率，</text>
+    <text x="520" y="260" fill="#b3362c">所以換一支增益更高的天線，可能就超標。</text>
+  </svg></div></details>
+  <h3>本章名詞</h3>
+<div class="terms">
+<article class="term" id="t-rf-source">
+  <h4>發射源</h4>
+  <div class="en">RF Emitter</div>
+  <p class="def">產品裡每個會主動發射無線電的模組。遙控、數傳、圖傳、Remote ID 藍牙都各算一個；同一模組若有兩個頻段，RF 規格總表要分兩列寫。</p>
+  <p class="ana">家裡有幾支會發聲的對講機，每支都要登記。</p>
+  
+  <div class="ex"><b>IF800</b>示意：遙控（GS-ONE）、數傳（Viulinx），各 2.4／5.8 GHz 兩列</div>
+</article>
+<article class="term" id="t-dual-band">
+  <h4>雙頻（2.4／5.8 GHz）</h4>
+  <div class="en">Dual-band</div>
+  <p class="def">同一模組可在 2.4 GHz 和 5.8 GHz 兩個頻段工作。2.4 GHz 傳得較遠、穿透較好但較擁擠；5.8 GHz 頻道多、干擾少，但距離較短、怕遮擋。</p>
+  <p class="ana">低音傳得遠但容易被吵雜聲蓋過，高音清楚但隔一面牆就聽不到。</p>
+  
+  <div class="ex"><b>IF800</b>示意：遙控與數傳皆雙頻；原廠規格表只寫 GS-ONE 2.4 GHz</div>
+</article>
+<article class="term" id="t-modulation">
+  <h4>調變方式</h4>
+  <div class="en">Modulation</div>
+  <p class="def">把 0 和 1 的資料「載」到電波上的方法，例如改變頻率、相位或振幅。調變決定速率、抗干擾能力和需要的頻寬。</p>
+  <p class="ana">用手電筒打信號：可以改變閃的快慢、顏色或亮度來代表不同字母。</p>
+  
+  <div class="ex"><b>IF800</b>示意：遙控 FHSS（GFSK）；數傳 OFDM</div>
+</article>
+<article class="term" id="t-fhss">
+  <h4>跳頻展頻<span class="ab">FHSS</span></h4>
+  <div class="en">Frequency-Hopping Spread Spectrum</div>
+  <p class="def">發射機每秒在很多個頻道之間依約定的順序快速跳換。某一格被干擾時只損失一小段，下一跳就避開了，很適合需要穩定的遙控指令。</p>
+  <p class="ana">兩人講悄悄話時一直換房間，偷聽或噪音只能干擾其中一間。</p>
+  
+  <div class="ex"><b>IF800</b>示意：GS-ONE 遙控鏈路</div>
+</article>
+<article class="term" id="t-gfsk">
+  <h4>高斯頻移鍵控<span class="ab">GFSK</span></h4>
+  <div class="en">Gaussian Frequency-Shift Keying</div>
+  <p class="def">用「頻率稍高代表 1、稍低代表 0」來傳資料，並把切換修得比較平滑以減少對旁邊頻道的干擾。藍牙也用它。常和 FHSS 一起寫成「FHSS（GFSK）」：FHSS 是怎麼跳，GFSK 是每一跳怎麼表示資料。</p>
+  <p class="ana">吹口哨：音高一點是 1，低一點是 0。</p>
+  
+  <div class="ex"><b>IF800</b>示意：GS-ONE 遙控</div>
+</article>
+<article class="term" id="t-ofdm">
+  <h4>正交分頻多工<span class="ab">OFDM</span></h4>
+  <div class="en">Orthogonal Frequency-Division Multiplexing</div>
+  <p class="def">把一個寬頻道切成很多條細的子載波同時傳，速度快、抗多路徑反射。Wi-Fi、4G／5G 和影像數傳都用它。</p>
+  <p class="ana">一條大馬路畫成很多線道，同時跑很多台車。</p>
+  
+  <div class="ex"><b>IF800</b>示意：Viulinx 數傳鏈路</div>
+</article>
+<article class="term" id="t-data-rate">
+  <h4>資料速率</h4>
+  <div class="en">Data Rate</div>
+  <p class="def">每秒能傳多少位元，單位 kbps（千）或 Mbps（百萬）。遙控指令很小，幾百 kbps 就夠；影像要好幾 Mbps。速率越高通常越怕距離與干擾。</p>
+  <p class="ana">水管每秒能流多少水。</p>
+  
+  <div class="ex"><b>IF800</b>示意：遙控 250 kbps；數傳最高 30 Mbps</div>
+</article>
+<article class="term" id="t-rf-bandwidth">
+  <h4>頻寬（TX/RX）</h4>
+  <div class="en">Occupied / Channel Bandwidth</div>
+  <p class="def">一個頻道實際占用的頻率寬度，發射（TX）和接收（RX）通常相同。頻寬越寬能塞越多資料，但也占越多頻譜、越容易撞到別人。</p>
+  <p class="ana">一條車道有多寬。</p>
+  
+  <div class="ex"><b>IF800</b>示意：遙控 1 MHz；數傳 20 MHz</div>
+</article>
+<article class="term" id="t-channel-spacing">
+  <h4>通道間隔</h4>
+  <div class="en">Channel Spacing</div>
+  <p class="def">相鄰兩個可用頻道的中心頻率相距多少。間隔大於頻寬，頻道之間就有空隙不互相重疊；間隔小於頻寬，代表頻道可以部分重疊，靠選頻避開。</p>
+  <p class="ana">停車格的中心線之間隔多遠；格子比車寬，車就不會擦到。</p>
+  
+  <div class="ex"><b>IF800</b>示意：遙控 2 MHz；數傳 5 MHz</div>
+</article>
+<article class="term" id="t-tx-power">
+  <h4>最大輸出功率<span class="ab">dBm</span></h4>
+  <div class="en">Max Conducted Output Power</div>
+  <p class="def">發射機送進天線之前的最大功率，常用 dBm 表示：0 dBm＝1 mW，10 dBm＝10 mW，20 dBm＝100 mW，每加 3 dB 約變兩倍。</p>
+  <p class="ana">喇叭擴大機開到多大聲（還沒算喇叭本身的效果）。</p>
+  
+  <div class="ex"><b>IF800</b>示意：遙控、數傳皆 20 dBm（100 mW）</div>
+</article>
+<article class="term" id="t-antenna-type">
+  <h4>天線型式</h4>
+  <div class="en">Antenna Type</div>
+  <p class="def">天線的結構與方向性。全向天線（例如偶極天線）往四周平均發射；定向天線（例如平板、八木）集中往一個方向，距離遠但要對準。</p>
+  <p class="ana">全向像燈泡照亮整個房間，定向像手電筒照一個方向。</p>
+  
+  <div class="ex"><b>IF800</b>示意：全向偶極天線（雙頻）</div>
+</article>
+<article class="term" id="t-antenna-gain">
+  <h4>天線增益<span class="ab">dBi</span></h4>
+  <div class="en">Antenna Gain</div>
+  <p class="def">天線把能量集中到某個方向的程度，以 dBi 表示（和理想的全向點光源比）。天線本身不會產生能量，增益高代表把能量「擠」到某些方向。同一支雙頻天線在不同頻段增益可能不同。</p>
+  <p class="ana">用手圈住嘴巴喊，聲音沒變大，只是集中往前。</p>
+  
+  <div class="ex"><b>IF800</b>示意：3.0 dBi（2.4 GHz）、5.0 dBi（5.8 GHz）</div>
+</article>
+<article class="term" id="t-eirp">
+  <h4>等效全向輻射功率<span class="ab">EIRP</span></h4>
+  <div class="en">Equivalent Isotropically Radiated Power</div>
+  <p class="def">實際朝空中射出的最大強度＝輸出功率＋天線增益－線材損耗。電信法規限制的通常是 EIRP，所以換高增益天線可能就超標。</p>
+  <p class="ana">擴大機音量加上喇叭效果，才是站在前面聽到的實際音量。</p>
+  
+  <div class="ex"><b>IF800</b>示意：20 dBm＋3 dBi＝23 dBm（約 200 mW）；5.8 GHz 為 25 dBm</div>
+</article>
+<article class="term" id="t-rf-type-approval">
+  <h4>電信管制射頻器材型式認證</h4>
+  <div class="en">RF Equipment Type Approval</div>
+  <p class="def">會發射無線電的產品在台灣販售前，要通過國家通訊傳播委員會（NCC）的型式認證，證明頻段、功率等符合法規。RF 規格總表裡的數字就是這類審驗會看的。它和資安檢測是兩套不同的審查。</p>
+  <p class="ana">資安檢測考「安不安全」，型式認證考「電波有沒有守規矩」。</p>
+  
+  
+</article>
+</div>
+</section>
+
+<!-- ============ 08 ============ -->
 <section id="auth">
-  <div class="ch-head"><div class="ch-no">07</div><h2>帳密與加密：誰能進來、內容會不會被偷看</h2></div>
+  <div class="ch-head"><div class="ch-no">08</div><h2>帳密與加密：誰能進來、內容會不會被偷看</h2></div>
   <div class="why"><span class="big">加密防「偷看」，認證防「冒充」，兩件事要分開答。</span>
     自我宣告表第 2 頁先問登入方式（通行碼或非通行碼）、密碼規則、錯誤鎖定，再問無線加密（WPA2 或其他），最後問無人機與地面站的認證辨識機制。</div>
   <details class="fold"><summary>圖：加密 vs 認證</summary>
@@ -1269,7 +1433,7 @@ footer p{margin:6px 0}
 
 <!-- ============ 08 ============ -->
 <section id="clauses">
-  <div class="ch-head"><div class="ch-no">08</div><h2>檢測條文逐條：在測什麼、要交什麼</h2></div>
+  <div class="ch-head"><div class="ch-no">09</div><h2>檢測條文逐條：在測什麼、要交什麼</h2></div>
   <div class="why"><span class="big">OnSec 申請單第 5–8 頁、TTC 申請書第 4、6、7 頁，就是照這 18 條排的。</span>
     每條先看「在測什麼」，就知道為什麼要交那些資料。</div>
   <div class="legend"><span><span class="chip A">藍</span> 第 6 章基本</span><span><span class="chip O">橘</span> 8.1 一般增項</span><span><span class="chip" style="color:#b3362c;border-color:#e6c2bd">紅</span> 8.2 特殊增項（IF800 不送測）</span></div>
@@ -1315,7 +1479,7 @@ footer p{margin:6px 0}
 
 <!-- ============ 09 ============ -->
 <section id="safety">
-  <div class="ch-head"><div class="ch-no">09</div><h2>定位與失聯：訊號出事時飛機怎麼辦</h2></div>
+  <div class="ch-head"><div class="ch-no">10</div><h2>定位與失聯：訊號出事時飛機怎麼辦</h2></div>
   <div class="why"><span class="big">8.1 增項有三條在測「出狀況時的反應」。</span>
     衛星定位被干擾或欺騙、和地面站失聯時，無人機會不會亂飛。OnSec 申請單第 1 頁在送測級別旁特別註明了 8.1.1、8.1.2、8.1.4 這三項。</div>
   <h3>本章名詞</h3>
@@ -1381,7 +1545,7 @@ footer p{margin:6px 0}
 
 <!-- ============ 10 ============ -->
 <section id="forms">
-  <div class="ch-head"><div class="ch-no">10</div><h2>填表實戰：一份填好的表單長什麼樣子</h2></div>
+  <div class="ch-head"><div class="ch-no">11</div><h2>填表實戰：一份填好的表單長什麼樣子</h2></div>
   <div class="why"><span class="big">下表模擬一家廠商把 IF800 三份表單填完的樣子。</span>
     公開規格查得到的照實填；雜湊值、序號、IP、帳號這類只有原廠才知道的，用<b>模擬值</b>示範格式。這些模擬值是教學用的假資料，不是 IF800 的真實資訊，實際送測請以原廠提供的為準。</div>
   <h3>填寫時要注意</h3>
@@ -1483,6 +1647,7 @@ footer p{margin:6px 0}
 <a href="#t-lockout" data-s="錯誤鎖定 account lockout  ">錯誤鎖定<span class="e">Account Lockout</span></a>
 <a href="#t-aes" data-s="aes-128 advanced encryption standard, 128-bit aes ">AES-128<span class="e">AES</span></a>
 <a href="#t-airframe" data-s="機型/構造 airframe type  ">機型／構造<span class="e">Airframe Type</span></a>
+<a href="#t-antenna-type" data-s="天線型式 antenna type  ">天線型式<span class="e">Antenna Type</span></a>
 <a href="#t-apk" data-s="apk 安裝檔 android package apk ">APK 安裝檔<span class="e">APK</span></a>
 <a href="#t-ardupilot" data-s="ardupilot ardupilot  ">ArduPilot<span class="e">ArduPilot</span></a>
 <a href="#t-authn" data-s="身分鑑別 authentication  ">身分鑑別<span class="e">Authentication</span></a>
@@ -1494,22 +1659,30 @@ footer p{margin:6px 0}
 <a href="#t-c2-link" data-s="命令連結 command and control link c2 ">命令連結<span class="e">C2</span></a>
 <a href="#t-camera" data-s="攝影功能與後傳 camera / video downlink  ">攝影功能與後傳<span class="e">Camera / Video Downlink</span></a>
 <a href="#t-ccmp" data-s="ccmp counter mode with cbc-mac protocol ccmp ">CCMP<span class="e">CCMP</span></a>
+<a href="#t-channel-spacing" data-s="通道間隔 channel spacing  ">通道間隔<span class="e">Channel Spacing</span></a>
 <a href="#t-comm-module" data-s="通訊模組 communication module / datalink  ">通訊模組<span class="e">Communication Module / Datalink</span></a>
 <a href="#t-cve" data-s="已知漏洞 known vulnerability (cve) cve ">已知漏洞<span class="e">CVE</span></a>
 <a href="#t-spec" data-s="遙控無人機資安檢測規範 cybersecurity testing specification for remote-controlled uavs  ">遙控無人機資安檢測規範<span class="e">Cybersecurity Testing Specification for Remote-Controlled UAVs</span></a>
+<a href="#t-data-rate" data-s="資料速率 data rate  ">資料速率<span class="e">Data Rate</span></a>
 <a href="#t-data-storage" data-s="數據儲存安全 data-at-rest protection  ">數據儲存安全<span class="e">Data-at-Rest Protection</span></a>
 <a href="#t-datasheet" data-s="規格書 datasheet  ">規格書<span class="e">Datasheet</span></a>
+<a href="#t-antenna-gain" data-s="天線增益 antenna gain dbi ">天線增益<span class="e">dBi</span></a>
+<a href="#t-tx-power" data-s="最大輸出功率 max conducted output power dbm ">最大輸出功率<span class="e">dBm</span></a>
 <a href="#t-debug-if" data-s="工程除錯介面 debug interface (uart / jtag)  ">工程除錯介面<span class="e">Debug Interface (UART / JTAG)</span></a>
 <a href="#t-doc-first" data-s="文件優先原則 document-first rule  ">文件優先原則<span class="e">Document-first Rule</span></a>
+<a href="#t-dual-band" data-s="雙頻(2.4/5.8 ghz) dual-band  ">雙頻（2.4／5.8 GHz）<span class="e">Dual-band</span></a>
 <a href="#t-dynamic-port" data-s="動態開啟之埠號 dynamic / ephemeral ports  ">動態開啟之埠號<span class="e">Dynamic / Ephemeral Ports</span></a>
+<a href="#t-eirp" data-s="等效全向輻射功率 equivalent isotropically radiated power eirp ">等效全向輻射功率<span class="e">EIRP</span></a>
 <a href="#t-traffic" data-s="預期內部及對外流量 expected network traffic  ">預期內部及對外流量<span class="e">Expected Network Traffic</span></a>
 <a href="#t-fc" data-s="飛行控制模組(飛控) flight controller fc ">飛行控制模組（飛控）<span class="e">FC</span></a>
+<a href="#t-fhss" data-s="跳頻展頻 frequency-hopping spread spectrum fhss ">跳頻展頻<span class="e">FHSS</span></a>
 <a href="#t-fips" data-s="fips 140-3 federal information processing standard 140-3 fips ">FIPS 140-3<span class="e">FIPS</span></a>
 <a href="#t-band" data-s="使用頻段 frequency band  ">使用頻段<span class="e">Frequency Band</span></a>
 <a href="#t-firmware" data-s="韌體 firmware fw ">韌體<span class="e">FW</span></a>
 <a href="#t-gcs" data-s="地面控制站 ground control station gcs ">地面控制站<span class="e">GCS</span></a>
 <a href="#t-gcs-sw" data-s="地面控制軟體 gcs software  ">地面控制軟體<span class="e">GCS Software</span></a>
 <a href="#t-ch81" data-s="8.1 一般安全要求增項 general security add-on  ">8.1 一般安全要求增項<span class="e">General Security Add-on</span></a>
+<a href="#t-gfsk" data-s="高斯頻移鍵控 gaussian frequency-shift keying gfsk ">高斯頻移鍵控<span class="e">GFSK</span></a>
 <a href="#t-gnss" data-s="衛星定位模組 global navigation satellite system gnss gps glonass galileo beidou 北斗">衛星定位模組<span class="e">GNSS</span></a>
 <a href="#t-jamming" data-s="定位干擾 gnss jamming  ">定位干擾<span class="e">GNSS Jamming</span></a>
 <a href="#t-gnss-chip" data-s="衛星定位晶片 gnss receiver chip  ">衛星定位晶片<span class="e">GNSS Receiver Chip</span></a>
@@ -1529,9 +1702,12 @@ footer p{margin:6px 0}
 <a href="#t-fc-chip" data-s="飛控晶片 flight controller mcu mcu ">飛控晶片<span class="e">MCU</span></a>
 <a href="#t-mission-planner" data-s="mission planner mission planner  ">Mission Planner<span class="e">Mission Planner</span></a>
 <a href="#t-mobile-app" data-s="行動 app 形式 mobile app  ">行動 APP 形式<span class="e">Mobile App</span></a>
+<a href="#t-modulation" data-s="調變方式 modulation  ">調變方式<span class="e">Modulation</span></a>
 <a href="#t-mqtt" data-s="mqtt(tcp 1883) message queuing telemetry transport mqtt ">MQTT（TCP 1883）<span class="e">MQTT</span></a>
 <a href="#t-ndaa" data-s="ndaa 合規 ndaa compliant ndaa ">NDAA 合規<span class="e">NDAA</span></a>
 <a href="#t-net-diagram" data-s="網路架構圖 network architecture diagram  ">網路架構圖<span class="e">Network Architecture Diagram</span></a>
+<a href="#t-rf-bandwidth" data-s="頻寬(tx/rx) occupied / channel bandwidth  ">頻寬（TX/RX）<span class="e">Occupied / Channel Bandwidth</span></a>
+<a href="#t-ofdm" data-s="正交分頻多工 orthogonal frequency-division multiplexing ofdm ">正交分頻多工<span class="e">OFDM</span></a>
 <a href="#t-onsec" data-s="onsec 實驗室 onsec  ">OnSec 實驗室<span class="e">OnSec</span></a>
 <a href="#t-os-bundled" data-s="結合作業系統/獨立軟體 os-bundled vs standalone  ">結合作業系統／獨立軟體<span class="e">OS-bundled vs Standalone</span></a>
 <a href="#t-pairing" data-s="配對 pairing / binding  ">配對<span class="e">Pairing / Binding</span></a>
@@ -1546,6 +1722,8 @@ footer p{margin:6px 0}
 <a href="#t-qgc" data-s="qgroundcontrol qgroundcontrol qgc ">QGroundControl<span class="e">QGC</span></a>
 <a href="#t-role-table" data-s="角色與權限對照表 role-permission matrix rbac ">角色與權限對照表<span class="e">RBAC</span></a>
 <a href="#t-rc" data-s="遙控器 remote controller rc ">遙控器<span class="e">RC</span></a>
+<a href="#t-rf-source" data-s="發射源 rf emitter  ">發射源<span class="e">RF Emitter</span></a>
+<a href="#t-rf-type-approval" data-s="電信管制射頻器材型式認證 rf equipment type approval  ">電信管制射頻器材型式認證<span class="e">RF Equipment Type Approval</span></a>
 <a href="#t-comm-chip" data-s="通訊晶片 rf transceiver chip  ">通訊晶片<span class="e">RF Transceiver Chip</span></a>
 <a href="#t-remote-id" data-s="遠端識別 remote id rid bluetooth 藍牙">遠端識別<span class="e">RID</span></a>
 <a href="#t-rtk" data-s="rtk 即時動態定位 real-time kinematic rtk ">RTK 即時動態定位<span class="e">RTK</span></a>

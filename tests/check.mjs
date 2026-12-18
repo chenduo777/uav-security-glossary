@@ -15,7 +15,7 @@ const read = p => readFileSync(join(root, p), 'utf8');
 let html = '';
 try { html = read('index.html'); } catch { ok(false, 'index.html 不存在'); }
 
-export const CHAPTERS = ['overview','levels','uav','gcs','firmware','network','auth','clauses','safety','forms','index'];
+export const CHAPTERS = ['overview','levels','uav','gcs','firmware','network','rf','auth','clauses','safety','forms','index'];
 
 // ---- stage 1：骨架 ----
 const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]));
